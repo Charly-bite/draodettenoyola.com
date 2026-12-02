@@ -6,6 +6,7 @@
  */
 
 import { store } from '/v2/js/store.js';
+import { socket } from '/v2/js/socket.js';
 
 const TOUR_STORAGE_KEY = 'waos_odette_v2_tour_seen_1';
 
@@ -334,13 +335,23 @@ function boot() {
 
   window.addEventListener('resize', positionTour);
 
-  // Sync live state every 6s (keeps Render cloud bridge fresh without requiring WS tunnel)
-  setInterval(async () => {
+  // Render cloud bridge uses HTTPS polling (no WS tunnel required -> silence reconnect banner)
+  try { socket.stop(); } catch (_) {}
+  store.setWs({ status: 'open', protocol: 'v1', lastEventTs: Date.now() });
+
+  async function pollBridge() {
     try {
-      const r = await fetch('/api/status');
-      if (r.ok) store.setGateway(await r.json());
+      const [stRes, syRes] = await Promise.all([fetch('/api/status'), fetch('/api/sync')]);
+      if (stRes.ok) store.setGateway(await stRes.json());
+      if (syRes.ok) {
+        const sy = await syRes.json();
+        if (Array.isArray(sy.chats) && sy.chats.length > 0) store.ingestChatsBatch(sy.chats);
+      }
+      store.setWs({ status: 'open', protocol: 'v1', lastEventTs: Date.now() });
     } catch (_) {}
-  }, 6000);
+  }
+  setTimeout(pollBridge, 400);
+  setInterval(pollBridge, 6000);
 
   try {
     if (!localStorage.getItem(TOUR_STORAGE_KEY)) setTimeout(startTour, 1200);

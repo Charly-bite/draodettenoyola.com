@@ -159,7 +159,7 @@ const Admin = (() => {
         canvas: 'Live Canvas Studio',
         blog: 'Blog Manager',
         images: 'Gestor de Imágenes',
-        waos: 'WhatsApp AI Bot (WAOS)',
+        waos: 'WAOS Control Center',
         heatmap: 'Mapa de Calor de Clics',
         seo: 'Centro SEO & Contenido IA'
       };

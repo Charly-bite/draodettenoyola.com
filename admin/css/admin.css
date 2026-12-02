@@ -396,7 +396,6 @@ body {
   align-items: center;
   padding: 0 1.5rem;
   gap: 1rem;
-  margin-left: var(--sidebar-width);
 }
 
 .topbar__hamburger {
@@ -426,10 +425,10 @@ body {
 /* ─── Main content ─── */
 .main {
   grid-area: main;
-  padding: 2rem;
-  margin-left: var(--sidebar-width);
+  padding: 1.5rem;
   overflow-y: auto;
   max-height: calc(100vh - var(--topbar-height));
+  min-width: 0;
 }
 
 /* ═══════════════════════════════════════
