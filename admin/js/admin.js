@@ -1291,6 +1291,11 @@ const Admin = (() => {
   //  WAOS CLINICAL BOT + HEATMAP + SEO CENTER
   // ═══════════════════════════════════════
   async function refreshWaos() {
+    const frame = document.getElementById('waos-cc-frame');
+    if (frame && !frame.dataset.loaded) {
+      frame.dataset.loaded = '1';
+      frame.src = '/admin/waos-cc/index.html';
+    }
     const data = await apiFetch('/waos/status', { headers: authHeaders() });
     if (!data) return;
 

@@ -81,7 +81,7 @@
         </a>
         <a href="#waos" class="sidebar__link" data-page="waos">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
-          <span>WhatsApp Bot (QR)</span>
+          <span>WAOS Control Center</span>
         </a>
         <a href="#heatmap" class="sidebar__link" data-page="heatmap">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2c1.5 3.5 4 6 4 10a4 4 0 11-8 0c0-4 2.5-6.5 4-10z"/><path d="M8.5 14.5A2.5 2.5 0 0011 17"/></svg>
@@ -511,56 +511,23 @@ Párrafo de texto con **negrita** y *cursiva*.
         </div>
       </section>
 
-      <!-- ═══ WHATSAPP AI BOT (WAOS CLÍNICO) PAGE ═══ -->
+      <!-- ═══ WHATSAPP AI BOT (WAOS CONTROL CENTER 1:1) PAGE ═══ -->
       <section class="page" id="page-waos" hidden>
-        <div class="page__header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+        <div class="page__header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:0.85rem;">
           <div>
-            <h1 class="page__title">📱 Asistente Clínico WhatsApp (WAOS)</h1>
-            <p class="page__subtitle">Instancia dedicada con tablas encriptadas <code>dbo.odette_conversations</code> y <code>dbo.odette_patients_leads</code></p>
+            <h1 class="page__title" style="margin-bottom:0.15rem;">💬 WAOS Control Center — Dra. Odette Noyola</h1>
+            <p class="page__subtitle">WhatsApp Clínico 1:1 · QR en vivo · Parada de Emergencia · Personalidad IA</p>
           </div>
-          <div style="display:flex; gap:0.75rem; align-items:center;">
-            <span id="waos-status-badge" class="blog-item__status blog-item__status--draft" style="font-size:0.85rem; padding:0.4rem 0.9rem;">Verificando...</span>
-            <button type="button" class="btn btn--secondary btn--sm" onclick="Admin.refreshWaos()">🔄 Actualizar Estado</button>
-            <button type="button" class="btn btn--primary btn--sm" id="waos-ai-toggle-btn" onclick="Admin.toggleWaosAi()">🤖 IA Activa</button>
+          <div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
+            <input type="text" id="waos-review-name" placeholder="Paciente (Reseña)" style="padding:0.45rem 0.7rem; border-radius:8px; border:1px solid var(--admin-border); background:var(--admin-bg); color:var(--admin-text); width:145px; font-size:0.82rem;">
+            <input type="tel" id="waos-review-phone" placeholder="WhatsApp 10 dígitos" style="padding:0.45rem 0.7rem; border-radius:8px; border:1px solid var(--admin-border); background:var(--admin-bg); color:var(--admin-text); width:145px; font-size:0.82rem;">
+            <button type="button" class="btn btn--primary btn--sm" onclick="Admin.sendReviewRequest()">⭐ Pedir Reseña</button>
+            <a href="/admin/waos-cc/index.html" target="_blank" rel="noopener" class="btn btn--secondary btn--sm">↗ Pantalla Completa</a>
           </div>
         </div>
 
-        <div class="dashboard-grid" style="grid-template-columns: minmax(310px, 380px) 1fr; gap: 1.5rem; align-items: start;">
-          <!-- Left Card: QR Scanner -->
-          <div class="card" style="text-align:center;">
-            <h3 class="card__title">Vinculación por Código QR</h3>
-            <p class="text-muted text-sm" style="margin-bottom:1rem;">Abre WhatsApp en el celular del consultorio → <strong>Dispositivos vinculados</strong> → <strong>Vincular un dispositivo</strong> y escanea este código:</p>
-            <div id="waos-qr-box" style="background:#ffffff; border-radius:16px; padding:1.25rem; display:inline-flex; align-items:center; justify-content:center; min-width:250px; min-height:250px; margin:0 auto 1rem; box-shadow:0 12px 32px rgba(0,0,0,0.35);">
-              <p style="color:#0B1827; font-weight:600; font-size:0.9rem;">Cargando código QR...</p>
-            </div>
-            <div id="waos-connected-info" style="margin-bottom:1rem; font-size:0.9rem; color:var(--admin-teal); font-weight:600;"></div>
-            <div style="display:flex; gap:0.5rem; justify-content:center;">
-              <button type="button" class="btn btn--ghost btn--sm" onclick="Admin.refreshWaos()">🔄 Recargar QR</button>
-              <button type="button" class="btn btn--danger btn--sm" onclick="Admin.logoutWaos()">Cerrar Sesión / Nuevo QR</button>
-            </div>
-          </div>
-
-          <!-- Right Card: Patient Leads & 1-Click Google Review Request -->
-          <div class="card">
-            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1rem;">
-              <div>
-                <h3 class="card__title" style="margin-bottom:0.2rem;">Pacientes & Solicitud de Reseñas Google Maps ⭐</h3>
-                <p class="text-muted text-sm">Envía un mensaje cálido con el link directo de reseña en Google Maps al terminar la consulta</p>
-              </div>
-            </div>
-
-            <!-- Quick Send Review Form -->
-            <div style="display:grid; grid-template-columns: 1fr 1fr auto; gap:0.75rem; background:var(--admin-surface-2); padding:1rem; border-radius:12px; border:1px solid var(--admin-border); margin-bottom:1.25rem;">
-              <input type="text" id="waos-review-name" placeholder="Nombre de la paciente (ej. Ana Sofía)" style="padding:0.6rem 0.85rem; border-radius:8px; border:1px solid var(--admin-border); background:var(--admin-bg); color:var(--admin-text);">
-              <input type="tel" id="waos-review-phone" placeholder="WhatsApp 10 dígitos (ej. 3312345678)" style="padding:0.6rem 0.85rem; border-radius:8px; border:1px solid var(--admin-border); background:var(--admin-bg); color:var(--admin-text);">
-              <button type="button" class="btn btn--primary" onclick="Admin.sendReviewRequest()">⭐ Enviar Solicitud Reseña</button>
-            </div>
-
-            <h4 style="font-size:0.85rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--admin-text-muted); margin-bottom:0.75rem;">Últimos Leads y Pacientes (<code>dbo.odette_patients_leads</code>)</h4>
-            <div id="waos-leads-table-wrap" style="overflow-x:auto;">
-              <p class="text-muted text-sm">Cargando pacientes...</p>
-            </div>
-          </div>
+        <div style="width:100%; height:calc(100vh - 165px); min-height:620px; border-radius:14px; overflow:hidden; border:1px solid var(--admin-border); background:#ffffff; box-shadow:0 10px 30px rgba(0,0,0,0.22);">
+          <iframe id="waos-cc-frame" title="WAOS Control Center Dra. Odette" style="width:100%; height:100%; border:0; display:block;" allow="clipboard-read; clipboard-write"></iframe>
         </div>
       </section>
 

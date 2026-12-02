@@ -1,0 +1,151 @@
+/* Facturación WAOS v2 Addon: Big Red Emergency Stop Button + Real Spotlight Tour */
+
+.fact-emergency-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #dc2626;
+  color: #ffffff;
+  border: 0;
+  border-radius: 10px;
+  padding: 9px 18px;
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: 0.25px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-right: 6px;
+  box-shadow: 0 4px 14px rgba(220, 38, 38, 0.38);
+  transition: background-color 140ms ease, transform 120ms ease, box-shadow 140ms ease;
+}
+
+.fact-emergency-btn:hover {
+  background: #b91c1c;
+  transform: scale(1.02);
+  box-shadow: 0 6px 18px rgba(185, 28, 28, 0.45);
+}
+
+.fact-emergency-btn.is-paused {
+  background: #7f1d1d;
+  border: 2px solid #f87171;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.22);
+}
+
+.fact-rail-stop {
+  background: #dc2626 !important;
+  color: #ffffff !important;
+  box-shadow: 0 3px 10px rgba(220, 38, 38, 0.45);
+}
+
+.fact-rail-stop:hover {
+  background: #b91c1c !important;
+  transform: scale(1.06);
+}
+
+.fact-rail-tour {
+  color: #1d4ed8 !important;
+  background: rgba(59, 130, 246, 0.12) !important;
+}
+
+.fact-rail-tour:hover {
+  background: rgba(59, 130, 246, 0.22) !important;
+}
+
+/* Spotlight Tour Overlay */
+.fact-tour-spot {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9998;
+  border-radius: 12px;
+  border: 3px solid #1daa61;
+  box-shadow: 0 0 0 9999px rgba(10, 16, 20, 0.64), 0 0 26px rgba(29, 170, 97, 0.85);
+  transition: top 220ms ease, left 220ms ease, width 220ms ease, height 220ms ease;
+  display: none;
+}
+
+.fact-tour-spot.is-red {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 9999px rgba(10, 16, 20, 0.64), 0 0 30px rgba(239, 68, 68, 0.95);
+}
+
+.fact-tour-card {
+  position: fixed;
+  z-index: 9999;
+  width: min(410px, 90vw);
+  background: #ffffff;
+  color: #111b21;
+  border-radius: 16px;
+  padding: 18px 20px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  display: none;
+  transition: top 220ms ease, left 220ms ease;
+  font-family: var(--font-sans);
+}
+
+.fact-tour-card.is-open {
+  display: block;
+}
+
+.fact-tour-tag {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #15603e;
+  background: #d9fdd3;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.fact-tour-tag.is-red {
+  color: #991b1b;
+  background: #fee2e2;
+}
+
+.fact-tour-title {
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 700;
+  color: #0a0a0a;
+}
+
+.fact-tour-body {
+  margin: 0 0 16px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #3b4a54;
+}
+
+.fact-tour-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.fact-tour-btn {
+  border: 1px solid #d1d7db;
+  background: #ffffff;
+  color: #111b21;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.fact-tour-btn:hover {
+  background: #f0f2f5;
+}
+
+.fact-tour-btn.is-primary {
+  background: #1daa61;
+  color: #ffffff;
+  border-color: #1daa61;
+}
+
+.fact-tour-btn.is-primary:hover {
+  background: #15803d;
+}

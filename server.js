@@ -116,6 +116,7 @@ app.use('/api/contact', contactRoutes);
 app.use('/api/heatmap', heatmapRoutes);
 app.use('/api/waos', waosRoutes);
 app.use('/api/seo', seoRoutes);
+if (waosRoutes.v2Router) app.use('/api', waosRoutes.v2Router);
 
 // Keep JSON 404 for unmatched /api/* routes (also blocks /api/*.js fallthrough)
 app.use('/api', (req, res) => {
@@ -123,6 +124,7 @@ app.use('/api', (req, res) => {
 });
 
 // ─── Admin Panel (served from /admin) ───
+app.use('/v2', express.static(path.join(__dirname, 'admin', 'waos-cc', 'v2'), { dotfiles: 'deny' }));
 app.use('/admin', express.static(path.join(__dirname, 'admin'), {
   index: 'index.html',
   dotfiles: 'deny'

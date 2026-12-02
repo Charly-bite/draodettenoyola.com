@@ -1,0 +1,472 @@
+/* ==========================================================================
+   WAOS v2 — Official WhatsApp Web WDS 2026 Design Tokens (Light + Dark)
+   Source: waweb_light_main_104545.json (computedVars / externalCssVars).
+   Zero external fonts/CDNs: system font stack only (strict CSP).
+
+   Layering:
+     --wds-*            → official WDS 2026 semantic tokens (per theme)
+     --avatar-*-0..9    → official WDS pastel profile-photo pairs
+     --wa-* / --waos-*  → legacy aliases consumed by layout/chat/waos/admin CSS
+   ========================================================================== */
+
+:root {
+  --font-sans: 'Roboto Variable', Roboto, 'Segoe UI', 'Helvetica Neue', Helvetica, system-ui, -apple-system, Arial, sans-serif;
+  --font-mono: Consolas, Menlo, Monaco, ui-monospace, 'Cascadia Code', monospace;
+
+  /* Geometry (WDS 2026) */
+  --app-h: 100dvh;
+  --rail-w: 64px;
+  --sidebar-w: 380px;
+  --drawer: 0px;
+  --header-h: 64px;
+  --search-h: 40px;
+  --search-radius: 1000px;
+  --chip-h: 32px;
+  --chip-radius: 9999px;
+  --row-h: 72px;
+  --row-inset: 12px;
+  --row-radius: 12px;
+  --composer-radius: 26px;
+  --composer-min-h: 48px;
+  --bubble-radius: 8px;
+  --bubble-max-w: 65%;
+  --modal-radius: 24px;
+  --popover-radius: 16px;
+  --card-radius: 16px;
+
+  /* Spacing scale (WDS rem steps) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Motion (official WDS easing curves) */
+  --ease-standard: cubic-bezier(.1, .82, .25, 1);
+  --ease-emphasized: cubic-bezier(.24, .91, .01, .99);
+  --ease-exit: cubic-bezier(.69, 0, .79, .14);
+  --dur-fast: 120ms;
+  --dur-med: 200ms;
+
+  /* Z-index Scale */
+  --z-sticky: 10;
+  --z-popover: 40;
+  --z-drawer-mobile: 60;
+  --z-context: 80;
+  --z-modal: 90;
+  --z-lightbox: 100;
+  --z-status: 110;
+  --z-auth: 120;
+  --z-toast: 140;
+}
+
+/* ==========================================================================
+   WDS 2026 Light (exact hexes from the official capture)
+   ========================================================================== */
+:root,
+:root[data-theme="light"],
+[data-theme="light"] {
+  color-scheme: light;
+
+  --wds-accent: #1DAA61;
+  --wds-accent-emphasized: #15603E;
+  --wds-accent-deemphasized: #D9FDD3;
+  --wds-accent-hover: #1B9A58;
+  --wds-content-default: #0A0A0A;
+  --wds-content-deemphasized: rgba(0, 0, 0, .6);
+  --wds-content-muted: rgba(0, 0, 0, .45);
+  --wds-content-disabled: #BDBDBD;
+  --wds-content-inverse: #FFFFFF;
+  --wds-content-on-accent: #FFFFFF;
+  --wds-content-action-emphasized: #1B8755;
+  --wds-content-external-link: #1B8755;
+  --wds-content-read: #007BFC;
+  --wds-surface-default: #FFFFFF;
+  --wds-surface-emphasized: #F7F5F3;
+  --wds-surface-elevated: #FFFFFF;
+  --wds-surface-highlight: rgba(194, 189, 184, .15);
+  --wds-surface-pressed: rgba(0, 0, 0, .2);
+  --wds-surface-inverse: #242626;
+  --wds-app-wash: #DBD8D4;
+  --wds-rail: #F7F5F3;
+  --wds-panel: #FFFFFF;
+  --wds-canvas: #F5F1EB;
+  --wds-wallpaper-fg: #EAE0D3;
+  --wds-bubble-in: #FFFFFF;
+  --wds-bubble-out: #D9FDD3;
+  --wds-bubble-system: rgba(255, 255, 255, .9);
+  --wds-bubble-e2e: #FFF0D4;
+  --wds-composer: #FFFFFF;
+  --wds-tray: #F7F5F3;
+  --wds-divider: rgba(0, 0, 0, .1);
+  --wds-outline: rgba(0, 0, 0, .2);
+  --wds-badge-muted: rgba(0, 0, 0, .05);
+  --wds-filter-selected: #D9FDD3;
+  --wds-filter-selected-fg: #15603E;
+  --wds-active-row: rgba(194, 189, 184, .25);
+  --wds-dimmer: rgba(0, 0, 0, .32);
+  --wds-negative: #EA0038;
+  --wds-negative-emphasized: #B80531;
+  --wds-negative-deemphasized: #FDE8EB;
+  --wds-positive: #1DAA61;
+  --wds-positive-deemphasized: #E7FCE3;
+  --wds-warning: #FFB938;
+  --wds-warning-deemphasized: #FFF7E5;
+  --wds-activity: #25D366;
+  --wds-verified: #0085F4;
+  --wds-status-seen: #C2BDB8;
+  --wds-status-unseen: #25D366;
+  --wds-shadow-1: 0 1px 0.5px rgba(11, 20, 26, .13);
+  --wds-shadow-2: 0 2px 5px rgba(11, 20, 26, .12), 0 2px 10px rgba(11, 20, 26, .08);
+  --wds-shadow-3: 0 12px 32px rgba(11, 20, 26, .16), 0 2px 6px rgba(11, 20, 26, .08);
+  --wds-header-shadow: 0 1px 4px rgba(10, 10, 10, .12);
+
+  /* Official WDS pastel profile-photo pairs (surface / content) */
+  --avatar-surface-0: #D9FDD3; --avatar-content-0: #1B8755; /* green */
+  --avatar-surface-1: #D2E8FE; --avatar-content-1: #0063CB; /* cobalt */
+  --avatar-surface-2: #E8E0FF; --avatar-content-2: #5E47DE; /* purple */
+  --avatar-surface-3: #FFDAE7; --avatar-content-3: #D42A66; /* pink */
+  --avatar-surface-4: #FEE2D8; --avatar-content-4: #C4532D; /* orange */
+  --avatar-surface-5: #CBF2EE; --avatar-content-5: #028377; /* teal */
+  --avatar-surface-6: #CAECFA; --avatar-content-6: #027EB5; /* sky-blue */
+  --avatar-surface-7: #FBD8DC; --avatar-content-7: #B80531; /* red */
+  --avatar-surface-8: #FFF0D4; --avatar-content-8: #9D6C2C; /* yellow */
+  --avatar-surface-9: #F4DED1; --avatar-content-9: #855538; /* brown */
+  --avatar-surface-default: #EEEEEE; --avatar-content-default: #757778; /* gray */
+
+  /* Legacy aliases */
+  --wa-canvas: var(--wds-canvas);
+  --wa-panel: var(--wds-panel);
+  --wa-header: var(--wds-panel);
+  --wa-rail: var(--wds-rail);
+  --wa-rail-active: rgba(0, 0, 0, .08);
+  --wa-surface: var(--wds-surface-emphasized);
+  --wa-surface-elevated: var(--wds-surface-elevated);
+  --wa-row-hover: rgba(194, 189, 184, .15);
+  --wa-row-active: rgba(194, 189, 184, .28);
+  --wa-bubble-in: var(--wds-bubble-in);
+  --wa-bubble-out: var(--wds-bubble-out);
+  --wa-bubble-in-quote: rgba(0, 0, 0, .05);
+  --wa-bubble-out-quote: rgba(21, 96, 62, .08);
+  --wa-text-primary: var(--wds-content-default);
+  --wa-text-secondary: var(--wds-content-deemphasized);
+  --wa-text-muted: var(--wds-content-muted);
+  --wa-text-bubble-meta: rgba(0, 0, 0, .5);
+  --wa-text-link: #027EB5;
+  --wa-unread-bg: var(--wds-activity);
+  --wa-unread-fg: #FFFFFF;
+  --wa-tick-gray: rgba(0, 0, 0, .45);
+  --wa-tick-read: var(--wds-content-read);
+  --wa-accent: var(--wds-accent);
+  --wa-accent-hover: var(--wds-accent-hover);
+  --wa-accent-soft: rgba(29, 170, 97, .14);
+  --wa-divider: var(--wds-divider);
+  --wa-border-subtle: var(--wds-outline);
+  --wa-input-bg: var(--wds-composer);
+  --wa-search-bg: var(--wds-surface-emphasized);
+  --wa-chip-bg: var(--wds-surface-default);
+  --wa-chip-hover: var(--wds-surface-emphasized);
+  --wa-chip-active-bg: var(--wds-filter-selected);
+  --wa-chip-active-fg: var(--wds-filter-selected-fg);
+  --wa-date-pill-bg: #FFFFFF;
+  --wa-date-pill-fg: rgba(0, 0, 0, .6);
+  --wa-scroll-thumb: rgba(0, 0, 0, .18);
+  --wa-doodle-color: var(--wds-wallpaper-fg);
+  --wa-doodle-opacity: 1;
+  --wa-highlight-flash: rgba(29, 170, 97, .2);
+  --wa-popover-shadow: var(--wds-shadow-3);
+  --bubble-shadow: var(--wds-shadow-1);
+
+  /* WAOS superpower accents */
+  --waos-ai: #7C5CE0;
+  --waos-ai-soft: rgba(124, 92, 224, .12);
+  --waos-ai-border: rgba(124, 92, 224, .32);
+  --waos-warn: #E59B00;
+  --waos-warn-soft: var(--wds-warning-deemphasized);
+  --waos-error: var(--wds-negative);
+  --waos-error-soft: var(--wds-negative-deemphasized);
+  --waos-worker: var(--wds-accent);
+  --waos-worker-soft: var(--wds-positive-deemphasized);
+  --waos-rtt-good: #1DAA61;
+  --waos-rtt-mid: #E59B00;
+  --waos-rtt-bad: #EA0038;
+}
+
+/* ==========================================================================
+   WDS 2026 Dark
+   ========================================================================== */
+:root[data-theme="dark"],
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --wds-accent: #21C063;
+  --wds-accent-emphasized: #D9FDD3;
+  --wds-accent-deemphasized: #103529;
+  --wds-accent-hover: #1DAA61;
+  --wds-content-default: #FAFAFA;
+  --wds-content-deemphasized: #959393;
+  --wds-content-muted: rgba(255, 255, 255, .45);
+  --wds-content-disabled: rgba(255, 255, 255, .3);
+  --wds-content-inverse: #0A0A0A;
+  --wds-content-on-accent: #0A0A0A;
+  --wds-content-action-emphasized: #21C063;
+  --wds-content-external-link: #21C063;
+  --wds-content-read: #53BDEB;
+  --wds-surface-default: #161717;
+  --wds-surface-emphasized: #242626;
+  --wds-surface-elevated: #242626;
+  --wds-surface-highlight: rgba(255, 255, 255, .06);
+  --wds-surface-pressed: rgba(255, 255, 255, .14);
+  --wds-surface-inverse: #FAFAFA;
+  --wds-app-wash: #0A0A0A;
+  --wds-rail: #1D1F1F;
+  --wds-panel: #161717;
+  --wds-canvas: #161717;
+  --wds-wallpaper-fg: rgba(255, 255, 255, .08);
+  --wds-bubble-in: #242626;
+  --wds-bubble-out: #144D37;
+  --wds-bubble-system: #1D1F1F;
+  --wds-bubble-e2e: #3A3220;
+  --wds-composer: #242626;
+  --wds-tray: #1D1F1F;
+  --wds-divider: rgba(255, 255, 255, .1);
+  --wds-outline: rgba(255, 255, 255, .1);
+  --wds-badge-muted: rgba(255, 255, 255, .08);
+  --wds-filter-selected: #103529;
+  --wds-filter-selected-fg: #D9FDD3;
+  --wds-active-row: rgba(255, 255, 255, .1);
+  --wds-dimmer: rgba(0, 0, 0, .6);
+  --wds-negative: #FB5061;
+  --wds-negative-emphasized: #FF8A96;
+  --wds-negative-deemphasized: #321622;
+  --wds-positive: #21C063;
+  --wds-positive-deemphasized: rgba(33, 192, 99, .16);
+  --wds-warning: #FFD279;
+  --wds-warning-deemphasized: #362C1F;
+  --wds-activity: #25D366;
+  --wds-verified: #53A6FD;
+  --wds-status-seen: #5E6060;
+  --wds-status-unseen: #25D366;
+  --wds-shadow-1: 0 1px 0.5px rgba(0, 0, 0, .35);
+  --wds-shadow-2: 0 2px 5px rgba(0, 0, 0, .35), 0 2px 10px rgba(0, 0, 0, .25);
+  --wds-shadow-3: 0 12px 32px rgba(0, 0, 0, .5), 0 2px 6px rgba(0, 0, 0, .32);
+  --wds-header-shadow: 0 1px 0 rgba(255, 255, 255, .06);
+
+  /* Dark pastel pairs (deep tinted surface / light tinted content) */
+  --avatar-surface-0: #103529; --avatar-content-0: #7AE3A1;
+  --avatar-surface-1: #0F2E52; --avatar-content-1: #99CAFE;
+  --avatar-surface-2: #2C2257; --avatar-content-2: #C9B9FF;
+  --avatar-surface-3: #4A1530; --avatar-content-3: #FF9FC2;
+  --avatar-surface-4: #4A2214; --avatar-content-4: #FFB399;
+  --avatar-surface-5: #0B3B36; --avatar-content-5: #7FDCD2;
+  --avatar-surface-6: #0B3346; --avatar-content-6: #8FD6F5;
+  --avatar-surface-7: #4A1018; --avatar-content-7: #FF9AA8;
+  --avatar-surface-8: #3F2E0E; --avatar-content-8: #FFD48A;
+  --avatar-surface-9: #3A2519; --avatar-content-9: #E6BFA6;
+  --avatar-surface-default: #2E3030; --avatar-content-default: #B4B6B6;
+
+  /* Legacy aliases */
+  --wa-canvas: var(--wds-canvas);
+  --wa-panel: var(--wds-panel);
+  --wa-header: var(--wds-panel);
+  --wa-rail: var(--wds-rail);
+  --wa-rail-active: rgba(255, 255, 255, .1);
+  --wa-surface: var(--wds-surface-emphasized);
+  --wa-surface-elevated: var(--wds-surface-elevated);
+  --wa-row-hover: rgba(255, 255, 255, .06);
+  --wa-row-active: rgba(255, 255, 255, .1);
+  --wa-bubble-in: var(--wds-bubble-in);
+  --wa-bubble-out: var(--wds-bubble-out);
+  --wa-bubble-in-quote: rgba(0, 0, 0, .22);
+  --wa-bubble-out-quote: rgba(0, 0, 0, .2);
+  --wa-text-primary: var(--wds-content-default);
+  --wa-text-secondary: var(--wds-content-deemphasized);
+  --wa-text-muted: var(--wds-content-muted);
+  --wa-text-bubble-meta: rgba(255, 255, 255, .6);
+  --wa-text-link: #53BDEB;
+  --wa-unread-bg: var(--wds-activity);
+  --wa-unread-fg: #0A0A0A;
+  --wa-tick-gray: rgba(255, 255, 255, .5);
+  --wa-tick-read: var(--wds-content-read);
+  --wa-accent: var(--wds-accent);
+  --wa-accent-hover: var(--wds-accent-hover);
+  --wa-accent-soft: rgba(33, 192, 99, .16);
+  --wa-divider: var(--wds-divider);
+  --wa-border-subtle: var(--wds-outline);
+  --wa-input-bg: var(--wds-composer);
+  --wa-search-bg: var(--wds-surface-elevated);
+  --wa-chip-bg: var(--wds-surface-default);
+  --wa-chip-hover: var(--wds-surface-elevated);
+  --wa-chip-active-bg: var(--wds-filter-selected);
+  --wa-chip-active-fg: var(--wds-filter-selected-fg);
+  --wa-date-pill-bg: #242626;
+  --wa-date-pill-fg: rgba(255, 255, 255, .6);
+  --wa-scroll-thumb: rgba(255, 255, 255, .16);
+  --wa-doodle-color: var(--wds-wallpaper-fg);
+  --wa-doodle-opacity: 1;
+  --wa-highlight-flash: rgba(33, 192, 99, .22);
+  --wa-popover-shadow: var(--wds-shadow-3);
+  --bubble-shadow: var(--wds-shadow-1);
+
+  --waos-ai: #A78BFA;
+  --waos-ai-soft: rgba(167, 139, 250, .15);
+  --waos-ai-border: rgba(167, 139, 250, .35);
+  --waos-warn: #FFB938;
+  --waos-warn-soft: var(--wds-warning-deemphasized);
+  --waos-error: var(--wds-negative);
+  --waos-error-soft: var(--wds-negative-deemphasized);
+  --waos-worker: var(--wds-accent);
+  --waos-worker-soft: var(--wds-positive-deemphasized);
+  --waos-rtt-good: #21C063;
+  --waos-rtt-mid: #FFB938;
+  --waos-rtt-bad: #FB5061;
+}
+
+/* ==========================================================================
+   Base Reset
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: var(--app-h, 100dvh);
+  overflow: hidden;
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  line-height: 1.4;
+  color: var(--wa-text-primary);
+  background: var(--wds-app-wash);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button, input, textarea, select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  padding: 0;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: .5;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+a:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--wa-accent);
+  outline-offset: -2px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+::selection {
+  background: var(--wa-accent-soft);
+}
+
+/* Subtle WhatsApp-style Scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--wa-scroll-thumb) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--wa-scroll-thumb);
+  border-radius: 3px;
+}
+
+/* Shared Icon Button (40px circular, WDS hover wash) */
+.wa-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: var(--wa-text-secondary);
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease, transform var(--dur-fast) ease;
+  flex-shrink: 0;
+}
+
+.wa-icon-btn:hover {
+  background: var(--wds-surface-highlight);
+  color: var(--wa-text-primary);
+}
+
+.wa-icon-btn:active {
+  background: var(--wa-rail-active);
+}
+
+.wa-icon-btn.is-active {
+  background: var(--wa-rail-active);
+  color: var(--wa-text-primary);
+}
+
+.wa-icon-btn--sm {
+  width: 32px;
+  height: 32px;
+}
+
+.wa-svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+/* Brand marks (official wa-logo / wa-wordmark) */
+.wa-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--wds-accent);
+}
+
+.wa-brand .wa-svg[data-icon="wa-wordmark"] {
+  color: var(--wa-text-primary);
+}
+
+/* Visually hidden (screen-reader only) */
+.wa-sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}

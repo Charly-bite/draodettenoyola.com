@@ -1,0 +1,351 @@
+/**
+ * odette-addon.js — Mounts on top of exact 1:1 WAOS v2 UI for Dra. Odette Noyola:
+ *   1. Big Red Emergency Stop button inside .wa-chat-header (left of search icon)
+ *   2. Global Red Emergency Stop + Tour Guiado buttons in #waRail
+ *   3. Interactive 6-step Clinical Spotlight Tour illuminating real WDS 2026 buttons
+ */
+
+import { store } from '/v2/js/store.js';
+
+const TOUR_STORAGE_KEY = 'waos_odette_v2_tour_seen_1';
+
+function toastMsg(text, isError = false) {
+  const host = document.getElementById('waToastHost');
+  if (!host) return;
+  const node = document.createElement('div');
+  node.className = isError ? 'wa-toast is-error' : 'wa-toast';
+  node.textContent = text;
+  host.appendChild(node);
+  setTimeout(() => node.remove(), 3400);
+}
+
+function ensureChatEmergencyButton() {
+  const chatId = store.state.activeChatId;
+  const header = document.querySelector('#waChatPane .wa-chat-header');
+  if (!header || !chatId) return;
+  const actions = header.querySelector('.wa-chat-header-actions');
+  if (!actions) return;
+
+  const chat = store.state.chats.get(chatId);
+  const isPaused = Boolean(chat?.breaker);
+
+  let btn = document.getElementById('factEmergencyChatBtn');
+  if (!btn || !header.contains(btn)) {
+    btn = document.createElement('button');
+    btn.id = 'factEmergencyChatBtn';
+    btn.type = 'button';
+    btn.addEventListener('click', onEmergencyChatClick);
+    header.insertBefore(btn, actions);
+  }
+
+  btn.dataset.chatId = chatId;
+  btn.dataset.paused = isPaused ? '1' : '0';
+  btn.className = isPaused ? 'fact-emergency-btn is-paused' : 'fact-emergency-btn';
+  btn.textContent = isPaused ? '🛑 BOT APAGADO (Reactivar)' : '🛑 PARADA DE EMERGENCIA';
+  btn.title = isPaused
+    ? 'El asistente clínico está pausado con esta paciente. Haz clic para reactivar.'
+    : 'Apagar el asistente clínico INMEDIATAMENTE con esta paciente';
+}
+
+async function onEmergencyChatClick(ev) {
+  const btn = ev.currentTarget;
+  const chatId = btn.dataset.chatId || store.state.activeChatId;
+  if (!chatId) return;
+  const currentlyPaused = btn.dataset.paused === '1';
+
+  try {
+    if (currentlyPaused) {
+      await fetch('/api/waos/chat-toggle', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contactId: chatId, enabled: true })
+      });
+      store.upsertChat({ chatId, breaker: false, breakerReason: '', owner: store.state.gateway.autoReplyEnabled ? 'engine' : 'manual' });
+      store.emit('chats', { chatId });
+      toastMsg('Asistente clínico reactivado con esta paciente');
+    } else {
+      await fetch('/api/waos/emergency-stop', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contactId: chatId })
+      });
+      store.upsertChat({ chatId, owner: 'manual', breaker: true, breakerReason: 'Parada de Emergencia' });
+      store.emit('chats', { chatId });
+      toastMsg('🛑 PARADA DE EMERGENCIA: Asistente apagado en este chat', true);
+    }
+    ensureChatEmergencyButton();
+  } catch (err) {
+    toastMsg('Error al actualizar estado: ' + err.message, true);
+  }
+}
+
+function ensureRailButtons() {
+  const rail = document.getElementById('waRail');
+  if (!rail) return;
+  const bottomGroup = rail.querySelector('.wa-rail-group--bottom');
+  if (!bottomGroup) return;
+
+  if (!document.getElementById('factTourRailBtn')) {
+    const tourBtn = document.createElement('button');
+    tourBtn.id = 'factTourRailBtn';
+    tourBtn.type = 'button';
+    tourBtn.className = 'wa-rail-btn fact-rail-tour';
+    tourBtn.dataset.tooltip = 'Ver Tour Guiado';
+    tourBtn.setAttribute('aria-label', 'Ver Tour Guiado');
+    tourBtn.textContent = '🧭';
+    tourBtn.addEventListener('click', () => startTour());
+    bottomGroup.insertBefore(tourBtn, bottomGroup.firstChild);
+  }
+
+  if (!document.getElementById('factGlobalStopBtn')) {
+    const stopBtn = document.createElement('button');
+    stopBtn.id = 'factGlobalStopBtn';
+    stopBtn.type = 'button';
+    stopBtn.className = 'wa-rail-btn fact-rail-stop';
+    stopBtn.dataset.tooltip = 'PARADA GLOBAL: Pausar asistente en TODOS los chats';
+    stopBtn.setAttribute('aria-label', 'Parada global del asistente');
+    stopBtn.textContent = '🛑';
+    stopBtn.addEventListener('click', onEmergencyGlobalClick);
+    bottomGroup.insertBefore(stopBtn, bottomGroup.firstChild);
+  }
+}
+
+async function onEmergencyGlobalClick() {
+  try {
+    await fetch('/api/waos/emergency-stop', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ global: true })
+    });
+    store.setGateway({ autoReplyEnabled: false });
+    toastMsg('🛑 PARADA GLOBAL ACTIVADA: Asistente clínico pausado en todos los chats', true);
+  } catch (err) {
+    toastMsg('Error en parada global: ' + err.message, true);
+  }
+}
+
+const TOUR_STEPS = [
+  {
+    nav: 'chats',
+    selector: '#waRail',
+    title: '1. Bienvenida a tu WAOS Control Center Clínico',
+    body: 'Dra. Odette, desde esta barra izquierda cambias entre tus Chats de pacientes, el Control Center (QR, Contactos y Personalidad IA), Tema claro/oscuro y el Tour.'
+  },
+  {
+    nav: 'chats',
+    selector: '#waSidebarHeader',
+    title: '2. Bandeja de Pacientes WhatsApp',
+    body: 'Aquí verás las conversaciones de tus pacientes, el buscador y filtros rápidos en una interfaz 1:1 idéntica a WhatsApp Web.'
+  },
+  {
+    nav: 'admin',
+    adminTab: 'qr',
+    selector: '#waRail [data-tab="qr"]',
+    fallbackSelector: '#waAdminPane',
+    title: '3. Vincular WhatsApp del Consultorio (QR)',
+    body: 'En WhatsApp y Cuentas escaneas el código QR con el celular del consultorio (Dispositivos vinculados → Vincular dispositivo) para activar el asistente en vivo.'
+  },
+  {
+    nav: 'admin',
+    adminTab: 'personality',
+    selector: '#waAdminPane .adm-card',
+    fallbackSelector: '#waAdminPane',
+    title: '4. Personalidad Clínica, Precios y Reglas',
+    body: 'Aquí están tus horarios, precios transparentes ($800 / $1,200 / $1,500 / $1,700), aseguradoras y reglas clínicas estrictas (datos de alarma obstétrica, nunca recetar). Puedes editarlos cuando gustes.'
+  },
+  {
+    nav: 'chats',
+    selector: '#factEmergencyChatBtn',
+    fallbackSelector: '#waChatPane',
+    red: true,
+    title: '5. Botón Rojo de Parada de Emergencia (Por Paciente)',
+    body: 'Al abrir cualquier chat de paciente, verás el botón rojo grande "🛑 PARADA DE EMERGENCIA" arriba a la derecha para apagar el bot SOLO con esa paciente y atenderla personalmente.'
+  },
+  {
+    nav: 'chats',
+    selector: '#factGlobalStopBtn',
+    red: true,
+    title: '6. Parada Global en 1 Clic',
+    body: 'Este botón rojo en la barra izquierda pausa al instante todas las respuestas automáticas del consultorio. Puedes repetir este recorrido cuando quieras con 🧭.'
+  }
+];
+
+let tourIdx = 0;
+let tourActive = false;
+let spotEl = null;
+let cardEl = null;
+
+function ensureTourNodes() {
+  if (!spotEl) {
+    spotEl = document.createElement('div');
+    spotEl.id = 'factTourSpot';
+    spotEl.className = 'fact-tour-spot';
+    document.body.appendChild(spotEl);
+  }
+  if (!cardEl) {
+    cardEl = document.createElement('div');
+    cardEl.id = 'factTourCard';
+    cardEl.className = 'fact-tour-card';
+
+    const tag = document.createElement('div');
+    tag.id = 'factTourTag';
+    tag.className = 'fact-tour-tag';
+
+    const title = document.createElement('h2');
+    title.id = 'factTourTitle';
+    title.className = 'fact-tour-title';
+
+    const body = document.createElement('p');
+    body.id = 'factTourBody';
+    body.className = 'fact-tour-body';
+
+    const actions = document.createElement('div');
+    actions.className = 'fact-tour-actions';
+
+    const closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'fact-tour-btn';
+    closeBtn.textContent = 'Cerrar';
+    closeBtn.addEventListener('click', closeTour);
+
+    const navWrap = document.createElement('div');
+    navWrap.style.display = 'flex';
+    navWrap.style.gap = '8px';
+
+    const prevBtn = document.createElement('button');
+    prevBtn.id = 'factTourPrev';
+    prevBtn.type = 'button';
+    prevBtn.className = 'fact-tour-btn';
+    prevBtn.textContent = 'Anterior';
+    prevBtn.addEventListener('click', () => stepTour(-1));
+
+    const nextBtn = document.createElement('button');
+    nextBtn.id = 'factTourNext';
+    nextBtn.type = 'button';
+    nextBtn.className = 'fact-tour-btn is-primary';
+    nextBtn.textContent = 'Siguiente';
+    nextBtn.addEventListener('click', () => stepTour(1));
+
+    navWrap.append(prevBtn, nextBtn);
+    actions.append(closeBtn, navWrap);
+    cardEl.append(tag, title, body, actions);
+    document.body.appendChild(cardEl);
+  }
+}
+
+function positionTour() {
+  if (!tourActive || !spotEl || !cardEl) return;
+  const s = TOUR_STEPS[tourIdx];
+  let target = document.querySelector(s.selector);
+  if ((!target || target.offsetWidth === 0 || target.offsetHeight === 0) && s.fallbackSelector) {
+    target = document.querySelector(s.fallbackSelector);
+  }
+  if (!target || target.offsetWidth === 0) {
+    spotEl.style.display = 'none';
+    cardEl.style.left = Math.max(16, (window.innerWidth - cardEl.offsetWidth) / 2) + 'px';
+    cardEl.style.top = Math.max(16, (window.innerHeight - cardEl.offsetHeight) / 2) + 'px';
+    return;
+  }
+
+  const r = target.getBoundingClientRect();
+  const pad = 6;
+  const leftSpot = Math.max(2, r.left - pad);
+  const topSpot = Math.max(2, r.top - pad);
+  const wSpot = Math.min(window.innerWidth - leftSpot - 2, r.width + pad * 2);
+  const hSpot = Math.min(window.innerHeight - topSpot - 2, r.height + pad * 2);
+
+  spotEl.style.display = 'block';
+  spotEl.className = s.red ? 'fact-tour-spot is-red' : 'fact-tour-spot';
+  spotEl.style.left = `${leftSpot}px`;
+  spotEl.style.top = `${topSpot}px`;
+  spotEl.style.width = `${wSpot}px`;
+  spotEl.style.height = `${hSpot}px`;
+
+  const cw = cardEl.offsetWidth || 410;
+  const ch = cardEl.offsetHeight || 190;
+  let left = r.right + 18;
+  let top = r.top;
+  if (left + cw > window.innerWidth - 16) {
+    if (r.left - cw - 18 >= 16) {
+      left = r.left - cw - 18;
+    } else {
+      left = Math.max(16, Math.min(r.left, window.innerWidth - cw - 16));
+      top = r.bottom + 18;
+      if (top + ch > window.innerHeight - 16) top = Math.max(16, r.top - ch - 18);
+    }
+  }
+  cardEl.style.left = `${left}px`;
+  cardEl.style.top = `${Math.max(16, Math.min(top, window.innerHeight - ch - 16))}px`;
+}
+
+function renderTour() {
+  ensureTourNodes();
+  const s = TOUR_STEPS[tourIdx];
+  if (s.nav === 'admin') {
+    if (typeof store.setActiveAdminTab === 'function' && s.adminTab) store.setActiveAdminTab(s.adminTab);
+    if (typeof store.setNavTab === 'function') store.setNavTab('admin');
+  } else if (typeof store.setNavTab === 'function') {
+    store.setNavTab(s.nav);
+  }
+
+  const tag = document.getElementById('factTourTag');
+  tag.textContent = `Paso ${tourIdx + 1} de ${TOUR_STEPS.length}`;
+  tag.className = s.red ? 'fact-tour-tag is-red' : 'fact-tour-tag';
+  document.getElementById('factTourTitle').textContent = s.title;
+  document.getElementById('factTourBody').textContent = s.body;
+  document.getElementById('factTourPrev').style.visibility = tourIdx === 0 ? 'hidden' : 'visible';
+  document.getElementById('factTourNext').textContent = tourIdx === TOUR_STEPS.length - 1 ? 'Finalizar' : 'Siguiente';
+
+  cardEl.classList.add('is-open');
+  ensureRailButtons();
+  ensureChatEmergencyButton();
+  requestAnimationFrame(() => setTimeout(positionTour, 90));
+}
+
+function startTour() { tourIdx = 0; tourActive = true; renderTour(); }
+function closeTour() {
+  tourActive = false;
+  if (spotEl) spotEl.style.display = 'none';
+  if (cardEl) cardEl.classList.remove('is-open');
+  try { localStorage.setItem(TOUR_STORAGE_KEY, '1'); } catch (_) {}
+}
+function stepTour(d) {
+  tourIdx += d;
+  if (tourIdx >= TOUR_STEPS.length) return closeTour();
+  if (tourIdx < 0) tourIdx = 0;
+  renderTour();
+}
+
+function boot() {
+  ensureRailButtons();
+  ensureChatEmergencyButton();
+
+  const chatPane = document.getElementById('waChatPane');
+  if (chatPane) new MutationObserver(() => ensureChatEmergencyButton()).observe(chatPane, { childList: true, subtree: true });
+  const railEl = document.getElementById('waRail');
+  if (railEl) new MutationObserver(() => ensureRailButtons()).observe(railEl, { childList: true, subtree: true });
+
+  store.subscribe('activeChat', () => setTimeout(ensureChatEmergencyButton, 20));
+  store.subscribe('chats', () => setTimeout(ensureChatEmergencyButton, 20));
+  store.subscribe('nav', () => {
+    setTimeout(ensureRailButtons, 30);
+    if (tourActive) setTimeout(positionTour, 80);
+  });
+
+  window.addEventListener('resize', positionTour);
+
+  // Sync live state every 6s (keeps Render cloud bridge fresh without requiring WS tunnel)
+  setInterval(async () => {
+    try {
+      const r = await fetch('/api/status');
+      if (r.ok) store.setGateway(await r.json());
+    } catch (_) {}
+  }, 6000);
+
+  try {
+    if (!localStorage.getItem(TOUR_STORAGE_KEY)) setTimeout(startTour, 1200);
+  } catch (_) {}
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+else setTimeout(boot, 200);

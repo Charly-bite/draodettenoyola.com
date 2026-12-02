@@ -1,0 +1,1175 @@
+/* ==========================================================================
+   WAOS v2 — 1:1 WhatsApp Web Full-Bleed Shell, Rail, Sidebar & Responsive
+   ========================================================================== */
+
+.wa-shell {
+  display: grid;
+  height: var(--app-h, 100dvh);
+  width: 100vw;
+  grid-template-columns: var(--rail-w) var(--sidebar-w) minmax(0, 1fr) var(--drawer, 0px);
+  background: var(--wa-panel);
+  overflow: hidden;
+}
+
+.wa-shell[data-drawer-open="true"] {
+  --drawer: 360px;
+}
+
+/* ==========================================================================
+   Left 64px Icon Rail (Authentic WhatsApp Web circular active pill — no bar)
+   ========================================================================== */
+.wa-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  width: var(--rail-w);
+  padding: 10px 12px;
+  background: var(--wa-rail);
+  border-right: 1px solid var(--wa-divider);
+  z-index: 20;
+  user-select: none;
+}
+
+.wa-rail-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.wa-rail-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: var(--wa-text-secondary);
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+.wa-rail-btn:hover {
+  background: var(--wds-surface-highlight);
+  color: var(--wa-text-primary);
+}
+
+.wa-rail-btn.is-active {
+  background: var(--wa-rail-active);
+  color: var(--wa-text-primary);
+}
+
+.wa-rail-btn.is-active .wa-svg {
+  color: var(--wa-text-primary);
+}
+
+/* Rail profile/self avatar at the bottom */
+.wa-rail-self {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.wa-rail-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  color: var(--wds-accent);
+  margin-bottom: 4px;
+}
+
+.wa-rail-badge {
+  position: absolute;
+  top: 2px;
+  right: 1px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--wa-unread-bg);
+  color: var(--wa-unread-fg);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+  border: 2px solid var(--wa-rail);
+}
+
+.wa-rail-dot {
+  position: absolute;
+  bottom: 5px;
+  right: 5px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1.5px solid var(--wa-rail);
+  background: var(--wa-accent);
+}
+
+.wa-rail-dot.is-warn { background: var(--waos-warn); }
+.wa-rail-dot.is-error { background: var(--waos-error); }
+.wa-rail-dot.is-muted { background: var(--wa-text-muted); }
+
+.wa-rail-divider {
+  width: 28px;
+  height: 1px;
+  background: var(--wa-divider);
+  margin: 4px 0;
+}
+
+/* ==========================================================================
+   380px Sidebar (Chats / Statuses / Groups)
+   ========================================================================== */
+.wa-sidebar {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--wa-panel);
+  border-right: 1px solid var(--wa-divider);
+  overflow: hidden;
+}
+
+.wa-sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-h);
+  padding: 0 12px 0 20px;
+  flex-shrink: 0;
+  background: var(--wa-panel);
+}
+
+.wa-sidebar-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--wa-text-primary);
+}
+
+/* Official wordmark used as the "WhatsApp" title in the chats header */
+.wa-sidebar-wordmark {
+  display: inline-flex;
+  align-items: center;
+  color: var(--wds-accent);
+}
+
+.wa-sidebar-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.wa-mobile-only {
+  display: none;
+}
+
+/* Sticky Search Bar (never destroyed on chat updates!) */
+.wa-search-bar {
+  padding: 0 var(--row-inset) 8px;
+  flex-shrink: 0;
+  background: var(--wa-panel);
+}
+
+/* WDS 2026 40px search pill (radius 1000px) */
+.wa-search-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: var(--search-h);
+  padding: 0 8px 0 14px;
+  border-radius: var(--search-radius);
+  background: var(--wa-search-bg);
+  border: 1px solid transparent;
+  transition: box-shadow var(--dur-fast) ease, background-color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+}
+
+.wa-search-box:focus-within {
+  background: var(--wds-surface-default);
+  border-color: var(--wa-accent);
+  box-shadow: none;
+}
+
+.wa-search-icon {
+  display: inline-flex;
+  color: var(--wa-text-secondary);
+  flex-shrink: 0;
+}
+
+.wa-search-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  background: transparent;
+  color: var(--wa-text-primary);
+  font-size: 15px;
+  outline: none;
+}
+
+.wa-search-input:focus-visible {
+  outline: none;
+}
+
+.wa-search-input::placeholder {
+  color: var(--wa-text-secondary);
+}
+
+.wa-search-input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.wa-search-clear {
+  width: 26px;
+  height: 26px;
+}
+
+/* Filter Chips */
+.wa-filter-chips {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 var(--row-inset) 8px 16px;
+  flex-shrink: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.wa-filter-chips::-webkit-scrollbar {
+  display: none;
+}
+
+/* WDS 2026 32px filter chip (radius 9999px, outlined when idle) */
+.wa-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--chip-h);
+  padding: 0 12px;
+  border-radius: var(--chip-radius);
+  background: var(--wa-chip-bg);
+  color: var(--wa-text-secondary);
+  border: 1px solid var(--wa-border-subtle);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+}
+
+.wa-chip:hover {
+  background: var(--wa-chip-hover);
+}
+
+.wa-chip.is-active {
+  background: var(--wa-chip-active-bg);
+  color: var(--wa-chip-active-fg);
+  border-color: transparent;
+}
+
+.wa-chip-count {
+  font-size: 11.5px;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+/* Connection Status Banner */
+.wa-conn-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--waos-warn-soft);
+  color: var(--wa-text-primary);
+  font-size: 12.5px;
+  border-bottom: 1px solid var(--wa-divider);
+  flex-shrink: 0;
+}
+
+.wa-conn-banner.is-error {
+  background: var(--waos-error-soft);
+}
+
+.wa-conn-banner-btn {
+  margin-left: auto;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--wa-surface-elevated);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Scrollable Chat List */
+.wa-chat-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  padding: 0 8px 8px;
+}
+
+/* WDS 2026 Chat Row: inset 12px rounded card rows, no dividers */
+.wa-chat-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: var(--row-h);
+  padding: 0 12px;
+  border-radius: var(--row-radius);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color var(--dur-fast) ease;
+}
+
+.wa-chat-row::after {
+  content: none;
+}
+
+.wa-chat-row:hover {
+  background: var(--wa-row-hover);
+}
+
+.wa-chat-row.is-active {
+  background: var(--wa-row-active);
+}
+
+.wa-chat-row.is-selected {
+  background: var(--wa-accent-soft);
+}
+
+/* Avatar (official WDS pastel pair: --avatar-bg surface + --avatar-fg initials) */
+.wa-avatar {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--avatar-fg, var(--avatar-content-default));
+  overflow: visible;
+  user-select: none;
+}
+
+.wa-avatar--sm {
+  width: 40px;
+  height: 40px;
+  font-size: 15px;
+}
+
+.wa-avatar--lg {
+  width: 88px;
+  height: 88px;
+  font-size: 32px;
+}
+
+.wa-avatar-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--avatar-bg, var(--avatar-surface-default));
+  color: var(--avatar-fg, var(--avatar-content-default));
+  box-shadow: inset 0 0 0 1px var(--wds-outline);
+}
+
+.wa-avatar-initials {
+  line-height: 1;
+  letter-spacing: .01em;
+}
+
+.wa-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Subtle 6px WAOS status dot on chat avatar */
+.wa-avatar-waos-dot {
+  position: absolute;
+  right: 1px;
+  bottom: 1px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--wa-panel);
+}
+
+.wa-avatar-waos-dot[data-kind="worker"] { background: var(--waos-worker); }
+.wa-avatar-waos-dot[data-kind="engine"] { background: var(--waos-ai); }
+.wa-avatar-waos-dot[data-kind="breaker"] { background: var(--waos-warn); }
+
+.wa-chat-row-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.wa-chat-row-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.wa-chat-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--wa-text-primary);
+}
+
+.wa-chat-row.has-unread .wa-chat-name {
+  font-weight: 600;
+}
+
+.wa-chat-time {
+  flex-shrink: 0;
+  font-size: 12px;
+  color: var(--wa-text-secondary);
+}
+
+.wa-chat-row.has-unread .wa-chat-time {
+  color: var(--wa-unread-bg);
+  font-weight: 600;
+}
+
+.wa-chat-row-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 20px;
+}
+
+.wa-chat-preview {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13.5px;
+  color: var(--wa-text-secondary);
+  overflow: hidden;
+}
+
+.wa-chat-preview-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wa-chat-preview.is-typing {
+  color: var(--wa-accent);
+  font-weight: 500;
+}
+
+.wa-chat-draft-tag {
+  color: var(--wa-accent);
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.wa-chat-row-meta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.wa-unread-badge {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--wa-unread-bg);
+  color: var(--wa-unread-fg);
+  font-size: 11.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wa-meta-icon {
+  color: var(--wa-text-secondary);
+  display: inline-flex;
+}
+
+.wa-chat-chevron {
+  opacity: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--wa-text-secondary);
+  transition: opacity 120ms ease, background-color 120ms ease;
+}
+
+.wa-chat-row:hover .wa-chat-chevron,
+.wa-chat-row:focus-within .wa-chat-chevron {
+  opacity: 1;
+}
+
+.wa-chat-chevron:hover {
+  background: var(--wa-border-subtle);
+}
+
+/* Archived banner row inside chat list */
+.wa-archived-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 48px;
+  padding: 0 18px;
+  width: 100%;
+  text-align: left;
+  color: var(--wa-text-primary);
+  font-size: 14.5px;
+  font-weight: 500;
+  border-bottom: 1px solid var(--wa-divider);
+}
+
+.wa-archived-bar:hover {
+  background: var(--wa-row-hover);
+}
+
+.wa-archived-count {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--wa-accent);
+}
+
+/* Status Ring (Novedades): same 48px column as chat avatars, avatar centred inside the ring */
+.wa-status-ring {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  padding: 2px;
+  border: 2px solid var(--wa-accent);
+  border-radius: 50%;
+}
+.wa-status-ring > .wa-avatar {
+  width: 100%;
+  height: 100%;
+}
+
+.wa-empty-list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 48px 24px;
+  text-align: center;
+  color: var(--wa-text-secondary);
+  font-size: 13.5px;
+}
+
+/* ==========================================================================
+   Main Pane & Right Drawer
+   ========================================================================== */
+.wa-main {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--wa-canvas);
+  overflow: hidden;
+}
+
+.wa-chat-pane,
+.wa-full-pane {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.wa-drawer {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--wa-panel);
+  border-left: 1px solid var(--wa-divider);
+  overflow: hidden;
+}
+
+/* Medium Viewports (drawer overlays cleanly instead of squeezing chat) */
+@media (max-width: 1180px) {
+  .wa-shell[data-drawer-open="true"] {
+    --drawer: 0px;
+  }
+
+  .wa-shell[data-drawer-open="true"] .wa-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(380px, 92vw);
+    z-index: var(--z-drawer-mobile);
+    box-shadow: -8px 0 32px rgba(0, 0, 0, 0.35);
+  }
+}
+
+/* Compact Desktop Sidebar */
+@media (max-width: 960px) and (min-width: 769px) {
+  :root {
+    --sidebar-w: 320px;
+  }
+}
+
+/* ==========================================================================
+   Mobile Single-Column Responsive (<=768px) — Zero Colliding Widgets, 16px Inputs
+   ========================================================================== */
+@media (max-width: 768px) {
+  .wa-shell,
+  .wa-shell[data-drawer-open="true"] {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 1fr) auto;
+    --drawer: 0px;
+  }
+
+  .wa-mobile-only {
+    display: inline-flex;
+  }
+
+  .wa-search-input,
+  .wa-composer-textarea,
+  .wa-sticker-search,
+  .waos-input,
+  .waos-textarea,
+  .waos-select {
+    font-size: 16px;
+  }
+
+  .wa-rail {
+    grid-row: 2;
+    flex-direction: row;
+    justify-content: space-around;
+    width: auto;
+    height: calc(56px + env(safe-area-inset-bottom, 0px));
+    padding: 4px 8px calc(4px + env(safe-area-inset-bottom, 0px));
+    border-right: none;
+    border-top: 1px solid var(--wa-divider);
+  }
+
+  .wa-rail-group {
+    flex-direction: row;
+    justify-content: space-around;
+    width: auto;
+    flex: 1;
+    gap: 2px;
+  }
+
+  /* X9: Hide desktop bottom rail utility icons on mobile bottom bar (surfaced in header) */
+  .wa-rail-group--bottom {
+    display: none;
+  }
+
+  .wa-rail-divider {
+    display: none;
+  }
+
+  .wa-sidebar,
+  .wa-main {
+    grid-row: 1;
+    grid-column: 1;
+  }
+
+  body[data-mobile-view="list"] .wa-main {
+    display: none;
+  }
+
+  body[data-mobile-view="list"] .wa-sidebar {
+    display: flex;
+    border-right: none;
+  }
+
+  body[data-mobile-view="chat"] .wa-sidebar {
+    display: none;
+  }
+
+  body[data-mobile-view="chat"] .wa-main {
+    display: flex;
+  }
+
+  /* Hide bottom nav inside an open chat so composer sits cleanly edge-to-edge */
+  body[data-mobile-view="chat"][data-nav-tab="chats"] .wa-rail {
+    display: none;
+  }
+
+  .wa-drawer {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    z-index: var(--z-drawer-mobile);
+    border-left: none;
+  }
+}
+
+/* ==========================================================================
+   Context Menu & Toast & Auth Overlay
+   ========================================================================== */
+.wa-context-menu {
+  position: fixed;
+  min-width: 212px;
+  padding: 8px;
+  border-radius: var(--popover-radius);
+  background: var(--wa-surface-elevated);
+  border: 1px solid var(--wa-border-subtle);
+  box-shadow: var(--wa-popover-shadow);
+  z-index: var(--z-context);
+  animation: waPopIn var(--dur-med) var(--ease-standard);
+}
+
+.wa-context-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  text-align: left;
+  font-size: 14.5px;
+  color: var(--wa-text-primary);
+}
+
+.wa-context-item .wa-svg {
+  color: var(--wa-text-secondary);
+}
+
+.wa-context-item:hover {
+  background: var(--wds-surface-highlight);
+}
+
+.wa-context-item.is-danger .wa-svg {
+  color: currentColor;
+}
+
+.wa-context-item.is-danger {
+  color: var(--waos-error);
+}
+
+.wa-toast-host {
+  position: fixed;
+  left: 50%;
+  bottom: 76px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  z-index: var(--z-toast);
+  pointer-events: none;
+}
+
+.wa-toast {
+  padding: 9px 16px;
+  border-radius: 12px;
+  background: var(--wds-surface-inverse);
+  color: var(--wds-content-inverse);
+  font-size: 14px;
+  box-shadow: var(--wds-shadow-2);
+  border: 1px solid transparent;
+  animation: waToastIn 160ms ease;
+}
+
+.wa-toast.is-error {
+  border-color: var(--waos-error);
+}
+
+@keyframes waToastIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.wa-auth-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-auth);
+  background: var(--wds-dimmer);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.wa-auth-card {
+  width: min(400px, 100%);
+  padding: 32px 24px;
+  border-radius: var(--modal-radius);
+  background: var(--wa-panel);
+  border: 1px solid var(--wa-divider);
+  box-shadow: var(--wa-popover-shadow);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.wa-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 24px;
+  border-radius: 999px;
+  background: var(--wa-accent);
+  color: var(--wds-content-on-accent);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 140ms ease;
+}
+
+.wa-btn-primary:hover {
+  background: var(--wa-accent-hover);
+}
+
+.wa-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: var(--wa-chip-bg);
+  color: var(--wa-text-primary);
+  font-size: 13.5px;
+  font-weight: 500;
+  border: 1px solid var(--wa-border-subtle);
+}
+
+.wa-btn-secondary:hover {
+  background: var(--wa-chip-hover);
+}
+
+/* ==========================================================================
+   WDS 2026 Popovers & Dropdown Menus
+   ========================================================================== */
+@keyframes waPopIn {
+  from { opacity: 0; transform: scale(.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.wa-menu {
+  position: fixed;
+  min-width: 220px;
+  max-width: min(340px, 92vw);
+  max-height: min(480px, 80vh);
+  overflow-y: auto;
+  padding: 8px;
+  border-radius: var(--popover-radius);
+  background: var(--wa-surface-elevated);
+  border: 1px solid var(--wa-border-subtle);
+  box-shadow: var(--wa-popover-shadow);
+  z-index: var(--z-popover);
+  transform-origin: top right;
+  animation: waPopIn var(--dur-med) var(--ease-standard);
+}
+
+.wa-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  text-align: left;
+  font-size: 14.5px;
+  color: var(--wa-text-primary);
+}
+
+.wa-menu-item .wa-svg {
+  color: var(--wa-text-secondary);
+}
+
+.wa-menu-item:hover,
+.wa-menu-item:focus-visible {
+  background: var(--wds-surface-highlight);
+}
+
+.wa-menu-item.is-danger {
+  color: var(--waos-error);
+}
+
+.wa-menu-item.is-danger .wa-svg {
+  color: currentColor;
+}
+
+.wa-menu-sep {
+  height: 1px;
+  margin: 6px 4px;
+  background: var(--wa-divider);
+}
+
+.wa-menu-label {
+  padding: 8px 12px 4px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--wa-text-secondary);
+}
+
+.wa-tooltip {
+  position: fixed;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--wds-surface-inverse);
+  color: var(--wds-content-inverse);
+  font-size: 12.5px;
+  pointer-events: none;
+  z-index: var(--z-toast);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   WDS 2026 Modals (dimmer + 24px radius sheet)
+   ========================================================================== */
+.wa-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--wds-dimmer);
+  animation: waFadeIn var(--dur-med) ease;
+}
+
+@keyframes waFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.wa-modal {
+  display: flex;
+  flex-direction: column;
+  width: min(480px, 100%);
+  max-height: min(720px, calc(var(--app-h, 100dvh) - 48px));
+  border-radius: var(--modal-radius);
+  background: var(--wa-surface-elevated);
+  color: var(--wa-text-primary);
+  box-shadow: var(--wa-popover-shadow);
+  overflow: hidden;
+  animation: waPopIn var(--dur-med) var(--ease-emphasized);
+}
+
+.wa-modal--wide {
+  width: min(720px, 100%);
+}
+
+.wa-modal-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 16px 16px 8px 24px;
+  flex-shrink: 0;
+}
+
+.wa-modal-title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--wa-text-primary);
+}
+
+.wa-modal-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 8px 24px 16px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--wa-text-secondary);
+}
+
+.wa-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 24px 24px;
+  flex-shrink: 0;
+}
+
+.wa-btn-text {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  color: var(--wds-content-action-emphasized);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.wa-btn-text:hover {
+  background: var(--wa-accent-soft);
+}
+
+.wa-btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 24px;
+  border-radius: 999px;
+  background: var(--wds-negative);
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.wa-btn-danger:hover {
+  background: var(--wds-negative-emphasized);
+}
+
+/* Form controls (WDS outlined fields + switch) */
+.wa-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--wa-text-secondary);
+}
+
+.wa-text-input {
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid var(--wa-border-subtle);
+  background: var(--wa-input-bg);
+  color: var(--wa-text-primary);
+  font-size: 15px;
+  outline: none;
+}
+
+.wa-text-input:focus {
+  border-color: var(--wa-accent);
+  box-shadow: 0 0 0 1px var(--wa-accent);
+}
+
+.wa-switch {
+  position: relative;
+  width: 36px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--wds-content-disabled);
+  transition: background-color var(--dur-fast) ease;
+  flex-shrink: 0;
+}
+
+.wa-switch::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .3);
+  transition: transform var(--dur-fast) var(--ease-standard);
+}
+
+.wa-switch.is-on,
+.wa-switch[aria-checked="true"] {
+  background: var(--wa-accent);
+}
+
+.wa-switch.is-on::after,
+.wa-switch[aria-checked="true"]::after {
+  transform: translateX(16px);
+}
+
+/* Section headings inside sidebar lists (e.g. "Recientes", "Vistos") */
+.wa-section-title {
+  padding: 16px 12px 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--wds-content-action-emphasized);
+  letter-spacing: .01em;
+}
+
+/* Mobile: full-width rows keep 8px inset; modals become bottom sheets */
+@media (max-width: 768px) {
+  .wa-chat-list {
+    padding: 0 8px 8px;
+  }
+
+  .wa-modal-backdrop {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .wa-modal {
+    width: 100%;
+    border-radius: var(--modal-radius) var(--modal-radius) 0 0;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+
+/* ==========================================================================
+   Wave 2 integration — classes emitted by Tasks 3/4/5 JS
+   ========================================================================== */
+.wa-chat-avatar-slot { flex-shrink: 0; display: inline-flex; }
+.wa-menu-item-text { display: flex; flex-direction: column; gap: 2px; }
+.wa-profile-popover { min-width: 280px; max-width: min(340px, calc(100vw - 32px)); }
+.wa-status-stealth-note { margin: 8px 16px; font-size: 12px; }
+
+/* Checkbox inside picker chat rows (forward modal) — not absolutely positioned */
+.wa-chat-row .wa-select-check {
+  position: static;
+  transform: none;
+  flex-shrink: 0;
+}
+.wa-chat-row.is-selected .wa-select-check {
+  border-color: var(--wa-accent);
+  background: var(--wa-accent);
+  color: var(--wds-content-on-accent);
+}

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; style-src-elem 'self'; object-src 'none'; base-uri 'none'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' ws: wss:;">
+  <meta name="theme-color" content="#111B21">
+  <title>WhatsApp · WAOS v2</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/v2/css/tokens.css">
+  <link rel="stylesheet" href="/v2/css/layout.css">
+  <link rel="stylesheet" href="/v2/css/chat.css">
+  <link rel="stylesheet" href="/v2/css/waos.css">
+  <link rel="stylesheet" href="/v2/css/admin.css">
+  <!-- Flatten the ES-module waterfall (kept in sync by test/v2Dom.test.mjs) -->
+  <link rel="modulepreload" href="/v2/js/api.js">
+  <link rel="modulepreload" href="/v2/js/app.js">
+  <link rel="modulepreload" href="/v2/js/dom.js">
+  <link rel="modulepreload" href="/v2/js/media/ptt-player.js">
+  <link rel="modulepreload" href="/v2/js/media/ptt-recorder.js">
+  <link rel="modulepreload" href="/v2/js/media/waveform.js">
+  <link rel="modulepreload" href="/v2/js/socket.js">
+  <link rel="modulepreload" href="/v2/js/store.js">
+  <link rel="modulepreload" href="/v2/js/productivity.js">
+  <link rel="modulepreload" href="/v2/js/views/admin/analytics.js">
+  <link rel="modulepreload" href="/v2/js/views/admin/batch.js">
+  <link rel="modulepreload" href="/v2/js/views/admin/benchmarks.js">
+  <link rel="modulepreload" href="/v2/js/views/admin/charts.js">
+  <link rel="modulepreload" href="/v2/js/views/admin/contacts.js">
+  <link rel="modulepreload" href="/v2/js/views/admin/index.js">
+  <link rel="modulepreload" href="/v2/js/views/admin/lab.js">
+  <link rel="modulepreload" href="/v2/js/views/admin/logs.js">
+  <link rel="modulepreload" href="/v2/js/views/admin/memory.js">
+  <link rel="modulepreload" href="/v2/js/views/admin/personality.js">
+  <link rel="modulepreload" href="/v2/js/views/admin/productivity.js">
+  <link rel="modulepreload" href="/v2/js/views/admin/vault-crypto.js">
+  <link rel="modulepreload" href="/v2/js/views/bubble.js">
+  <link rel="modulepreload" href="/v2/js/views/chat.js">
+  <link rel="modulepreload" href="/v2/js/views/chatlist.js">
+  <link rel="modulepreload" href="/v2/js/views/composer.js">
+  <link rel="modulepreload" href="/v2/js/views/drawer.js">
+  <link rel="modulepreload" href="/v2/js/views/emoji-data.js">
+  <link rel="modulepreload" href="/v2/js/views/hovercard.js">
+  <link rel="modulepreload" href="/v2/js/views/lightbox.js">
+  <link rel="modulepreload" href="/v2/js/views/media-preview.js">
+  <link rel="modulepreload" href="/v2/js/views/modals.js">
+  <link rel="modulepreload" href="/v2/js/views/productivity-ui.js">
+  <link rel="modulepreload" href="/v2/js/views/ops.js">
+  <link rel="modulepreload" href="/v2/js/views/qr.js">
+  <link rel="modulepreload" href="/v2/js/views/rail.js">
+  <link rel="modulepreload" href="/v2/js/views/search.js">
+  <link rel="modulepreload" href="/v2/js/views/statuses.js">
+</head>
+<body data-mobile-view="list" data-nav-tab="chats">
+  <div id="app" class="wa-shell" data-drawer-open="false">
+    <!-- Left 64px Icon Rail (desktop) / Bottom Bar (mobile) -->
+    <nav id="waRail" class="wa-rail" aria-label="Navegación principal"></nav>
+
+    <!-- 380px Left Column: Chat List / Statuses / Groups -->
+    <aside id="waSidebar" class="wa-sidebar" aria-label="Lista de conversaciones">
+      <header id="waSidebarHeader" class="wa-sidebar-header"></header>
+      <div id="waSearchBar" class="wa-search-bar">
+        <div class="wa-search-box">
+          <span id="waSearchIcon" class="wa-search-icon" aria-hidden="true"></span>
+          <input
+            id="chatSearchInput"
+            class="wa-search-input"
+            type="search"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Buscar o iniciar un chat"
+            aria-label="Buscar chats"
+          >
+          <button
+            id="chatSearchClear"
+            type="button"
+            class="wa-icon-btn wa-search-clear"
+            data-action="clear-chat-search"
+            aria-label="Limpiar búsqueda"
+            hidden
+          ></button>
+        </div>
+      </div>
+      <div id="waFilterChips" class="wa-filter-chips" role="tablist" aria-label="Filtros de chat"></div>
+      <div id="waConnectionBanner" class="wa-conn-banner" hidden></div>
+      <div id="waChatList" class="wa-chat-list" role="list"></div>
+    </aside>
+
+    <!-- Fluid Main Pane: Active Chat Canvas OR Ops / QR view -->
+    <main id="waMain" class="wa-main">
+      <section id="waChatPane" class="wa-chat-pane" aria-label="Conversación activa"></section>
+      <section id="waOpsPane" class="wa-full-pane" aria-label="WAOS Ops y Telemetría" hidden></section>
+      <section id="waQrPane" class="wa-full-pane" aria-label="Conexión y Código QR" hidden></section>
+      <section id="waAdminPane" class="wa-full-pane adm-pane" aria-label="WAOS Control Center" hidden></section>
+    </main>
+
+    <!-- Collapsible Right WAOS Drawer (AI Control / Co-Pilot / Search / Info) -->
+    <aside id="waDrawer" class="wa-drawer" aria-label="Panel WAOS" hidden></aside>
+  </div>
+
+  <!-- Lightbox Overlay -->
+  <div id="waLightbox" class="wa-lightbox" role="dialog" aria-modal="true" aria-label="Visor multimedia" hidden></div>
+
+  <!-- Context Menu Popover -->
+  <div id="waContextMenu" class="wa-context-menu" role="menu" hidden></div>
+
+  <!-- Auth Required Overlay (shown cleanly on 401, zero hardcoded credentials) -->
+  <div id="waAuthOverlay" class="wa-auth-overlay" role="dialog" aria-modal="true" hidden></div>
+
+  <!-- Modal host (new chat, forward, delete, info) + stealth status viewer -->
+  <div id="waModalHost"></div>
+  <div id="waStatusViewer" hidden></div>
+
+  <!-- Subtle Toast Container -->
+  <div id="waToastHost" class="wa-toast-host" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="/v2/js/app.js"></script>
+</body>
+</html>

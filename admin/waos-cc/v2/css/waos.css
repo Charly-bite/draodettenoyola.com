@@ -1,0 +1,1468 @@
+/* ==========================================================================
+   WAOS v2 — Unobtrusive WAOS Superpowers (Pills, Drawer, Search, Ops, QR)
+   ========================================================================== */
+
+/* Compact Meta Chip on Chat Rows (max 1 chip: Worker / Co-Pilot / Breaker) */
+.waos-row-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 4px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.waos-row-chip[data-kind="worker"] {
+  background: var(--waos-worker-soft);
+  color: var(--waos-worker);
+}
+
+.waos-row-chip[data-kind="engine"] {
+  background: var(--waos-ai-soft);
+  color: var(--waos-ai);
+}
+
+.waos-row-chip[data-kind="breaker"] {
+  background: var(--waos-warn-soft);
+  color: var(--waos-warn);
+}
+
+/* Single Unobtrusive Header Sparkle Pill (X9: icon-only when manual!) */
+.waos-sparkle-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  min-width: 32px;
+  padding: 0 11px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  background: var(--wa-chip-bg);
+  color: var(--wa-text-secondary);
+  border: 1px solid var(--wa-border-subtle);
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.waos-sparkle-pill.is-icon-only {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  background: transparent;
+  border-color: transparent;
+}
+
+.waos-sparkle-pill:hover {
+  background: var(--wa-chip-hover);
+  color: var(--wa-text-primary);
+}
+
+.waos-sparkle-pill[data-owner="engine"] {
+  background: var(--waos-ai-soft);
+  border-color: var(--waos-ai-border);
+  color: var(--waos-ai);
+}
+
+.waos-sparkle-pill[data-owner="worker"] {
+  background: var(--waos-worker-soft);
+  border-color: rgba(0, 168, 132, 0.35);
+  color: var(--waos-worker);
+}
+
+.waos-sparkle-pill[data-breaker="true"] {
+  background: var(--waos-warn-soft);
+  border-color: rgba(245, 158, 11, 0.45);
+  color: var(--waos-warn);
+}
+
+/* ==========================================================================
+   Right Collapsible WAOS Drawer
+   ========================================================================== */
+.waos-drawer-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: var(--header-h);
+  padding: 0 12px 0 14px;
+  background: var(--wa-header);
+  border-bottom: 1px solid var(--wa-divider);
+  flex-shrink: 0;
+}
+
+.waos-drawer-title {
+  font-size: 15px;
+  font-weight: 600;
+  flex: 1;
+}
+
+.waos-drawer-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--wa-divider);
+  background: var(--wa-panel);
+  flex-shrink: 0;
+}
+
+.waos-drawer-tab {
+  flex: 1;
+  height: 40px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--wa-text-secondary);
+  border-bottom: 2px solid transparent;
+}
+
+.waos-drawer-tab.is-active {
+  color: var(--wa-accent);
+  border-bottom-color: var(--wa-accent);
+}
+
+.waos-drawer-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.waos-card {
+  padding: 16px;
+  border-radius: var(--card-radius);
+  background: var(--wa-surface);
+  border: 1px solid var(--wa-divider);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.waos-card--centered {
+  align-items: center;
+  text-align: center;
+}
+
+.waos-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.waos-card-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--wa-text-secondary);
+}
+
+.waos-muted-note {
+  font-size: 13px;
+  color: var(--wa-text-secondary);
+  line-height: 1.45;
+}
+
+.waos-sub-meta {
+  font-size: 11.5px;
+  color: var(--wa-text-secondary);
+}
+
+.waos-mono-id {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--wa-text-secondary);
+  word-break: break-all;
+}
+
+.waos-profile-name {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.waos-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12.5px;
+  color: var(--wa-text-secondary);
+}
+
+/* Segmented Control (Manual / Co-Pilot / Worker) */
+.waos-segmented {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 3px;
+  border-radius: 8px;
+  background: var(--wa-panel);
+  border: 1px solid var(--wa-divider);
+}
+
+.waos-seg-btn {
+  height: 32px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--wa-text-secondary);
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.waos-seg-btn:hover {
+  color: var(--wa-text-primary);
+}
+
+.waos-seg-btn.is-active {
+  background: var(--wa-accent);
+  color: var(--wds-content-on-accent);
+}
+
+.waos-seg-btn.is-active[data-mode="engine"] {
+  background: var(--waos-ai);
+  color: #FFFFFF;
+}
+
+.waos-seg-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.waos-alert-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--waos-warn-soft);
+  color: var(--waos-warn);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.waos-field-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13.5px;
+}
+
+.waos-btn-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.waos-select,
+.waos-input {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid var(--wa-border-subtle);
+  background: var(--wa-input-bg);
+  color: var(--wa-text-primary);
+  font-size: 13.5px;
+}
+
+.waos-textarea {
+  width: 100%;
+  min-height: 68px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--wa-divider);
+  background: var(--wa-input-bg);
+  color: var(--wa-text-primary);
+  font-size: 13px;
+  resize: vertical;
+}
+
+/* Co-Pilot Suggestion Cards */
+.waos-suggestion-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.waos-suggestion-card {
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--wa-panel);
+  border: 1px solid var(--wa-divider);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.waos-suggestion-tone {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--waos-ai);
+  text-transform: uppercase;
+}
+
+.waos-suggestion-text {
+  font-size: 13.5px;
+  line-height: 1.4;
+  white-space: pre-wrap;
+}
+
+.waos-suggestion-sticker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: var(--wa-surface);
+  font-size: 12px;
+  color: var(--wa-text-secondary);
+}
+
+.waos-suggestion-sticker img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.waos-suggestion-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.waos-mini-btn {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--wa-chip-bg);
+  color: var(--wa-text-primary);
+}
+
+.waos-mini-btn:hover {
+  background: var(--wa-chip-hover);
+}
+
+.waos-mini-btn--accent {
+  background: var(--wa-accent-soft);
+  color: var(--wa-accent);
+}
+
+/* Inline Search Results */
+.waos-search-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.waos-search-hit {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  text-align: left;
+  background: var(--wa-surface);
+  border: 1px solid transparent;
+}
+
+.waos-search-hit:hover {
+  background: var(--wa-row-hover);
+  border-color: var(--wa-divider);
+}
+
+.waos-search-hit-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: var(--wa-text-secondary);
+}
+
+.waos-search-hit-text {
+  font-size: 13px;
+  color: var(--wa-text-primary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.waos-search-hit mark {
+  background: var(--wa-accent-soft);
+  color: var(--wa-accent);
+  border-radius: 2px;
+  padding: 0 2px;
+}
+
+/* Contact Info Gallery Grid */
+.waos-media-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.waos-media-thumb {
+  aspect-ratio: 1;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--wa-panel);
+}
+
+.waos-media-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ==========================================================================
+   Dedicated Full-Pane Views (Ops Telemetry & QR Connection)
+   ========================================================================== */
+.waos-pane-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-h);
+  padding: 0 20px;
+  background: var(--wa-header);
+  border-bottom: 1px solid var(--wa-divider);
+  flex-shrink: 0;
+}
+
+.waos-pane-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.waos-pane-title {
+  font-size: 16px;
+}
+
+.waos-pane-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 20px;
+  background: var(--wa-panel);
+}
+
+.waos-ops-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.waos-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.waos-kpi-box {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--wa-panel);
+  border: 1px solid var(--wa-divider);
+}
+
+.waos-kpi-val {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--wa-text-primary);
+}
+
+.waos-kpi-lbl {
+  font-size: 11.5px;
+  color: var(--wa-text-secondary);
+}
+
+.waos-bar-track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--wa-panel);
+  overflow: hidden;
+  display: flex;
+}
+
+.waos-bar-seg--green { background: var(--wa-accent); }
+.waos-bar-seg--yellow { background: var(--waos-warn); }
+.waos-bar-seg--red { background: var(--waos-error); }
+
+.waos-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--wa-accent-soft);
+  color: var(--wa-accent);
+}
+
+.waos-status-pill.is-warn {
+  background: var(--waos-warn-soft);
+  color: var(--waos-warn);
+}
+
+.waos-status-pill.is-error {
+  background: var(--waos-error-soft);
+  color: var(--waos-error);
+}
+
+.waos-worker-table {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.waos-worker-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--wa-panel);
+  font-size: 12.5px;
+}
+
+/* QR Connection Center */
+.waos-qr-wrap {
+  max-width: 560px;
+  margin: 12px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.waos-qr-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  border-radius: 12px;
+  background: #FFFFFF;
+  align-self: center;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+}
+
+.waos-qr-steps {
+  margin: 4px 0 0 18px;
+  padding: 0;
+  font-size: 13px;
+  color: var(--wa-text-secondary);
+  line-height: 1.6;
+}
+
+.waos-qr-error {
+  padding: 16px;
+  color: #111B21;
+  font-size: 13px;
+  text-align: center;
+}
+
+.waos-danger-details {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  background: var(--waos-error-soft);
+  font-size: 13px;
+}
+
+.waos-danger-details summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--waos-error);
+}
+
+.waos-danger-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.waos-btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 8px;
+  background: var(--waos-error);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.waos-btn-danger:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   WDS 2026 — Co-Pilot suggestion sticker cards & action trio
+   ("Solo Sticker" / "Editar" / "Enviar + Sticker")
+   ========================================================================== */
+.waos-copilot-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.waos-copilot-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: var(--card-radius);
+  background: var(--wa-surface-elevated);
+  border: 1px solid var(--wa-border-subtle);
+  box-shadow: var(--wds-shadow-1);
+}
+
+.waos-copilot-card.is-selected {
+  border-color: var(--waos-ai-border);
+  box-shadow: 0 0 0 1px var(--waos-ai-border), var(--wds-shadow-1);
+}
+
+.waos-copilot-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--waos-ai);
+}
+
+.waos-copilot-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.waos-copilot-text {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  border-radius: 8px 8px 8px 2px;
+  background: var(--wa-bubble-out);
+  color: var(--wa-text-primary);
+  font-size: 14px;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.waos-copilot-sticker {
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: var(--wa-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.waos-copilot-sticker img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.waos-copilot-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.waos-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: var(--wa-chip-bg);
+  color: var(--wa-text-primary);
+  border: 1px solid var(--wa-border-subtle);
+  transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+}
+
+.waos-action-btn:hover {
+  background: var(--wa-chip-hover);
+}
+
+.waos-action-btn--sticker {
+  color: var(--waos-ai);
+  border-color: var(--waos-ai-border);
+  background: var(--waos-ai-soft);
+}
+
+.waos-action-btn--edit {
+  color: var(--wa-text-primary);
+}
+
+.waos-action-btn--send {
+  background: var(--wa-accent);
+  border-color: transparent;
+  color: var(--wds-content-on-accent);
+}
+
+.waos-action-btn--send:hover {
+  background: var(--wa-accent-hover);
+}
+
+/* ==========================================================================
+   RTT / latency traffic-light badges
+   ========================================================================== */
+.waos-rtt-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  background: var(--wa-chip-bg);
+  border: 1px solid var(--wa-border-subtle);
+  color: var(--wa-text-secondary);
+}
+
+.waos-rtt-badge::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--wa-text-muted);
+}
+
+.waos-rtt-badge.is-good::before,
+.waos-rtt-badge[data-level="good"]::before { background: var(--waos-rtt-good); }
+.waos-rtt-badge.is-mid::before,
+.waos-rtt-badge[data-level="mid"]::before { background: var(--waos-rtt-mid); }
+.waos-rtt-badge.is-bad::before,
+.waos-rtt-badge[data-level="bad"]::before { background: var(--waos-rtt-bad); }
+
+.waos-rtt-badge.is-bad,
+.waos-rtt-badge[data-level="bad"] {
+  color: var(--waos-rtt-bad);
+  background: var(--waos-error-soft);
+  border-color: transparent;
+}
+
+/* Generic WAOS status dot (used by rail/ops rows) */
+.waos-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--wa-text-muted);
+  flex-shrink: 0;
+}
+
+.waos-dot.is-ok,
+.waos-dot[data-state="ok"] { background: var(--waos-rtt-good); }
+.waos-dot.is-warn,
+.waos-dot[data-state="warn"] { background: var(--waos-rtt-mid); }
+.waos-dot.is-error,
+.waos-dot[data-state="error"] { background: var(--waos-rtt-bad); }
+
+.waos-select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 32px;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+
+/* Groups auto-reply toggle row */
+.waos-autoreply-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+}
+
+.waos-autoreply-row:hover {
+  background: var(--wa-row-hover);
+}
+
+@media (max-width: 480px) {
+  .waos-copilot-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Wave 2 integration — drawer contact tab (Task 5) */
+.waos-participants-list { max-height: 360px; overflow-y: auto; }
+.waos-media-thumb-badge {
+  position: absolute;
+  inset: auto auto 6px 6px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  pointer-events: none;
+}
+
+/* Profile picture in the contact drawer opens the lightbox (view + download) */
+.waos-profile-avatar-btn {
+  display: inline-flex;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: zoom-in;
+}
+.waos-profile-avatar-btn:focus-visible {
+  outline: 2px solid var(--wa-accent);
+  outline-offset: 3px;
+}
+
+/* Media WhatsApp's CDN no longer serves */
+.wa-media-unavailable {
+  opacity: .75;
+}
+
+/* Drawer switch rows: icon + label on one line (svg is display:block globally) */
+.waos-field-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.waos-field-label > svg {
+  flex-shrink: 0;
+  color: var(--wa-text-secondary);
+}
+
+/* Chat context menu divider */
+.wa-context-sep {
+  height: 1px;
+  margin: 4px 8px;
+  background: var(--wa-divider);
+}
+
+/* Hover trash on bubbles: muted until hovered, red on hover */
+.wa-bubble-act-btn--danger:hover,
+.wa-bubble-act-btn--danger:focus-visible {
+  color: var(--waos-error);
+}
+
+/* Contact drawer danger zone (WhatsApp contact-info footer) */
+.waos-card--danger {
+  display: flex;
+  flex-direction: column;
+  padding: 6px 0;
+}
+.waos-danger-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 12px 18px;
+  border: 0;
+  background: none;
+  color: var(--waos-error);
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+}
+.waos-danger-row:hover {
+  background: var(--wa-row-hover);
+}
+.waos-danger-row.is-safe {
+  color: var(--wa-accent);
+}
+.waos-danger-row > svg {
+  flex-shrink: 0;
+}
+
+/* Blocked contact footer (replaces the composer) */
+.wa-blocked-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-height: 62px;
+  padding: 10px 16px;
+  background: var(--wa-panel);
+  color: var(--wa-text-secondary);
+  font-size: 14px;
+  text-align: center;
+}
+.wa-blocked-bar[hidden] {
+  display: none;
+}
+.wa-blocked-unblock {
+  border: 0;
+  background: none;
+  color: var(--wa-accent);
+  font: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+.wa-blocked-unblock:hover {
+  text-decoration: underline;
+}
+
+
+/* ---------- WAOS IA tab (status · owner · profile · co-pilot · globals) ---------- */
+.waos-segmented--2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.waos-ai-status {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  align-items: flex-start;
+  border-left: 4px solid var(--ai-tone, var(--wa-divider));
+}
+.waos-ai-status[data-tone="ok"] { --ai-tone: var(--wa-accent); --ai-tone-soft: var(--wa-accent-soft); }
+.waos-ai-status[data-tone="warn"] { --ai-tone: var(--waos-warn); --ai-tone-soft: var(--waos-warn-soft); }
+.waos-ai-status[data-tone="danger"] { --ai-tone: var(--waos-error); --ai-tone-soft: var(--waos-error-soft); }
+.waos-ai-status[data-tone="info"] { --ai-tone: var(--waos-worker); --ai-tone-soft: var(--waos-worker-soft); }
+.waos-ai-status[data-tone="muted"] { --ai-tone: var(--wa-text-secondary); --ai-tone-soft: var(--wa-row-hover); }
+
+.waos-ai-status-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--ai-tone-soft);
+  color: var(--ai-tone);
+}
+.waos-ai-status-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.waos-ai-status-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--wa-text-primary);
+}
+.waos-ai-status-text {
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--wa-text-secondary);
+}
+.waos-ai-status-meta {
+  font-size: 12px;
+  color: var(--wa-text-secondary);
+  opacity: .85;
+}
+.waos-ai-fix-btn {
+  align-self: flex-start;
+  margin-top: 6px;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ai-tone);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.waos-ai-hint {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--wa-text-secondary);
+}
+
+.waos-ai-globals > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--wa-text-primary);
+}
+.waos-ai-globals > summary::-webkit-details-marker { display: none; }
+.waos-ai-globals > summary::after {
+  content: "";
+  margin-left: auto;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--wa-text-secondary);
+  border-bottom: 2px solid var(--wa-text-secondary);
+  transform: rotate(-45deg);
+  transition: transform .15s ease;
+}
+.waos-ai-globals[open] > summary::after { transform: rotate(45deg); }
+.waos-ai-globals[open] > summary { margin-bottom: 8px; }
+.waos-ai-globals > summary .waos-sub-meta { font-weight: 400; }
+.waos-ai-global-label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.waos-ai-globals[open] > .waos-field-group {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--wa-divider);
+}
+.waos-ai-globals > .waos-field-row {
+  gap: 12px;
+}
+
+/* ---------- Drawer: links & docs rows ---------- */
+.waos-asset-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.waos-asset-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.waos-asset-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.waos-asset-row:hover,
+.waos-asset-row:focus-visible {
+  background: var(--wa-row-hover);
+  outline: none;
+}
+.waos-asset-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: var(--wa-accent-soft);
+  color: var(--wa-accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+.waos-asset-tile[data-kind="link"] { font-size: 16px; }
+.waos-asset-tile[data-kind="pdf"] { background: var(--waos-error-soft); color: var(--waos-error); }
+.waos-asset-tile[data-kind="word"] { background: rgba(43, 87, 154, .15); color: #2b579a; }
+.waos-asset-tile[data-kind="sheet"] { background: rgba(33, 115, 70, .15); color: #217346; }
+.waos-asset-tile[data-kind="slides"] { background: rgba(196, 89, 17, .15); color: #c45911; }
+.waos-asset-tile[data-kind="archive"],
+.waos-asset-tile[data-kind="other"] { background: var(--waos-warn-soft); color: var(--waos-warn); }
+.waos-asset-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+.waos-asset-title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  font-size: 14px;
+  color: var(--wa-text-primary);
+}
+.waos-asset-title strong {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+.waos-asset-time {
+  flex-shrink: 0;
+  font-size: 12px;
+  color: var(--wa-text-secondary);
+}
+.waos-asset-sub {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12.5px;
+  color: var(--wa-text-secondary);
+}
+.waos-asset-dl {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: var(--wa-text-secondary);
+}
+.waos-asset-dl:hover { background: var(--wa-row-hover); color: var(--wa-accent); }
+
+/* ---------- Hover card ---------- */
+.waos-hovercard {
+  position: fixed;
+  z-index: 9000;
+  width: 300px;
+  max-width: calc(100vw - 16px);
+  border-radius: 12px;
+  background: var(--wa-panel);
+  color: var(--wa-text-primary);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .22), 0 0 0 1px var(--wa-divider);
+  overflow: hidden;
+  pointer-events: auto;
+}
+.waos-hovercard[hidden] { display: none; }
+.waos-hovercard-loading {
+  padding: 14px 16px;
+  font-size: 13px;
+  color: var(--wa-text-secondary);
+}
+.waos-hovercard-inner {
+  display: flex;
+  flex-direction: column;
+}
+.waos-hovercard-img {
+  display: block;
+  width: 100%;
+  max-height: 170px;
+  object-fit: cover;
+  background: var(--wa-row-hover);
+}
+.waos-hovercard-img--doc {
+  max-height: 220px;
+  object-fit: contain;
+  object-position: top;
+}
+.waos-hovercard-doc-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 110px;
+  background: var(--wa-row-hover);
+  color: var(--wa-text-secondary);
+  font-size: 12px;
+  font-weight: 700;
+}
+.waos-hovercard-doc-icon[data-kind="pdf"] { color: var(--waos-error); }
+.waos-hovercard-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 14px 12px;
+  min-width: 0;
+}
+.waos-hovercard-title {
+  font-size: 14px;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+}
+.waos-hovercard-desc {
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--wa-text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.waos-hovercard-host {
+  font-size: 12px;
+  color: var(--wa-accent);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- Native file preview modal ---------- */
+.waos-file-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.waos-file-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  max-height: 72vh;
+  border-radius: 10px;
+  background: var(--wa-row-hover);
+  overflow: hidden;
+}
+.waos-file-frame {
+  width: 100%;
+  height: 72vh;
+  border: 0;
+  background: #fff;
+}
+.waos-file-image,
+.waos-file-video {
+  max-width: 100%;
+  max-height: 72vh;
+}
+.waos-file-audio { width: 90%; }
+.waos-file-stage.is-text { align-items: stretch; justify-content: flex-start; }
+.waos-file-text {
+  margin: 0;
+  width: 100%;
+  max-height: 72vh;
+  overflow: auto;
+  padding: 14px 16px;
+  font: 12.5px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--wa-text-primary);
+}
+.waos-file-other {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 32px 16px;
+  text-align: center;
+  color: var(--wa-text-secondary);
+}
+.waos-file-other strong { color: var(--wa-text-primary); word-break: break-all; }
+.wa-modal--wide:has(.waos-file-preview) {
+  width: min(980px, 96vw);
+  max-width: 96vw;
+}
+
+/* Co-Pilot suggestion: sticker doubles as "send only the sticker" */
+.waos-copilot-actions--2 {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+}
+.waos-copilot-sticker-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: 8px;
+  padding: 6px 12px 6px 6px;
+  border: 1px dashed var(--waos-ai-border);
+  border-radius: 12px;
+  background: var(--waos-ai-soft);
+  color: var(--waos-ai);
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+.waos-copilot-sticker-btn:hover,
+.waos-copilot-sticker-btn:focus-visible {
+  border-style: solid;
+  border-color: var(--waos-ai);
+  outline: none;
+}
+.waos-copilot-sticker-btn:disabled { opacity: .6; cursor: progress; }
+.waos-copilot-sticker-btn img {
+  flex: 0 0 56px;
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+}
+.waos-copilot-sticker-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+a.wa-btn-secondary,
+a.wa-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   Productivity (2026-11-23): scheduled sends, follow-ups, labels, notes,
+   quick replies, global search, summary, admin "Productividad y alertas"
+   ========================================================================== */
+.waos-form { display: flex; flex-direction: column; gap: 10px; }
+.waos-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+.waos-form-grid label { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+textarea.waos-input { height: auto; min-height: 64px; padding: 10px 12px; line-height: 1.45; resize: vertical; font-family: inherit; }
+.waos-chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.waos-chip-row .wa-chip { height: 28px; padding: 0 10px; font-size: 12.5px; cursor: pointer; }
+.waos-check-row { display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--wa-text-primary); cursor: pointer; }
+.waos-check-row input { accent-color: var(--wa-accent); width: 16px; height: 16px; flex-shrink: 0; }
+.waos-check-list { display: flex; flex-direction: column; gap: 6px; }
+.waos-pill {
+  display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 999px;
+  font-size: 11px; font-weight: 600; background: var(--wa-chip-bg); color: var(--wa-text-secondary);
+  border: 1px solid var(--wa-border-subtle); white-space: nowrap;
+}
+.waos-pill[data-status="failed"], .waos-pill[data-status="expired"] { color: var(--waos-error); background: var(--waos-error-soft); border-color: transparent; }
+.waos-pill[data-status="pending"] { color: var(--wa-accent); background: var(--wa-accent-soft); border-color: transparent; }
+.wa-btn-text.is-danger { color: var(--waos-error); }
+.waos-muted-note.is-error { color: var(--waos-error); }
+
+/* Schedule dialog */
+.waos-sched-text { min-height: 96px; }
+.waos-radio-card {
+  display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 12px;
+  border: 1px solid var(--wa-border-subtle); cursor: pointer; background: var(--wa-surface);
+}
+.waos-radio-card > div { display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 0; }
+.waos-radio-card input[type="radio"] { margin-top: 3px; accent-color: var(--wa-accent); }
+.waos-radio-card.is-active { border-color: var(--wa-accent); box-shadow: 0 0 0 1px var(--wa-accent) inset; }
+.waos-radio-card.is-disabled { opacity: .6; cursor: not-allowed; }
+
+/* Scheduled / follow-up lists */
+.waos-sched-list { display: flex; flex-direction: column; gap: 8px; max-height: 60vh; overflow-y: auto; }
+.waos-sched-item { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--wa-border-subtle); background: var(--wa-surface); }
+.waos-sched-item.is-due { border-color: var(--waos-warn); background: var(--waos-warn-soft); }
+.waos-sched-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; }
+.waos-sched-when { font-weight: 600; color: var(--wa-text-primary); }
+.waos-sched-body { font-size: 13.5px; color: var(--wa-text-secondary); white-space: pre-wrap; word-break: break-word; }
+.waos-sched-actions { display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; }
+
+/* Chat strip under the header */
+.waos-chat-strip {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 16px;
+  background: var(--wa-panel); border-bottom: 1px solid var(--wa-divider); flex-shrink: 0;
+}
+.waos-chat-strip[hidden] { display: none; }
+.waos-strip-item {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 2px 10px; border-radius: 999px;
+  background: var(--wa-chip-bg); color: var(--wa-text-secondary); border: 1px solid var(--wa-border-subtle);
+  font-size: 12.5px; font-family: inherit; cursor: pointer; max-width: 100%;
+}
+div.waos-strip-item { cursor: default; }
+.waos-strip-item.is-alert { background: var(--waos-warn-soft); color: var(--wa-text-primary); border-color: var(--waos-warn); }
+.waos-strip-item .wa-btn-text { padding: 0 6px; height: 24px; font-size: 12.5px; }
+.waos-strip-item.is-labels { gap: 4px; }
+
+/* Labels */
+.waos-label-chip {
+  display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 8px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; color: var(--wa-text-primary);
+  background: color-mix(in srgb, var(--label-color, #94a3b8) 18%, transparent);
+}
+.waos-label-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--label-color, #94a3b8); flex-shrink: 0; }
+.waos-label-chip.is-small { height: auto; padding: 0; background: none; }
+.waos-row-labels { display: inline-flex; gap: 2px; align-items: center; }
+.waos-label-list { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.waos-label-pick { display: flex; flex-direction: column; gap: 4px; }
+.waos-label-row { display: flex; align-items: center; gap: 10px; padding: 4px 2px; cursor: pointer; }
+.waos-label-row .waos-sub-meta { margin-left: auto; }
+.waos-label-row input { accent-color: var(--wa-accent); }
+.waos-label-row .wa-icon-btn.is-armed { color: var(--waos-error); }
+.waos-label-new { display: flex; gap: 8px; align-items: center; }
+.waos-swatches { display: flex; gap: 8px; }
+.waos-swatch { width: 22px; height: 22px; border-radius: 50%; border: 2px solid transparent; background: var(--label-color); cursor: pointer; padding: 0; }
+.waos-swatch.is-active { border-color: var(--wa-text-primary); }
+.wa-chip.waos-label-filter { gap: 6px; }
+.wa-chip-count.is-alert { background: var(--waos-warn); color: #111; }
+.waos-follow-icon { color: var(--wa-text-muted); }
+.waos-follow-icon.is-due { color: var(--waos-warn); }
+
+/* Drawer "Organizar" card */
+.waos-organize { display: flex; flex-direction: column; gap: 10px; }
+.waos-organize-line { display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--wa-text-secondary); }
+.waos-organize-line > span { flex: 1; min-width: 0; }
+.waos-note-area { min-height: 72px; }
+
+/* Quick replies */
+.waos-qr-pop {
+  position: absolute; left: 16px; right: 16px; bottom: calc(100% - 4px); z-index: 30;
+  display: flex; flex-direction: column; max-height: 300px; overflow-y: auto; padding: 6px;
+  border-radius: 12px; background: var(--wa-surface-elevated); box-shadow: var(--wa-popover-shadow);
+  border: 1px solid var(--wa-border-subtle);
+}
+.waos-qr-pop[hidden] { display: none; }
+.waos-qr-item {
+  display: flex; gap: 10px; align-items: baseline; padding: 8px 10px; border-radius: 8px; border: 0;
+  background: transparent; color: var(--wa-text-primary); text-align: left; font-family: inherit; font-size: 13.5px; cursor: pointer;
+}
+.waos-qr-item:hover, .waos-qr-item.is-active { background: var(--wa-row-hover); }
+.waos-qr-item.is-manage { color: var(--wa-accent); font-size: 12.5px; }
+.waos-qr-key { font-weight: 700; color: var(--wa-accent); flex-shrink: 0; font-family: ui-monospace, monospace; font-size: 12.5px; }
+.waos-qr-body { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--wa-text-secondary); }
+.waos-qr-manage { display: flex; flex-direction: column; gap: 4px; max-height: 40vh; overflow-y: auto; }
+.waos-qr-row { display: flex; align-items: center; gap: 10px; padding: 6px 4px; border-bottom: 1px solid var(--wa-divider); }
+.waos-qr-row .waos-qr-body { flex: 1; }
+.waos-qr-form { display: grid; grid-template-columns: 160px 1fr auto; gap: 8px; align-items: start; }
+@media (max-width: 640px) { .waos-qr-form { grid-template-columns: 1fr; } }
+
+/* Global search in the chat list */
+.waos-gsearch { display: flex; flex-direction: column; gap: 6px; padding-bottom: 12px; }
+.waos-gsearch-filters { display: flex; flex-direction: column; gap: 6px; padding: 0 12px; }
+.waos-gsearch-results { display: flex; flex-direction: column; }
+.waos-gsearch-results .waos-muted-note { padding: 8px 16px; }
+.waos-gsearch-hit {
+  display: flex; flex-direction: column; gap: 3px; padding: 10px 16px; border: 0; border-bottom: 1px solid var(--wa-divider);
+  background: transparent; text-align: left; font-family: inherit; cursor: pointer; color: var(--wa-text-primary);
+}
+.waos-gsearch-hit:hover { background: var(--wa-row-hover); }
+.waos-gsearch-top { display: flex; justify-content: space-between; gap: 8px; }
+.waos-gsearch-chat { font-weight: 600; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.waos-gsearch-text { font-size: 13px; color: var(--wa-text-secondary); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.waos-gsearch-text mark { background: var(--wa-accent-soft); color: var(--wa-text-primary); border-radius: 3px; padding: 0 1px; }
+.waos-gsearch-text .waos-pill { margin-right: 4px; height: 18px; }
+
+/* Summary */
+.waos-summary { display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 1.5; color: var(--wa-text-primary); }
+.waos-summary p { margin: 0; }
+.waos-summary-head { margin-top: 6px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--wa-accent); }
+.waos-summary-bullet { padding-left: 14px; position: relative; }
+.waos-summary-bullet::before { content: "\2022"; position: absolute; left: 2px; color: var(--wa-text-muted); }
+
+/* Admin: notify history */
+.waos-notify-hist { display: flex; flex-direction: column; gap: 4px; }
+.waos-notify-row { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.waos-notify-row .waos-sub-meta { margin-left: auto; }
