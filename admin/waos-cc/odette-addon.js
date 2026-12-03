@@ -162,17 +162,25 @@ const TOUR_STEPS = [
   },
   {
     nav: 'chats',
+    openDrawer: 'ai',
+    selector: '#waDrawer',
+    fallbackSelector: '.waos-sparkle-pill',
+    title: '5. Cómo Activar los Mensajes Automáticos (Control WAOS IA)',
+    body: 'Abre cualquier chat y toca el ícono ✨ arriba a la derecha para abrir "Control WAOS IA". Pulsa "Encender motor" para activar las respuestas automáticas globales y elige "IA automática" o "Tú" en "¿QUIÉN RESPONDE?" para decidir en qué pacientes contesta el asistente.'
+  },
+  {
+    nav: 'chats',
     selector: '#factEmergencyChatBtn',
     fallbackSelector: '#waChatPane',
     red: true,
-    title: '5. Botón Rojo de Parada de Emergencia (Por Paciente)',
+    title: '6. Botón Rojo de Parada de Emergencia (Por Paciente)',
     body: 'Al abrir cualquier chat de paciente, verás el botón rojo grande "🛑 PARADA DE EMERGENCIA" arriba a la derecha para apagar el bot SOLO con esa paciente y atenderla personalmente.'
   },
   {
     nav: 'chats',
     selector: '#factGlobalStopBtn',
     red: true,
-    title: '6. Parada Global en 1 Clic',
+    title: '7. Parada Global en 1 Clic',
     body: 'Este botón rojo en la barra izquierda pausa al instante todas las respuestas automáticas del consultorio. Puedes repetir este recorrido cuando quieras con 🧭.'
   }
 ];
@@ -289,10 +297,20 @@ function renderTour() {
   ensureTourNodes();
   const s = TOUR_STEPS[tourIdx];
   if (s.nav === 'admin') {
+    if (typeof store.setDrawer === 'function') store.setDrawer(false);
     if (typeof store.setActiveAdminTab === 'function' && s.adminTab) store.setActiveAdminTab(s.adminTab);
     if (typeof store.setNavTab === 'function') store.setNavTab('admin');
   } else if (typeof store.setNavTab === 'function') {
     store.setNavTab(s.nav);
+    if (s.openDrawer) {
+      if (!store.state.activeChatId && store.state.chats && store.state.chats.size > 0 && typeof store.setActiveChat === 'function') {
+        const firstId = store.state.chats.keys().next().value;
+        if (firstId) store.setActiveChat(firstId);
+      }
+      if (typeof store.setDrawer === 'function') store.setDrawer(true, s.openDrawer);
+    } else if (typeof store.setDrawer === 'function' && store.state.drawerOpen) {
+      store.setDrawer(false);
+    }
   }
 
   const tag = document.getElementById('factTourTag');
@@ -314,6 +332,7 @@ function closeTour() {
   tourActive = false;
   if (spotEl) spotEl.style.display = 'none';
   if (cardEl) cardEl.classList.remove('is-open');
+  if (typeof store.setDrawer === 'function' && store.state.drawerOpen) store.setDrawer(false);
   try { sessionStorage.setItem(TOUR_DISMISSED_SESSION_KEY, '1'); } catch (_) {}
 }
 
@@ -351,7 +370,7 @@ function showTourStartupPrompt() {
 
   const body = document.createElement('p');
   body.className = 'fact-tour-body';
-  body.textContent = '¿Quieres iniciar el recorrido rápido de 6 pasos para conocer tus chats de pacientes, el código QR, las reglas clínicas y el botón rojo de Parada de Emergencia?';
+  body.textContent = '¿Quieres iniciar el recorrido rápido de 7 pasos para conocer tus chats de pacientes, el código QR, las reglas clínicas, cómo activar los mensajes automáticos y el botón rojo de Parada de Emergencia?';
 
   const optLabel = document.createElement('label');
   optLabel.className = 'fact-welcome-check';
