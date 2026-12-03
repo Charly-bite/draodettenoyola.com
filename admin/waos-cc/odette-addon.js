@@ -8,7 +8,8 @@
 import { store } from '/v2/js/store.js';
 import { socket } from '/v2/js/socket.js';
 
-const TOUR_STORAGE_KEY = 'waos_odette_v2_tour_seen_1';
+const TOUR_HIDE_STARTUP_KEY = 'waos_odette_v2_tour_hide_startup';
+const TOUR_DISMISSED_SESSION_KEY = 'waos_odette_v2_tour_dismissed_session';
 
 function toastMsg(text, isError = false) {
   const host = document.getElementById('waToastHost');
@@ -313,7 +314,80 @@ function closeTour() {
   tourActive = false;
   if (spotEl) spotEl.style.display = 'none';
   if (cardEl) cardEl.classList.remove('is-open');
-  try { localStorage.setItem(TOUR_STORAGE_KEY, '1'); } catch (_) {}
+  try { sessionStorage.setItem(TOUR_DISMISSED_SESSION_KEY, '1'); } catch (_) {}
+}
+
+let welcomeBackdropEl = null;
+function closeStartupPrompt(persistHide) {
+  try {
+    sessionStorage.setItem(TOUR_DISMISSED_SESSION_KEY, '1');
+    if (persistHide) localStorage.setItem(TOUR_HIDE_STARTUP_KEY, '1');
+  } catch (_) {}
+  if (welcomeBackdropEl) {
+    welcomeBackdropEl.remove();
+    welcomeBackdropEl = null;
+  }
+}
+
+function showTourStartupPrompt() {
+  if (welcomeBackdropEl || tourActive) return;
+  const backdrop = document.createElement('div');
+  backdrop.id = 'factWelcomeBackdrop';
+  backdrop.className = 'fact-welcome-backdrop';
+
+  const card = document.createElement('div');
+  card.className = 'fact-welcome-card';
+  card.setAttribute('role', 'dialog');
+  card.setAttribute('aria-modal', 'true');
+  card.setAttribute('aria-label', 'Opción de Tour Guiado');
+
+  const tag = document.createElement('div');
+  tag.className = 'fact-tour-tag';
+  tag.textContent = 'WAOS Control Center · Dra. Odette Noyola';
+
+  const title = document.createElement('h2');
+  title.className = 'fact-tour-title';
+  title.textContent = '👋 Bienvenida a tu WAOS Control Center Clínico';
+
+  const body = document.createElement('p');
+  body.className = 'fact-tour-body';
+  body.textContent = '¿Quieres iniciar el recorrido rápido de 6 pasos para conocer tus chats de pacientes, el código QR, las reglas clínicas y el botón rojo de Parada de Emergencia?';
+
+  const optLabel = document.createElement('label');
+  optLabel.className = 'fact-welcome-check';
+  const cb = document.createElement('input');
+  cb.type = 'checkbox';
+  cb.id = 'factTourHideCb';
+  const cbText = document.createElement('span');
+  cbText.textContent = 'No volver a mostrar esta opción al iniciar';
+  optLabel.append(cb, cbText);
+
+  const actions = document.createElement('div');
+  actions.className = 'fact-tour-actions';
+
+  const skipBtn = document.createElement('button');
+  skipBtn.type = 'button';
+  skipBtn.className = 'fact-tour-btn';
+  skipBtn.textContent = 'Ir directo a los chats';
+  skipBtn.addEventListener('click', () => closeStartupPrompt(cb.checked));
+
+  const startBtn = document.createElement('button');
+  startBtn.type = 'button';
+  startBtn.className = 'fact-tour-btn is-primary';
+  startBtn.textContent = '🧭 Iniciar Tour Guiado';
+  startBtn.addEventListener('click', () => {
+    closeStartupPrompt(cb.checked);
+    startTour();
+  });
+
+  actions.append(skipBtn, startBtn);
+  card.append(tag, title, body, optLabel, actions);
+  backdrop.appendChild(card);
+  backdrop.addEventListener('click', (ev) => {
+    if (ev.target === backdrop) closeStartupPrompt(cb.checked);
+  });
+  document.body.appendChild(backdrop);
+  welcomeBackdropEl = backdrop;
 }
 function stepTour(d) {
   tourIdx += d;
@@ -370,7 +444,9 @@ function boot() {
   setInterval(pollBridge, 6000);
 
   try {
-    if (!localStorage.getItem(TOUR_STORAGE_KEY)) setTimeout(startTour, 1200);
+    const hideForever = localStorage.getItem(TOUR_HIDE_STARTUP_KEY) === '1';
+    const dismissedNow = sessionStorage.getItem(TOUR_DISMISSED_SESSION_KEY) === '1';
+    if (!hideForever && !dismissedNow) setTimeout(showTourStartupPrompt, 900);
   } catch (_) {}
 }
 

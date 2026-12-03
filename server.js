@@ -123,7 +123,8 @@ app.use('/api', (req, res) => {
   res.status(404).json({ ok: false, error: 'Endpoint no encontrado' });
 });
 
-// ─── Admin Panel (served from /admin) ───
+// ─── Admin Panel & Authenticated WAOS Media (served from /admin and /media) ───
+if (waosRoutes.mediaRouter) app.use('/media', waosRoutes.mediaRouter);
 app.use('/v2', express.static(path.join(__dirname, 'admin', 'waos-cc', 'v2'), { dotfiles: 'deny' }));
 app.use('/admin', express.static(path.join(__dirname, 'admin'), {
   index: 'index.html',

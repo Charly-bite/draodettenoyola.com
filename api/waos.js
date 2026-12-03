@@ -6,13 +6,122 @@ const express = require('express');
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
+const jwt = require('jsonwebtoken');
 const { requireAuth } = require('./middleware');
 
 const router = express.Router();
 const v2Router = express.Router();
+const mediaRouter = express.Router();
 
 const DATA_DIR = path.join(__dirname, '..', 'data');
+const MEDIA_DIR = path.join(DATA_DIR, 'waos-media');
+const AVATAR_DIR = path.join(MEDIA_DIR, 'avatars');
+try { fs.mkdirSync(AVATAR_DIR, { recursive: true }); } catch (_) {}
 const CACHE_FILE = path.join(DATA_DIR, 'waos-bridge-cache.json');
+
+const MIME_BY_EXT = {
+  '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png',
+  '.webp': 'image/webp', '.gif': 'image/gif',
+  '.mp4': 'video/mp4', '.mov': 'video/quicktime', '.webm': 'video/webm',
+  '.ogg': 'audio/ogg', '.opus': 'audio/ogg', '.mp3': 'audio/mpeg', '.m4a': 'audio/mp4',
+  '.pdf': 'application/pdf', '.zip': 'application/zip', '.bin': 'application/octet-stream'
+};
+const SAFE_FILE_RE = /^[A-Za-z0-9_.-]+$/;
+
+function sanitizeAvatarFile(cid) {
+  return `${String(cid || '').replace(/[^a-zA-Z0-9]/g, '_')}.jpg`;
+}
+
+function getDiskAvatarUrl(cid) {
+  if (!cid) return null;
+  const fname = sanitizeAvatarFile(cid);
+  const fp = path.join(AVATAR_DIR, fname);
+  try {
+    if (fs.existsSync(fp) && fs.statSync(fp).size > 200) return `/media/avatars/${fname}`;
+  } catch (_) {}
+  return null;
+}
+
+function normalizeDisplayBody(body, mediaType) {
+  const s = String(body || '').trim();
+  const m = s.match(/^\[MEDIA:([a-z0-9_]+)\]$/i);
+  if (m) return `[${m[1].toLowerCase()}]`;
+  const t = String(mediaType || '').toLowerCase();
+  if (t && t !== 'chat' && s.length >= 120 && !/\s/.test(s) && /^[A-Za-z0-9+/=]+$/.test(s)) return `[${t}]`;
+  return s;
+}
+
+function requireMediaAuth(req, res, next) {
+  let token = '';
+  const auth = req.headers.authorization || '';
+  if (auth.startsWith('Bearer ')) token = auth.slice(7).trim();
+  if (!token && req.headers.cookie) {
+    const m = String(req.headers.cookie).match(/(?:^|;\s*)odette_waos_media=([^;]+)/);
+    if (m) token = decodeURIComponent(m[1]);
+  }
+  if (!token) return res.status(401).end();
+  try {
+    jwt.verify(token, process.env.JWT_SECRET);
+    return next();
+  } catch (_) {
+    return res.status(401).end();
+  }
+}
+
+function mintMediaCookie(req, res) {
+  const auth = req.headers.authorization || '';
+  if (!auth.startsWith('Bearer ')) return;
+  const token = auth.slice(7).trim();
+  if (!token) return;
+  const secure = req.secure || String(req.headers['x-forwarded-proto'] || '').includes('https');
+  const flags = [`odette_waos_media=${encodeURIComponent(token)}`, 'Path=/media', 'HttpOnly', 'SameSite=Lax', 'Max-Age=43200'];
+  if (secure) flags.push('Secure');
+  res.setHeader('Set-Cookie', flags.join('; '));
+}
+
+function sendFileWithRange(req, res, filepath, ext) {
+  const stat = fs.statSync(filepath);
+  const total = stat.size;
+  res.setHeader('Content-Type', MIME_BY_EXT[String(ext || '').toLowerCase()] || 'application/octet-stream');
+  res.setHeader('Accept-Ranges', 'bytes');
+  res.setHeader('Cache-Control', 'private, max-age=86400');
+  const range = req.headers.range;
+  if (range) {
+    const m = String(range).match(/bytes=(\d*)-(\d*)/);
+    if (m) {
+      const start = m[1] ? parseInt(m[1], 10) : 0;
+      const end = m[2] ? Math.min(parseInt(m[2], 10), total - 1) : total - 1;
+      if (start >= 0 && start <= end && end < total) {
+        res.status(206);
+        res.setHeader('Content-Range', `bytes ${start}-${end}/${total}`);
+        res.setHeader('Content-Length', end - start + 1);
+        return fs.createReadStream(filepath, { start, end }).pipe(res);
+      }
+    }
+  }
+  res.setHeader('Content-Length', total);
+  return fs.createReadStream(filepath).pipe(res);
+}
+
+mediaRouter.get('/avatars/:filename', requireMediaAuth, (req, res) => {
+  const raw = path.basename(req.params.filename || '');
+  if (!raw || !SAFE_FILE_RE.test(raw)) return res.status(400).end();
+  const fp = path.join(AVATAR_DIR, raw);
+  if (!fs.existsSync(fp)) return res.status(404).end();
+  res.setHeader('Content-Type', 'image/jpeg');
+  res.setHeader('Cache-Control', 'private, max-age=86400');
+  return res.sendFile(fp);
+});
+
+mediaRouter.get('/:filename', requireMediaAuth, (req, res) => {
+  const raw = path.basename(req.params.filename || '');
+  if (!raw || !SAFE_FILE_RE.test(raw)) return res.status(400).end();
+  const fp = path.join(MEDIA_DIR, raw);
+  if (fs.existsSync(fp) && fs.statSync(fp).size > 0) {
+    return sendFileWithRange(req, res, fp, path.extname(raw).toLowerCase());
+  }
+  return res.status(404).end();
+});
 const BRIDGE_KEY = (process.env.ODETTE_BRIDGE_KEY || '').trim();
 const WAOS_URLS = [
   ...(process.env.WAOS_BRIDGE_URLS || '').split(','),
@@ -146,6 +255,27 @@ router.post('/bridge-sync', (req, res) => {
   res.json({ ok: true, commands: commandsToDeliver });
 });
 
+router.post('/bridge-media', (req, res) => {
+  if (!BRIDGE_KEY) return res.status(503).json({ ok: false, error: 'Bridge key not configured' });
+  const key = req.headers['x-odette-bridge-key'] || '';
+  if (!safeKeyEqual(key, BRIDGE_KEY)) return res.status(403).json({ ok: false, error: 'Invalid bridge key' });
+
+  const items = Array.isArray(req.body?.items) ? req.body.items : [];
+  let saved = 0;
+  for (const it of items.slice(0, 20)) {
+    const raw = path.basename(String(it?.filename || ''));
+    if (!raw || !SAFE_FILE_RE.test(raw) || !it?.data) continue;
+    const buf = Buffer.from(String(it.data), 'base64');
+    if (buf.length === 0 || buf.length > 1.5 * 1024 * 1024) continue;
+    const dir = it.kind === 'avatar' ? AVATAR_DIR : MEDIA_DIR;
+    try {
+      fs.writeFileSync(path.join(dir, raw), buf);
+      saved++;
+    } catch (_) {}
+  }
+  res.json({ ok: true, saved });
+});
+
 router.post('/lead-intake', async (req, res) => {
   const body = req.body || {};
   const remote = await fetchFromWaosNode('/api/odette/lead-intake', { method: 'POST', body: JSON.stringify(body) });
@@ -266,18 +396,20 @@ function leadToV2Chat(l) {
   const paused = Boolean(bridgeState.pausedChats[cid] || l.bot_paused);
   const aiOn = bridgeState.waState?.aiAutoReplyEnabled !== false;
   const ts = l.last_ts ? new Date(l.last_ts).getTime() : (l.last_contact_at ? new Date(l.last_contact_at).getTime() : Date.now());
+  const avatarUrl = getDiskAvatarUrl(cid) || (l.avatarUrl && String(l.avatarUrl).startsWith('/media/avatars/') ? l.avatarUrl : null);
   return {
     chatId: cid,
     id: cid,
     name: l.patient_name || l.phone || cid.replace(/@.*$/, ''),
     phone: l.phone || cid.replace(/@.*$/, ''),
+    avatarUrl,
     isGroup: false,
     unread: 0,
     unreadCount: 0,
-    lastMessage: l.last_message_plain || l.service_requested || '',
+    lastMessage: normalizeDisplayBody(l.last_message_plain || l.service_requested || '', l.last_media_type),
     lastTimestamp: ts,
     lastMessageTime: ts,
-    lastFromMe: Boolean(l.last_is_ai),
+    lastFromMe: Boolean(l.last_from_me || l.last_is_ai),
     botEnabled: !paused,
     aiEnabled: !paused,
     owner: (!paused && aiOn) ? 'engine' : 'manual',
@@ -287,6 +419,7 @@ function leadToV2Chat(l) {
 }
 
 v2Router.get('/status', requireAuth, async (req, res) => {
+  mintMediaCookie(req, res);
   const live = await fetchFromWaosNode('/api/odette/status');
   if (live && live.waState) bridgeState.waState = live.waState;
   res.json(getV2GatewayPayload());
@@ -337,23 +470,33 @@ v2Router.get('/live-recent', requireAuth, (req, res) => res.json((bridgeState.le
 v2Router.get('/inbox', requireAuth, (req, res) => res.json({ unread: [], unanswered: (bridgeState.leads || []).map(leadToV2Chat) }));
 
 v2Router.get('/chat/:chatId/messages', requireAuth, async (req, res) => {
+  mintMediaCookie(req, res);
   const cid = req.params.chatId;
   const live = await fetchFromWaosNode(`/api/odette/conversations/${encodeURIComponent(cid)}`);
   const raw = (live && Array.isArray(live.messages)) ? live.messages : (bridgeState.conversationsByContact[cid] || []);
-  const messages = raw.map((m, i) => {
+  const seen = new Set();
+  const messages = [];
+  raw.forEach((m, i) => {
     const ts = m.timestamp ? new Date(m.timestamp).getTime() : Date.now();
-    return {
-      id: `od_${i}_${ts}`,
-      hexId: `od_${i}_${ts}`,
+    const hexId = m.hexId || m.waMsgId || `od_${i}_${ts}`;
+    if (m.hexId && seen.has(hexId)) return;
+    if (m.hexId) seen.add(hexId);
+    const type = m.mediaType || m.type || 'chat';
+    const hasMedia = Boolean(m.hasMedia || (type && type !== 'chat'));
+    messages.push({
+      id: m.id || hexId,
+      hexId,
       chatId: cid,
       senderName: m.sender || cid,
-      fromMe: Boolean(m.isAi),
-      body: m.message || '',
-      type: 'chat',
+      fromMe: Boolean(m.fromMe ?? m.isFromMe ?? m.isAi),
+      hasMedia,
+      type,
+      ...(m.mediaInfo ? { mediaInfo: m.mediaInfo } : {}),
+      body: normalizeDisplayBody(m.body || m.message || '', type),
       ack: 3,
       ts,
       timestamp: ts
-    };
+    });
   });
   res.json({ ok: true, messages, hasMore: false });
 });
@@ -460,11 +603,23 @@ v2Router.get('/lab/runs', requireAuth, (req, res) => res.json({ runs: [] }));
 v2Router.get('/lab/telemetry/stats', requireAuth, (req, res) => res.json({ stats: {} }));
 v2Router.get('/lab/probe/sessions', requireAuth, (req, res) => res.json({ sessions: [] }));
 v2Router.get('/lab/benchmark/latest', requireAuth, (req, res) => res.json({ latest: null }));
-v2Router.post('/contact-info-bulk', requireAuth, (req, res) => res.json({ contacts: {} }));
+v2Router.post('/contact-info-bulk', requireAuth, (req, res) => {
+  const chatIds = Array.isArray(req.body?.chatIds) ? req.body.chatIds : [];
+  const leadMap = new Map((bridgeState.leads || []).map(l => [l.contact_id, l]));
+  const result = {};
+  for (const cid of chatIds) {
+    const l = leadMap.get(cid);
+    const avatarUrl = getDiskAvatarUrl(cid);
+    const name = l?.patient_name || null;
+    if (name || avatarUrl) result[cid] = { name, avatarUrl };
+  }
+  res.json(result);
+});
 v2Router.get('/search', requireAuth, (req, res) => res.json({ messages: [], chats: [] }));
 v2Router.get('/chat/:chatId/block-status', requireAuth, (req, res) => res.json({ ok: true, blocked: false }));
 v2Router.get('/chat/:chatId/notes', requireAuth, (req, res) => res.json({ ok: true, notes: '' }));
 v2Router.post('/chat/:chatId/state', requireAuth, (req, res) => res.json({ ok: true }));
 
 router.v2Router = v2Router;
+router.mediaRouter = mediaRouter;
 module.exports = router;
