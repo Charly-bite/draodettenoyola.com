@@ -39,13 +39,18 @@ function ensureChatEmergencyButton() {
     header.insertBefore(btn, actions);
   }
 
-  btn.dataset.chatId = chatId;
-  btn.dataset.paused = isPaused ? '1' : '0';
-  btn.className = isPaused ? 'fact-emergency-btn is-paused' : 'fact-emergency-btn';
-  btn.textContent = isPaused ? '🛑 BOT APAGADO (Reactivar)' : '🛑 PARADA DE EMERGENCIA';
-  btn.title = isPaused
+  const nextPaused = isPaused ? '1' : '0';
+  const nextClass = isPaused ? 'fact-emergency-btn is-paused' : 'fact-emergency-btn';
+  const nextText = isPaused ? '🛑 BOT APAGADO (Reactivar)' : '🛑 PARADA DE EMERGENCIA';
+  const nextTitle = isPaused
     ? 'El asistente clínico está pausado con esta paciente. Haz clic para reactivar.'
     : 'Apagar el asistente clínico INMEDIATAMENTE con esta paciente';
+
+  if (btn.dataset.chatId !== chatId) btn.dataset.chatId = chatId;
+  if (btn.dataset.paused !== nextPaused) btn.dataset.paused = nextPaused;
+  if (btn.className !== nextClass) btn.className = nextClass;
+  if (btn.textContent !== nextText) btn.textContent = nextText;
+  if (btn.title !== nextTitle) btn.title = nextTitle;
 }
 
 async function onEmergencyChatClick(ev) {
@@ -317,21 +322,32 @@ function stepTour(d) {
   renderTour();
 }
 
-function boot() {
-  ensureRailButtons();
-  ensureChatEmergencyButton();
-
-  const chatPane = document.getElementById('waChatPane');
-  if (chatPane) new MutationObserver(() => ensureChatEmergencyButton()).observe(chatPane, { childList: true, subtree: true });
-  const railEl = document.getElementById('waRail');
-  if (railEl) new MutationObserver(() => ensureRailButtons()).observe(railEl, { childList: true, subtree: true });
-
-  store.subscribe('activeChat', () => setTimeout(ensureChatEmergencyButton, 20));
-  store.subscribe('chats', () => setTimeout(ensureChatEmergencyButton, 20));
-  store.subscribe('nav', () => {
-    setTimeout(ensureRailButtons, 30);
-    if (tourActive) setTimeout(positionTour, 80);
+let rafQueued = false;
+function scheduleUiSync() {
+  if (rafQueued) return;
+  rafQueued = true;
+  requestAnimationFrame(() => {
+    rafQueued = false;
+    ensureRailButtons();
+    ensureChatEmergencyButton();
   });
+}
+
+function boot() {
+  scheduleUiSync();
+
+  for (const slice of ['activeChat', 'chats', 'nav', 'gateway', 'ws', 'theme', 'adminTab']) {
+    store.subscribe(slice, () => setTimeout(scheduleUiSync, 30));
+  }
+  store.subscribe('nav', () => {
+    if (tourActive) setTimeout(positionTour, 90);
+  });
+
+  setInterval(() => {
+    if (!document.getElementById('factGlobalStopBtn') || (store.state.activeChatId && !document.getElementById('factEmergencyChatBtn'))) {
+      scheduleUiSync();
+    }
+  }, 1500);
 
   window.addEventListener('resize', positionTour);
 
