@@ -20,6 +20,7 @@ const BLOG_INDEX_TEMPLATE = path.join(__dirname, '..', 'templates', 'blog-index.
 const BLOG_UPLOAD_DIR = path.join(__dirname, '..', 'img', 'blog');
 const SITE_URL = 'https://draodettenoyola.com';
 const ASSET_VERSION = '6.0';
+const FAVICON_VERSION = '7.0';
 
 // ─── Ensure directories exist ───
 [path.dirname(POSTS_FILE), BLOG_DIR, BLOG_UPLOAD_DIR].forEach(dir => {
@@ -618,10 +619,10 @@ ${buildStrictGtagSnippet()}
   <meta name="twitter:title" content="{{seoTitle}}">
   <meta name="twitter:description" content="{{metaDescription}}">
   <meta name="twitter:image" content="{{coverImageAbs}}">
-  <link rel="icon" type="image/svg+xml" href="../img/favicon.svg?v=${ASSET_VERSION}">
-  <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32x32.png?v=${ASSET_VERSION}">
-  <link rel="shortcut icon" href="../favicon.ico?v=${ASSET_VERSION}">
-  <link rel="apple-touch-icon" sizes="180x180" href="../img/apple-touch-icon.png?v=${ASSET_VERSION}">
+  <link rel="icon" type="image/svg+xml" href="../img/favicon.svg?v=${FAVICON_VERSION}">
+  <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32x32.png?v=${FAVICON_VERSION}">
+  <link rel="shortcut icon" href="../favicon.ico?v=${FAVICON_VERSION}">
+  <link rel="apple-touch-icon" sizes="180x180" href="../img/apple-touch-icon.png?v=${FAVICON_VERSION}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -844,10 +845,10 @@ ${buildStrictGtagSnippet()}
   <meta name="twitter:title" content="Blog de Ginecología y Materno Fetal GDL | Dra. Odette">
   <meta name="twitter:description" content="Guías clínicas de ginecología preventiva, SOP, miomas, VPH y diagnóstico prenatal en Guadalajara y Zapopan.">
   <meta name="twitter:image" content="https://draodettenoyola.com/img/dra-odette-noyola-ginecologa-guadalajara.jpg">
-  <link rel="icon" type="image/svg+xml" href="../img/favicon.svg?v=${ASSET_VERSION}">
-  <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32x32.png?v=${ASSET_VERSION}">
-  <link rel="shortcut icon" href="../favicon.ico?v=${ASSET_VERSION}">
-  <link rel="apple-touch-icon" sizes="180x180" href="../img/apple-touch-icon.png?v=${ASSET_VERSION}">
+  <link rel="icon" type="image/svg+xml" href="../img/favicon.svg?v=${FAVICON_VERSION}">
+  <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32x32.png?v=${FAVICON_VERSION}">
+  <link rel="shortcut icon" href="../favicon.ico?v=${FAVICON_VERSION}">
+  <link rel="apple-touch-icon" sizes="180x180" href="../img/apple-touch-icon.png?v=${FAVICON_VERSION}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">

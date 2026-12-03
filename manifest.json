@@ -12,17 +12,17 @@
   "categories": ["medical", "health"],
   "icons": [
     {
-      "src": "/img/favicon-16x16.png",
+      "src": "/img/favicon-16x16.png?v=7.0",
       "sizes": "16x16",
       "type": "image/png"
     },
     {
-      "src": "/img/favicon-32x32.png",
+      "src": "/img/favicon-32x32.png?v=7.0",
       "sizes": "32x32",
       "type": "image/png"
     },
     {
-      "src": "/img/apple-touch-icon.png",
+      "src": "/img/apple-touch-icon.png?v=7.0",
       "sizes": "180x180",
       "type": "image/png",
       "purpose": "any maskable"
