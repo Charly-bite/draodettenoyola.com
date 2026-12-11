@@ -27,11 +27,34 @@ app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
 // ─── Security Headers Middleware ───
+// Public-site CSP: allows GA4/gtag (inline bootstrap), Google Fonts, Google Maps embed and
+// Cloudflare Web Analytics/email-decode. Admin, WAOS CC (/v2), media and API keep their current behavior.
+const PUBLIC_CSP = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "font-src 'self' https://fonts.gstatic.com data:",
+  "img-src 'self' data: blob: https:",
+  "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://stats.g.doubleclick.net https://cloudflareinsights.com",
+  "frame-src https://www.google.com https://maps.google.com",
+  "frame-ancestors 'self'",
+  "base-uri 'self'",
+  "form-action 'self' https://wa.me",
+  "object-src 'none'",
+  'upgrade-insecure-requests'
+].join('; ');
+const PRIVATE_PATH_RE = /^\/(admin|v2|media|api)(\/|$)/;
+
 app.use((req, res, next) => {
-  res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+  res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+
+  if (!PRIVATE_PATH_RE.test(req.path)) {
+    res.setHeader('Content-Security-Policy', PUBLIC_CSP);
+    res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()');
+  }
 
   if (req.path === '/admin' || req.path.startsWith('/admin/')) {
     res.setHeader('X-Robots-Tag', 'noindex, nofollow');

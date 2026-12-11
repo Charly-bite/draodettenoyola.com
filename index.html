@@ -49,7 +49,7 @@
   <meta name="theme-color" content="#0D7A75">
 
   <!-- ═══ Hero LCP Preload ═══ -->
-  <link rel="preload" as="image" href="img/dra-odette-noyola-ginecologa-guadalajara-cutout.webp" type="image/webp">
+  <link rel="preload" as="image" href="img/dra-odette-noyola-ginecologa-guadalajara-cutout.webp" type="image/webp" fetchpriority="high">
 
   <!-- ═══ Google Fonts ═══ -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -459,7 +459,7 @@
   <nav class="navbar" id="navbar" aria-label="Navegación principal">
     <div class="navbar__inner">
       <a href="/" class="navbar__brand" aria-label="Inicio">
-        <img src="img/logo.jpg" alt="Logo Dra. Odette Noyola" class="navbar__logo" width="44" height="44" loading="eager">
+        <img src="img/logo-144.jpg" alt="Logo Dra. Odette Noyola" class="navbar__logo" width="44" height="44" loading="eager">
         <div>
           <div class="navbar__title">Dra. Odette Noyola</div>
           <div class="navbar__subtitle">GINECOLOGÍA · OBSTETRICIA · MATERNO FETAL</div>
@@ -578,7 +578,7 @@
       <div class="hero__image-wrapper reveal">
         <picture>
           <source srcset="img/dra-odette-noyola-ginecologa-guadalajara-cutout.webp" type="image/webp">
-          <img src="img/dra-odette-noyola-ginecologa-guadalajara-cutout.png" alt="Dra. Odette Noyola Landázuri - Ginecóloga en Guadalajara, Especialista en Ginecología, Obstetricia y Medicina Materno Fetal" class="hero__cutout" width="898" height="1473" loading="eager" fetchpriority="high">
+          <img src="img/dra-odette-noyola-ginecologa-guadalajara-cutout-fallback.png" alt="Dra. Odette Noyola Landázuri - Ginecóloga en Guadalajara, Especialista en Ginecología, Obstetricia y Medicina Materno Fetal" class="hero__cutout" width="898" height="1473" loading="eager" fetchpriority="high">
         </picture>
       </div>
     </div>
@@ -853,7 +853,10 @@
             <img src="img/gallery-real-newborn.jpg" alt="Dra. Odette Noyola en atención humanizada del recién nacido y parto respetado en Guadalajara" width="1200" height="1600" loading="lazy">
           </div>
           <div class="gallery__slide">
-            <img src="img/gallery-real-surgery.jpg" alt="Dra. Odette Noyola en cirugía obstétrica y ginecológica en quirófano de alta especialidad" width="720" height="720" loading="lazy">
+            <picture>
+              <source srcset="img/gallery-real-surgery.webp" type="image/webp">
+              <img src="img/gallery-real-surgery-opt.jpg" alt="Dra. Odette Noyola en cirugía obstétrica y ginecológica en quirófano de alta especialidad" width="720" height="720" loading="lazy">
+            </picture>
           </div>
         </div>
       </div>
@@ -1197,8 +1200,8 @@
       <div class="blog-card" data-stagger-child>
         <div class="blog-card__image-container">
           <picture>
-            <source srcset="img/service-genetic-screening-v3.webp" type="image/webp">
-            <img src="img/service-genetic-screening-v3.jpg" alt="Tamizaje genético primer trimestre Guadalajara" width="400" height="250" loading="lazy" class="blog-card__img">
+            <source srcset="img/service-genetic-screening-v3.webp?v=4.2" type="image/webp">
+            <img src="img/service-genetic-screening-v3.jpg?v=4.2" alt="Tamizaje genético primer trimestre Guadalajara" width="400" height="250" loading="lazy" class="blog-card__img">
           </picture>
           <span class="badge badge-teal blog-card__tag">Primer Trimestre</span>
         </div>
@@ -1341,7 +1344,10 @@
         </iframe>
         <div class="location__photo-grid">
           <div class="location__photo-card">
-            <img src="img/consultorio-fachada.jpg" alt="Fachada y acceso al consultorio ginecológico de la Dra. Odette Noyola en Chapalita, Guadalajara - Zapopan" width="1066" height="758" loading="lazy">
+            <picture>
+              <source srcset="img/consultorio-fachada.webp" type="image/webp">
+              <img src="img/consultorio-fachada-opt.jpg" alt="Fachada y acceso al consultorio ginecológico de la Dra. Odette Noyola en Chapalita, Guadalajara - Zapopan" width="1066" height="758" loading="lazy">
+            </picture>
             <div class="location__photo-caption">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>
               <span><strong>Fachada:</strong> Av. Niño Obrero 1538 (Estacionamiento)</span>
@@ -1488,7 +1494,7 @@
             <p>Completa los siguientes campos y la Dra. Odette o su equipo se pondrán en contacto contigo.</p>
           </div>
 
-          <form id="contact-form" class="contact-form" novalidate>
+          <form id="contact-form" class="contact-form" novalidate toolname="agendar_cita_dra_odette" tooldescription="Solicitar información o agendar cita de ginecología, obstetricia o medicina materno fetal con la Dra. Odette Noyola en Chapalita, Guadalajara">
             <!-- Campo antispam para bots -->
             <input type="text" name="_hp" style="display:none !important;" tabindex="-1" autocomplete="off">
 
@@ -1576,7 +1582,7 @@
       <div class="footer__top">
         <div>
           <div class="footer__brand">
-            <img src="img/logo.jpg" alt="Logo Dra. Odette" class="footer__logo" width="48" height="48" loading="lazy">
+            <img src="img/logo-144.jpg" alt="Logo Dra. Odette" class="footer__logo" width="48" height="48" loading="lazy">
             <div>
               <div class="footer__brand-name">Dra. Odette Noyola Landázuri</div>
               <div class="footer__brand-sub">Medicina Materno Fetal · Ginecología y Obstetricia</div>
