@@ -1,0 +1,520 @@
+/* ==========================================================================
+   DOCTOR PORTRAIT & 5 PROFESSIONAL STYLES — Dra. Odette Noyola Landázuri
+   Editorial portrait frame + 5 complete Doctor visual themes (?estilo=1..5)
+   ========================================================================== */
+
+/* ── Editorial Hero Portrait Frame (replaces legacy cutout) ── */
+.hero__portrait-card {
+  position: relative;
+  z-index: 2;
+  width: min(350px, 84vw);
+  aspect-ratio: 3 / 4;
+  border-radius: 26px;
+  overflow: hidden;
+  background: var(--color-paper);
+  border: 1px solid rgba(13, 122, 117, 0.14);
+  box-shadow:
+    0 24px 54px -16px rgba(16, 33, 29, 0.22),
+    0 6px 18px -6px rgba(16, 33, 29, 0.08);
+  transition:
+    transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 360ms ease,
+    border-color 300ms ease,
+    box-shadow 360ms ease;
+}
+
+.hero__portrait-card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 30px 64px -16px rgba(13, 122, 117, 0.26),
+    0 8px 22px -6px rgba(16, 33, 29, 0.10);
+}
+
+.hero__portrait-card picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero__portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 14%;
+  display: block;
+  transition: opacity 220ms ease, transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero__portrait-img.is-swapping {
+  opacity: 0.28;
+}
+
+.hero__portrait-card:hover .hero__portrait-img {
+  transform: scale(1.02);
+}
+
+.hero__portrait-caption {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(252, 251, 248, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 8px 20px rgba(16, 33, 29, 0.10);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.hero__portrait-caption-title {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--color-obsidian-900);
+  line-height: 1.2;
+}
+
+.hero__portrait-caption-sub {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--color-teal-700);
+  line-height: 1.25;
+  margin-top: 2px;
+}
+
+.hero__portrait-caption-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 9999px;
+  background: var(--color-teal-600);
+  box-shadow: 0 0 0 4px var(--color-teal-100);
+  flex-shrink: 0;
+}
+
+/* Override mobile/desktop hero padding so framed portrait sits cleanly */
+.hero {
+  padding-bottom: var(--space-10);
+}
+
+@media (min-width: 768px) {
+  .hero__portrait-card {
+    width: min(375px, 100%);
+  }
+  .hero__image-wrapper {
+    align-self: center;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero__portrait-card {
+    width: 415px;
+  }
+  .hero__inner {
+    align-items: center;
+  }
+}
+
+@media (min-width: 1280px) {
+  .hero__portrait-card {
+    width: 440px;
+  }
+}
+
+/* ==========================================================================
+   5 PROFESSIONAL DOCTOR STYLE THEMES (data-doctor-style="1..5")
+   ========================================================================== */
+
+/* ── Estilo 1: Clínico Editorial Luminoso (default brand tokens) ── */
+html[data-doctor-style="1"] .hero__portrait-card {
+  border-radius: 26px;
+}
+
+/* ── Estilo 2: Boutique Médico Cálido (Salvia + Arena + Editorial Serif) ── */
+html[data-doctor-style="2"] {
+  --color-teal-900: #29382C;
+  --color-teal-800: #384B3C;
+  --color-teal-700: #465E4B;
+  --color-teal-600: #5B735E;
+  --color-teal-500: #738C76;
+  --color-teal-400: #99AF9C;
+  --color-teal-200: #D7E2D8;
+  --color-teal-100: #E9EFEA;
+  --color-teal-50:  #F4F7F3;
+
+  --color-rose-700: #854B43;
+  --color-rose-600: #A86A60;
+  --color-rose-500: #BC8278;
+  --color-rose-200: #EBD6D1;
+  --color-rose-100: #F6E9E5;
+  --color-rose-50:  #FBF5F2;
+
+  --color-paper:    #FAF6F0;
+  --color-sand-100: #F2EAE0;
+  --color-sand-200: #E5D9C9;
+  --color-obsidian-900: #232822;
+  --color-obsidian-800: #2F362E;
+
+  --font-heading: 'Cormorant Garamond', Georgia, serif;
+}
+
+html[data-doctor-style="2"] .hero__title,
+html[data-doctor-style="2"] h2,
+html[data-doctor-style="2"] h3 {
+  letter-spacing: -0.01em;
+  font-weight: 700;
+}
+
+html[data-doctor-style="2"] .hero__portrait-card {
+  border-radius: 190px 190px 24px 24px;
+  border-color: rgba(168, 106, 96, 0.25);
+  box-shadow: 0 26px 56px -18px rgba(68, 52, 38, 0.22);
+}
+
+/* ── Estilo 3: Estudio Corporativo Médico (Pizarra + Perla + Autoridad) ── */
+html[data-doctor-style="3"] {
+  --color-teal-900: #112432;
+  --color-teal-800: #183244;
+  --color-teal-700: #1F3F55;
+  --color-teal-600: #244C66;
+  --color-teal-500: #386582;
+  --color-teal-400: #6B92AA;
+  --color-teal-200: #C8D9E4;
+  --color-teal-100: #E4EDF3;
+  --color-teal-50:  #F2F6F9;
+
+  --color-rose-700: #683B45;
+  --color-rose-600: #824D58;
+  --color-rose-500: #9C6974;
+  --color-rose-200: #E2D1D5;
+  --color-rose-100: #F2E8EA;
+  --color-rose-50:  #F8F4F5;
+
+  --color-paper:    #F7F8FA;
+  --color-sand-100: #EEF1F5;
+  --color-sand-200: #DCE2EA;
+  --color-obsidian-900: #131B24;
+  --color-obsidian-800: #1E2A36;
+
+  --font-heading: 'Plus Jakarta Sans', 'Outfit', system-ui, sans-serif;
+}
+
+html[data-doctor-style="3"] .hero__portrait-card {
+  border-radius: 14px;
+  border: 2px solid rgba(36, 76, 102, 0.16);
+  box-shadow: 0 24px 48px -18px rgba(19, 27, 36, 0.24);
+}
+
+/* ── Estilo 4: Medicina Humana & Cercana (Rosa Polvo + Menta + Calidez) ── */
+html[data-doctor-style="4"] {
+  --color-teal-900: #632C36;
+  --color-teal-800: #7B3945;
+  --color-teal-700: #8F4552;
+  --color-teal-600: #A95B64;
+  --color-teal-500: #BF737C;
+  --color-teal-400: #D598A0;
+  --color-teal-200: #EED5D8;
+  --color-teal-100: #F7E8EA;
+  --color-teal-50:  #FDF5F6;
+
+  --color-rose-700: #1B5C56;
+  --color-rose-600: #25746E;
+  --color-rose-500: #3E8E87;
+  --color-rose-200: #CBE5E2;
+  --color-rose-100: #E4F2F0;
+  --color-rose-50:  #F4FAF9;
+
+  --color-paper:    #FDF9F8;
+  --color-sand-100: #F7EFEF;
+  --color-sand-200: #EBDCDE;
+  --color-obsidian-900: #2A1E21;
+  --color-obsidian-800: #3C2B2F;
+
+  --font-heading: 'Cormorant Garamond', Georgia, serif;
+}
+
+html[data-doctor-style="4"] .hero__portrait-card {
+  border-radius: 32px;
+  border-color: rgba(169, 91, 100, 0.22);
+  box-shadow: 0 24px 56px -14px rgba(169, 91, 100, 0.22);
+}
+
+/* ── Estilo 5: Alta Dirección Médica (Esmeralda Profundo + Oro Champán) ── */
+html[data-doctor-style="5"] {
+  --color-teal-900: #062825;
+  --color-teal-800: #083A36;
+  --color-teal-700: #0B4F4A;
+  --color-teal-600: #0F625B;
+  --color-teal-500: #1D7A72;
+  --color-teal-400: #4C9B94;
+  --color-teal-200: #C2DFDC;
+  --color-teal-100: #E2F0EE;
+  --color-teal-50:  #F2F8F7;
+
+  --color-rose-700: #876A36;
+  --color-rose-600: #B39155;
+  --color-rose-500: #C6A76F;
+  --color-rose-200: #E9DEC5;
+  --color-rose-100: #F4EFE1;
+  --color-rose-50:  #FAF8F1;
+
+  --color-paper:    #FAF9F5;
+  --color-sand-100: #F1EFE7;
+  --color-sand-200: #E3DFD2;
+  --color-obsidian-900: #0E1C1A;
+  --color-obsidian-800: #172B28;
+
+  --font-heading: 'Cormorant Garamond', Georgia, serif;
+}
+
+html[data-doctor-style="5"] .hero__portrait-card {
+  border-radius: 20px;
+  border: 1.5px solid rgba(179, 145, 85, 0.55);
+  box-shadow:
+    0 28px 60px -16px rgba(8, 58, 54, 0.28),
+    0 0 0 6px rgba(179, 145, 85, 0.08);
+}
+
+/* ==========================================================================
+   FLOATING 5-STYLE PREVIEW BAR (?estilos=1 / ?estilo=1..5)
+   ========================================================================== */
+.odette-stylebar {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  z-index: 950;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 9px;
+  border-radius: 9999px;
+  background: rgba(18, 28, 25, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.34);
+  max-width: calc(100vw - 20px);
+  overflow-x: auto;
+  scrollbar-width: none;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.odette-stylebar::-webkit-scrollbar {
+  display: none;
+}
+
+.odette-stylebar__label {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0 6px 0 8px;
+  white-space: nowrap;
+}
+
+.odette-stylebar__btn {
+  appearance: none;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.08);
+  color: #F4F5F3;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 11px;
+  border-radius: 9999px;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 160ms ease, transform 140ms ease, border-color 160ms ease;
+}
+
+.odette-stylebar__btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.odette-stylebar__btn.is-active {
+  background: #FFFFFF;
+  color: #14221F;
+  border-color: rgba(255, 255, 255, 0.9);
+}
+
+.odette-stylebar__swatch {
+  width: 9px;
+  height: 9px;
+  border-radius: 9999px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.odette-stylebar__compare {
+  background: rgba(179, 145, 85, 0.24);
+  border-color: rgba(198, 167, 111, 0.45);
+  color: #F6E9C8;
+}
+
+.odette-stylebar__compare:hover {
+  background: rgba(179, 145, 85, 0.38);
+}
+
+.odette-stylebar__close {
+  background: transparent;
+  color: rgba(255, 255, 255, 0.65);
+  border: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  cursor: pointer;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.odette-stylebar__close:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+}
+
+@media (max-width: 767px) {
+  .odette-stylebar {
+    bottom: 72px; /* clear mobile-sticky-cta cleanly */
+    padding: 6px 8px;
+  }
+  .odette-stylebar__label {
+    display: none;
+  }
+}
+
+/* ── 5-Style Side-by-Side Modal ── */
+.odette-compare-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1050;
+  background: rgba(12, 20, 18, 0.78);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.odette-compare-modal.is-open {
+  display: flex;
+}
+
+.odette-compare-modal__panel {
+  width: min(1140px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #FAF8F4;
+  border-radius: 22px;
+  padding: 22px;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.35);
+}
+
+.odette-compare-modal__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.odette-compare-modal__head h2 {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #16211E;
+  margin: 0;
+}
+
+.odette-compare-modal__head p {
+  font-size: 0.86rem;
+  color: #585A52;
+  margin: 4px 0 0;
+}
+
+.odette-compare-modal__close {
+  border: 1px solid #DFDAD0;
+  background: #FFFFFF;
+  color: #16211E;
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  cursor: pointer;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.odette-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+}
+
+.odette-compare-card {
+  background: #FFFFFF;
+  border: 2px solid #E8E3D9;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  text-align: left;
+  padding: 0;
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.odette-compare-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px rgba(16, 33, 29, 0.12);
+}
+
+.odette-compare-card.is-active {
+  border-color: #0D7A75;
+  box-shadow: 0 0 0 3px rgba(13, 122, 117, 0.16);
+}
+
+.odette-compare-card__img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center 14%;
+  display: block;
+}
+
+.odette-compare-card__body {
+  padding: 11px 12px 13px;
+}
+
+.odette-compare-card__title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #16211E;
+}
+
+.odette-compare-card__desc {
+  font-size: 0.75rem;
+  color: #5F635C;
+  margin-top: 4px;
+  line-height: 1.35;
+}
+
+.odette-compare-card__swatches {
+  display: inline-flex;
+  gap: 4px;
+  flex-shrink: 0;
+}

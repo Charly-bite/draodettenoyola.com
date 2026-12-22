@@ -49,12 +49,12 @@
   <meta name="theme-color" content="#0D7A75">
 
   <!-- ═══ Hero LCP Preload ═══ -->
-  <link rel="preload" as="image" href="img/dra-odette-noyola-ginecologa-guadalajara-cutout.webp" type="image/webp" fetchpriority="high">
+  <link rel="preload" as="image" href="img/retrato-odette-estilo-1.webp" type="image/webp" fetchpriority="high">
 
   <!-- ═══ Google Fonts ═══ -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- ═══ Stylesheets (Cache-busted) ═══ -->
   <link rel="stylesheet" href="css/variables.css?v=6.0">
@@ -62,6 +62,7 @@
   <link rel="stylesheet" href="css/main.css?v=6.0">
   <link rel="stylesheet" href="css/components.css?v=6.0">
   <link rel="stylesheet" href="css/responsive.css?v=6.0">
+  <link rel="stylesheet" href="css/doctor-styles.css?v=1.0">
 
   <!-- ═══ Schema.org JSON-LD (E-E-A-T + GEO Unified Graph) ═══ -->
   <script type="application/ld+json">
@@ -576,10 +577,19 @@
 
       <!-- Cutout image (right on desktop) -->
       <div class="hero__image-wrapper reveal">
-        <picture>
-          <source srcset="img/dra-odette-noyola-ginecologa-guadalajara-cutout.webp" type="image/webp">
-          <img src="img/dra-odette-noyola-ginecologa-guadalajara-cutout-fallback.png" alt="Dra. Odette Noyola Landázuri - Ginecóloga en Guadalajara, Especialista en Ginecología, Obstetricia y Medicina Materno Fetal" class="hero__cutout" width="898" height="1473" loading="eager" fetchpriority="high">
-        </picture>
+        <div class="hero__portrait-card">
+          <picture>
+            <source id="hero-portrait-webp" srcset="img/retrato-odette-estilo-1.webp" type="image/webp">
+            <img id="hero-portrait-img" src="img/retrato-odette-estilo-1.jpg" alt="Dra. Odette Noyola Landázuri - Ginecóloga en Guadalajara, Especialista en Ginecología, Obstetricia y Medicina Materno Fetal" class="hero__portrait-img" width="864" height="1152" loading="eager" fetchpriority="high">
+          </picture>
+          <div class="hero__portrait-caption">
+            <div>
+              <span class="hero__portrait-caption-title">Dra. Odette Noyola Landázuri</span>
+              <span class="hero__portrait-caption-sub" id="hero-portrait-caption-sub">Ginecología y Medicina Materno-Fetal</span>
+            </div>
+            <span class="hero__portrait-caption-dot" aria-hidden="true"></span>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -839,8 +849,20 @@
           </div>
           <div class="gallery__slide">
             <picture>
-              <source srcset="img/dra-odette-noyola-ginecologa-guadalajara.webp" type="image/webp">
-              <img src="img/dra-odette-noyola-ginecologa-guadalajara.jpg" alt="Dra. Odette Noyola Landázuri - Especialista en Ginecología, Obstetricia y Materno Fetal en Guadalajara" width="1024" height="1536" loading="lazy">
+              <source srcset="img/retrato-odette-estilo-1.webp" type="image/webp">
+              <img src="img/retrato-odette-estilo-1.jpg" alt="Dra. Odette Noyola Landázuri en consultorio de Ginecología y Medicina Materno-Fetal en Chapalita, Guadalajara" width="864" height="1152" loading="lazy">
+            </picture>
+          </div>
+          <div class="gallery__slide">
+            <picture>
+              <source srcset="img/retrato-odette-estilo-4.webp" type="image/webp">
+              <img src="img/retrato-odette-estilo-4.jpg" alt="Dra. Odette Noyola Landázuri — Atención ginecológica y prenatal cálida y personalizada en Guadalajara" width="864" height="1152" loading="lazy">
+            </picture>
+          </div>
+          <div class="gallery__slide">
+            <picture>
+              <source srcset="img/retrato-odette-estilo-2.webp" type="image/webp">
+              <img src="img/retrato-odette-estilo-2.jpg" alt="Dra. Odette Noyola Landázuri — Consultorio boutique de especialidad en Guadalajara" width="864" height="1152" loading="lazy">
             </picture>
           </div>
           <div class="gallery__slide">
@@ -1687,6 +1709,7 @@
   <!-- ═══ Scripts ═══ -->
   <script src="js/main.js?v=6.0" defer></script>
   <script src="js/animations.js?v=6.0" defer></script>
+  <script src="js/doctor-styles.js?v=1.0" defer></script>
 
 </body>
 </html>
