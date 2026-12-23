@@ -2,17 +2,83 @@
    RESPONSIVE — Desktop & Tablet Adaptations (Mobile-First)
    ========================================================================== */
 
+/* ── Mobile <= 767px (Zero Horizontal Overflow Guarantee) ─────────────── */
+
+@media (max-width: 767px) {
+  .urgency-bar {
+    padding: 5px 12px;
+  }
+
+  .urgency-bar__inner {
+    gap: 8px;
+  }
+
+  .navbar__inner {
+    padding: 8px 14px;
+    gap: 8px;
+  }
+
+  .navbar__title {
+    font-size: 1.15rem;
+  }
+
+  .navbar__subtitle {
+    font-size: 0.56rem;
+    letter-spacing: 0.06em;
+    white-space: normal;
+    line-height: 1.25;
+  }
+
+  .hero {
+    padding: 28px 0 44px;
+  }
+
+  .hero__inner {
+    padding-inline: 18px;
+    gap: 28px;
+  }
+
+  .hero__content {
+    width: 100%;
+    text-align: left;
+    padding-bottom: 0;
+  }
+
+  .hero__description {
+    margin-inline: 0;
+    font-size: 0.96rem;
+  }
+
+  .hero__ledger {
+    justify-content: flex-start;
+    font-size: 0.76rem;
+    gap: 6px 10px;
+  }
+
+  .hero__cta {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    gap: 10px;
+  }
+
+  .hero__cta .btn {
+    width: 100%;
+    white-space: normal;
+  }
+
+  .hero__portrait-figure {
+    width: min(330px, 100%);
+  }
+}
+
 /* ── Tablet (768px+) ─────────────────────────────────────────────────── */
 
 @media (min-width: 768px) {
 
-  /* Typography scale up */
-  h1 { font-size: var(--text-4xl); }
-  h2 { font-size: var(--text-3xl); }
-
   /* Hero — side by side on tablet */
   .hero {
-    padding: var(--space-8) 0 80px;
+    padding: 44px 0 64px;
     min-height: auto;
   }
 
@@ -20,20 +86,25 @@
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
-    gap: var(--space-6);
+    gap: 40px;
     position: relative;
     z-index: 5;
   }
 
   .hero__content {
     text-align: left;
-    flex: 1 1 55%;
+    flex: 1 1 54%;
     padding-bottom: 0;
-    max-width: 55%;
+    max-width: 54%;
     position: relative;
     z-index: 6;
   }
 
+  .hero__description {
+    margin-inline: 0;
+  }
+
+  .hero__ledger,
   .hero__badges {
     justify-content: flex-start;
   }
@@ -50,36 +121,10 @@
   }
 
   .hero__image-wrapper {
-    flex: 0 0 45%;
+    flex: 0 0 43%;
     margin-top: 0;
-    justify-content: center;
-    align-self: flex-end;
-  }
-
-  .hero__cutout {
-    width: auto;
-    max-width: 350px;
-    max-height: 500px;
-  }
-
-
-
-  .hero__image-wrapper::before {
-    width: 440px;
-    height: 440px;
-  }
-
-  .hero__shape-1 {
-    width: 320px;
-    height: 320px;
-    right: -20px;
-    top: 20px;
-  }
-
-  .hero__shape-2 {
-    width: 350px;
-    height: 300px;
-    left: -60px;
+    justify-content: flex-end;
+    align-self: center;
   }
 
   /* Included Studies grid */
@@ -95,7 +140,7 @@
 
   /* Services */
   .service-card__header {
-    align-items: center;
+    align-items: flex-start;
   }
 
   /* Trajectory & Seals */
@@ -159,41 +204,31 @@
 
   /* Gallery slides larger */
   .gallery__slide {
-    flex: 0 0 320px;
-    height: 400px;
+    flex: 0 0 310px;
+    height: auto;
   }
 }
 
-/* ── Desktop (1024px+) ───────────────────────────────────────────────── */
+/* ── Desktop (1080px+) — Crisp Single-Row Navbar ─────────────────────── */
 
-@media (min-width: 1024px) {
-
-  /* Typography */
-  h1 { font-size: var(--text-5xl); }
-  h2 { font-size: var(--text-4xl); }
-  h3 { font-size: var(--text-2xl); }
+@media (min-width: 1080px) {
 
   .container {
     padding-inline: var(--space-8);
   }
 
-  .section {
-    padding-block: var(--space-24);
-  }
-
-  /* Navbar desktop: show links, hide hamburger */
+  /* Navbar desktop: show single-row links, hide hamburger */
   .navbar__links {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: center;
     justify-content: flex-end;
-    gap: var(--space-1);
-    row-gap: var(--space-1);
+    gap: 2px;
   }
 
-  .navbar__links a {
-    padding: var(--space-2) var(--space-3);
-    font-size: var(--text-sm);
+  .navbar__links a:not(.btn) {
+    padding: 7px 9px;
+    font-size: 0.825rem;
     font-weight: var(--weight-medium);
     color: var(--color-gray-600);
     border-radius: var(--radius-md);
@@ -202,7 +237,7 @@
     position: relative;
   }
 
-  .navbar__links a::after {
+  .navbar__links a:not(.btn)::after {
     content: '';
     position: absolute;
     bottom: 2px;
@@ -210,25 +245,29 @@
     transform: translateX(-50%) scaleX(0);
     width: 60%;
     height: 2px;
-    background: var(--color-teal-500);
+    background: var(--color-teal-700);
     border-radius: 2px;
     transition: transform 0.25s ease;
   }
 
-  .navbar__links a:hover::after {
+  .navbar__links a:not(.btn):hover::after {
     transform: translateX(-50%) scaleX(1);
   }
 
-  .navbar__links a.btn::after {
-    display: none;
+  .navbar__links a:not(.btn):hover {
+    color: var(--color-teal-900);
   }
 
-  .navbar__links a:hover {
-    color: var(--color-teal-700);
+  .navbar__links a.btn {
+    margin-left: 10px;
+    flex-shrink: 0;
   }
 
-  .navbar__links .btn {
-    margin-left: var(--space-3);
+  .navbar__links a.btn-whatsapp,
+  .navbar__links a.btn-whatsapp:hover {
+    color: var(--color-white);
+    padding: 0.6rem 1.05rem;
+    border-radius: var(--radius-btn);
   }
 
   .navbar__hamburger,
@@ -241,48 +280,35 @@
 
   /* Hero desktop */
   .hero {
-    padding: var(--space-8) 0 90px;
+    padding: 56px 0 84px;
     min-height: auto;
   }
 
   .hero__inner {
-    gap: var(--space-8);
-    align-items: flex-end;
-    max-width: 1280px;
+    gap: 56px;
+    align-items: center;
+    max-width: 1240px;
     position: relative;
     z-index: 5;
   }
 
   .hero__content {
-    max-width: 50%;
-    flex: 1 1 50%;
+    max-width: 55%;
+    flex: 1 1 55%;
     padding-bottom: 0;
     position: relative;
     z-index: 6;
   }
 
   .hero__image-wrapper {
-    flex: 0 0 50%;
+    flex: 0 0 42%;
     display: flex;
-    justify-content: center;
-    align-self: flex-end;
-  }
-
-  .hero__cutout {
-    width: auto;
-    max-width: 420px;
-    max-height: 580px;
-    filter: drop-shadow(0 20px 50px rgba(9, 25, 44, 0.22));
-  }
-
-  .hero__image-wrapper::before {
-    width: 520px;
-    height: 520px;
-    bottom: 0;
+    justify-content: flex-end;
+    align-self: center;
   }
 
   .hero__description {
-    font-size: var(--text-lg);
+    font-size: 1.05rem;
   }
 
   /* Included studies desktop layout */
@@ -330,18 +356,18 @@
     max-width: 900px;
   }
 
-  /* FAQ two-column */
+  /* FAQ */
   .faq__list {
     max-width: 800px;
   }
 
   /* Gallery slides */
   .gallery__slide {
-    flex: 0 0 360px;
-    height: 450px;
+    flex: 0 0 340px;
+    height: auto;
   }
 
-  /* Floating CTA prominent WhatsApp button */
+  /* Calm static desktop WhatsApp FAB */
   .floating-cta {
     left: auto;
     right: var(--space-8);
@@ -351,19 +377,19 @@
   }
 
   .floating-cta__btn {
-    width: 88px;
-    height: 88px;
+    width: 60px;
+    height: 60px;
   }
 
   .floating-cta__btn svg {
-    width: 44px;
-    height: 44px;
+    width: 28px;
+    height: 28px;
   }
 
   .floating-cta__whatsapp-expand {
-    right: 100px;
-    font-size: var(--text-base);
-    padding: var(--space-2) var(--space-5);
+    right: 72px;
+    font-size: var(--text-sm);
+    padding: var(--space-2) var(--space-4);
   }
 }
 
@@ -371,41 +397,21 @@
 
 @media (min-width: 1280px) {
 
-  .hero__title {
-    font-size: var(--text-5xl);
+  .navbar__inner {
+    max-width: 1280px;
+  }
+
+  .navbar__links {
+    gap: 4px;
+  }
+
+  .navbar__links a:not(.btn) {
+    padding: 8px 11px;
+    font-size: 0.855rem;
   }
 
   .hero__inner {
-    max-width: 1360px;
-  }
-
-  .hero__cutout {
-    width: auto;
-    max-width: 460px;
-    max-height: 620px;
-  }
-
-  .hero__image-wrapper::before {
-    width: 580px;
-    height: 580px;
-  }
-
-  .hero__shape-1 {
-    width: 360px;
-    height: 360px;
-    top: 15px;
-    right: 4%;
-  }
-
-  .hero__shape-2 {
-    width: 400px;
-    height: 350px;
-    top: 0;
-    left: 0;
-  }
-
-  .hero__shape-3 {
-    height: 160px;
+    max-width: 1280px;
   }
 
   .about__profile {

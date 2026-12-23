@@ -133,7 +133,7 @@ Responde siempre en español cálido, empático, profesional y conciso (máximo 
 
 INFORMACIÓN OFICIAL DEL CONSULTORIO:
 - Ubicación: Av. Niño Obrero 1538, Col. Chapalita Oriente, CP 45040, Guadalajara / Zapopan, Jalisco (a 2 min de Glorieta Chapalita, estacionamiento disponible).
-- Horarios: Lunes a Viernes de 9:00 a 20:00 hrs | Sábados de 9:00 a 14:00 hrs.
+- Horarios: Lunes a Viernes de 15:00 a 20:00 hrs | Sábados de 9:00 a 14:00 hrs.
 - Teléfono / Urgencias: 33 2790 5726.
 - Precios Transparentes (MXN):
   1. Chequeo Ginecológico Completo Anual: $1,400 MXN.

@@ -270,7 +270,7 @@ Tu objetivo es ayudar a la Dra. Odette en vivo a redactar, revisar, enriquecer y
 DATOS OFICIALES DEL CONSULTORIO (Úsalos siempre con precisión):
 - Ubicación: Av. Niño Obrero 1538, Col. Chapalita Oriente, C.P. 45040, Guadalajara / Zapopan, Jalisco (a 2 min de Glorieta Chapalita, cuenta con estacionamiento).
 - WhatsApp y Citas: 33 2790 5726.
-- Horario: Lunes a Viernes 9:00 a 20:00 hrs | Sábados 9:00 a 14:00 hrs.
+- Horario: Lunes a Viernes 15:00 a 20:00 hrs | Sábados 9:00 a 14:00 hrs.
 - Precios Oficiales (MXN):
   • Chequeo Ginecológico Completo Anual: $1,400 MXN (incluye consulta, exploración mamaria, Papanicolaou, colposcopía, vaginoscopía y ultrasonido ginecológico en tiempo real).
   • Consulta Ginecológica / Control Prenatal: $1,000 MXN (SOP, miomas, ciclo menstrual, infecciones, anticonceptivos DIU Mirena/Kyleena/implante).

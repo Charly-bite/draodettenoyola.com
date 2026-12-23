@@ -1,7 +1,7 @@
 /**
  * 5 Professional Doctor Styles Switcher — Dra. Odette Noyola Landázuri
- * Activates floating preview bar on ?estilo=1..5, ?estilos=1, or ?propuestas=1.
- * Default `/` stays 100% clean for patients with Estilo 1 portrait embedded.
+ * Activates floating preview bar ONLY on explicit ?estilo=2..5, ?estilos=1, ?propuestas=1, or ?comparar=1.
+ * Default `/` stays 100% untouched with the normalized consultorio portrait embedded in HTML.
  */
 (function () {
   'use strict';
@@ -9,23 +9,23 @@
   var STYLES = [
     {
       id: '2',
-      short: '2 · Boutique',
-      name: '2 · Boutique Cálido',
-      subtitle: 'Consultorio minimalista · Salvia y Arena',
-      captionSub: 'Ginecología y Medicina Materno-Fetal',
-      webp: 'img/retrato-odette-estilo-2.webp',
-      jpg: 'img/retrato-odette-estilo-2.jpg',
-      c1: '#5B735E',
-      c2: '#A86A60'
+      short: '2 · Consultorio',
+      name: '2 · Consultorio Editorial',
+      subtitle: 'Consultorio Chapalita · Teal y Alabastro',
+      captionSub: 'Consultorio Chapalita Oriente · GE Voluson™ HDlive',
+      webp: 'img/retrato-odette-hero-consultorio.webp?v=1.0',
+      jpg: 'img/retrato-odette-hero-consultorio.jpg?v=1.0',
+      c1: '#094D49',
+      c2: '#A63C47'
     },
     {
       id: '3',
-      short: '3 · Estudio',
-      name: '3 · Estudio Corporativo',
-      subtitle: 'Autoridad médica · Azul Pizarra y Perla',
+      short: '3 · Galería',
+      name: '3 · Retrato Galería Consultorio',
+      subtitle: 'Autoridad médica · Chapalita Oriente',
       captionSub: 'Especialista Certificada CMGO y FMF',
-      webp: 'img/retrato-odette-estilo-3.webp',
-      jpg: 'img/retrato-odette-estilo-3.jpg',
+      webp: 'img/retrato-odette-galeria-consultorio.webp?v=1.0',
+      jpg: 'img/retrato-odette-galeria-consultorio.jpg?v=1.0',
       c1: '#244C66',
       c2: '#824D58'
     },

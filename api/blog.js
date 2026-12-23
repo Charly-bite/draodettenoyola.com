@@ -466,7 +466,15 @@ function generateStaticPost(post) {
           { '@type': 'EducationalOccupationalCredential', credentialCategory: 'Cédula Subespecialidad Medicina Materno Fetal SEP', identifier: '15692501' },
           { '@type': 'EducationalOccupationalCredential', credentialCategory: 'Certificación CMGO y Fetal Medicine Foundation (FMF)' }
         ],
-        worksFor: { '@id': `${SITE_URL}/#clinic` }
+        worksFor: { '@id': `${SITE_URL}/#clinic` },
+        sameAs: [
+          'https://instagram.com/draodettenoyola',
+          'https://maps.app.goo.gl/hC2AvsH8k1GJ1PmG7',
+          'https://pubmed.ncbi.nlm.nih.gov/42586580/',
+          'https://doi.org/10.1111/jog.70449',
+          'https://www.doctosan.com/mx/es/medico/guadalajara/dra-odette-noyola-landazuri-materno-fetal-ginecologia-y-obstetricia-guadalajara-3r7jgo/',
+          'https://www.doctoralia.com.mx/odette-noyola-landazuri/ginecologo/guadalajara'
+        ]
       },
       {
         '@type': 'MedicalClinic',
@@ -488,7 +496,13 @@ function generateStaticPost(post) {
           '@type': 'GeoCoordinates',
           latitude: 20.665716,
           longitude: -103.407222
-        }
+        },
+        sameAs: [
+          'https://instagram.com/draodettenoyola',
+          'https://maps.app.goo.gl/hC2AvsH8k1GJ1PmG7',
+          'https://www.doctosan.com/mx/es/medico/guadalajara/dra-odette-noyola-landazuri-materno-fetal-ginecologia-y-obstetricia-guadalajara-3r7jgo/',
+          'https://www.doctoralia.com.mx/odette-noyola-landazuri/ginecologo/guadalajara'
+        ]
       },
       {
         '@type': 'BreadcrumbList',

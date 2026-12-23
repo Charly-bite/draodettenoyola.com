@@ -50,12 +50,6 @@ function initHeroScrollParallax() {
       if (shape2) {
         shape2.style.transform = `translate3d(${-scrollY * 0.14}px, ${-scrollY * 0.20}px, 0) rotate(${-scrollY * 0.06}deg)`;
       }
-
-      // Hero text gently drifts and fades
-      if (heroContent && window.innerWidth >= 768) {
-        heroContent.style.transform = `translate3d(0, ${scrollY * 0.12}px, 0)`;
-        heroContent.style.opacity = `${Math.max(0, 1 - progress * 1.1)}`;
-      }
     }
 
     ticking = false;
@@ -241,7 +235,7 @@ function initStaggerAnimations() {
     });
   }, {
     threshold: 0.05,
-    rootMargin: '50px 0px 50px 0px'
+    rootMargin: '160px 0px 160px 0px'
   });
 
   // Set initial state for stagger children
@@ -250,17 +244,17 @@ function initStaggerAnimations() {
     children.forEach(child => {
       if (!prefersReducedMotion) {
         child.style.opacity = '0';
-        child.style.transform = 'translateY(20px)';
-        child.style.transition = 'opacity 0.6s cubic-bezier(0.33, 1, 0.68, 1), transform 0.6s cubic-bezier(0.33, 1, 0.68, 1)';
+        child.style.transform = 'translateY(14px)';
+        child.style.transition = 'opacity 0.5s cubic-bezier(0.33, 1, 0.68, 1), transform 0.5s cubic-bezier(0.33, 1, 0.68, 1)';
       }
     });
     observer.observe(container);
   });
 
-  // Safety fallback: reveal all after 2.5s in case observer doesn't fire
+  // Safety fallback: reveal all after 700ms so service cards 2-5 never render faint
   setTimeout(() => {
     staggerContainers.forEach(container => revealContainer(container));
-  }, 2500);
+  }, 700);
 }
 
 /* ══════════════════════════════════════════════════════════════════════
