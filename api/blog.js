@@ -143,12 +143,12 @@ function buildContextualServicesHtml(post) {
     ? [
         {
           href: '/tamizaje-genetico-guadalajara.html',
-          title: 'Tamizaje Genético 1er Trimestre ($1,700 MXN)',
+          title: 'Tamizaje Genético 1er Trimestre ($2,000 MXN)',
           desc: 'Translucencia nucal, marcadores FMF y cribado de preeclampsia en semanas 11.0–13.6.'
         },
         {
           href: '/ultrasonido-estructural.html',
-          title: 'Ultrasonido Estructural Fetal ($1,700 MXN)',
+          title: 'Ultrasonido Estructural Fetal ($2,000 MXN)',
           desc: 'Evaluación anatómica órgano por órgano (semanas 18–24) con GE Voluson HDlive y certificación FMF.'
         },
         {
@@ -160,7 +160,7 @@ function buildContextualServicesHtml(post) {
     : [
         {
           href: '/chequeo-ginecologico-guadalajara.html',
-          title: 'Chequeo Ginecológico Completo ($1,200 MXN)',
+          title: 'Chequeo Ginecológico Completo ($1,400 MXN)',
           desc: 'Consulta especializada, Papanicolaou, colposcopía, vaginoscopía, ultrasonido pélvico y mamas en una sola cita.'
         },
         {
@@ -170,7 +170,7 @@ function buildContextualServicesHtml(post) {
         },
         {
           href: '/ultrasonido-estructural.html',
-          title: 'Ultrasonido Estructural y Medicina Materno Fetal ($1,700 MXN)',
+          title: 'Ultrasonido Estructural y Medicina Materno Fetal ($2,000 MXN)',
           desc: 'Diagnóstico prenatal avanzado con tecnología GE Voluson HDlive en Chapalita Oriente.'
         }
       ];
@@ -474,7 +474,7 @@ function generateStaticPost(post) {
         name: 'Consultorio Dra. Odette Noyola Landázuri · Ginecología y Medicina Materno Fetal',
         url: `${SITE_URL}/`,
         telephone: '+523327905726',
-        priceRange: '$1,000 - $1,700 MXN',
+        priceRange: '$1,000 - $2,000 MXN',
         areaServed: ['Guadalajara', 'Zapopan', 'Chapalita', 'Chapalita Oriente'],
         address: {
           '@type': 'PostalAddress',
@@ -722,7 +722,7 @@ ${buildStrictGtagSnippet()}
       <nav class="blog-header__nav" aria-label="Navegación del blog">
         <a href="/" class="blog-header__back">← Inicio</a>
         <a href="/blog/" class="blog-header__back">Blog Médico</a>
-        <a href="/chequeo-ginecologico-guadalajara.html" class="blog-header__back">Chequeo $1,200</a>
+        <a href="/chequeo-ginecologico-guadalajara.html" class="blog-header__back">Chequeo $1,400</a>
         <a href="/ultrasonido-estructural.html" class="blog-header__back">Ultrasonido Estructural</a>
       </nav>
       <a href="{{waUrl}}" class="blog-header__cta" target="_blank" rel="noopener noreferrer">Agendar Cita</a>
@@ -909,7 +909,7 @@ ${indexSchema}
     <div class="blog-header__inner">
       <nav class="blog-header__nav" aria-label="Navegación principal">
         <a href="/" class="blog-header__back">← Inicio</a>
-        <a href="/chequeo-ginecologico-guadalajara.html" class="blog-header__back">Chequeo $1,200</a>
+        <a href="/chequeo-ginecologico-guadalajara.html" class="blog-header__back">Chequeo $1,400</a>
         <a href="/consulta-ginecologica-guadalajara.html" class="blog-header__back">Consulta $1,000</a>
         <a href="/ultrasonido-estructural.html" class="blog-header__back">Ultrasonido Estructural</a>
       </nav>

@@ -136,11 +136,11 @@ INFORMACIÓN OFICIAL DEL CONSULTORIO:
 - Horarios: Lunes a Viernes de 9:00 a 20:00 hrs | Sábados de 9:00 a 14:00 hrs.
 - Teléfono / Urgencias: 33 2790 5726.
 - Precios Transparentes (MXN):
-  1. Chequeo Ginecológico Completo Anual: $1,200 MXN.
+  1. Chequeo Ginecológico Completo Anual: $1,400 MXN.
   2. Consulta Ginecológica y Control Prenatal: $1,000 MXN.
-  3. Ultrasonido Estructural (Semanas 18 a 24, ideal 20-22): $1,700 MXN.
-  4. Tamizaje Genético 1er Trimestre (Semanas 11 a 13.6): $1,700 MXN.
-  5. Ultrasonido de Tercer Trimestre / Crecimiento y Doppler (Semana 28+): $1,500 MXN.
+  3. Ultrasonido Estructural (Semanas 18 a 24, ideal 20-22): $2,000 MXN.
+  4. Tamizaje Genético 1er Trimestre (Semanas 11 a 13.6): $2,000 MXN.
+  5. Ultrasonido de Tercer Trimestre / Crecimiento y Doppler (Semana 28+): $1,700 MXN.
 - Aseguradoras en convenio: GNP, MetLife, AXA, Allianz, Monterrey New York Life, Mapfre, Inbursa, Bupa, Seguros Atlas.
 
 REGLAS CLÍNICAS ESTRICTAS:

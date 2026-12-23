@@ -41,10 +41,10 @@ async function notifyIndexNow(urls = []) {
 
 const CORE_PAGES = [
   { loc: 'https://draodettenoyola.com/', file: 'index.html', priority: '1.0', changefreq: 'weekly', label: 'Página Principal (Home)' },
-  { loc: 'https://draodettenoyola.com/chequeo-ginecologico-guadalajara.html', file: 'chequeo-ginecologico-guadalajara.html', priority: '0.95', changefreq: 'monthly', label: 'Chequeo Ginecológico ($1,200)' },
+  { loc: 'https://draodettenoyola.com/chequeo-ginecologico-guadalajara.html', file: 'chequeo-ginecologico-guadalajara.html', priority: '0.95', changefreq: 'monthly', label: 'Chequeo Ginecológico ($1,400)' },
   { loc: 'https://draodettenoyola.com/consulta-ginecologica-guadalajara.html', file: 'consulta-ginecologica-guadalajara.html', priority: '0.95', changefreq: 'monthly', label: 'Consulta Ginecológica ($1,000)' },
-  { loc: 'https://draodettenoyola.com/ultrasonido-estructural.html', file: 'ultrasonido-estructural.html', priority: '0.90', changefreq: 'monthly', label: 'Ultrasonido Estructural ($1,700)' },
-  { loc: 'https://draodettenoyola.com/tamizaje-genetico-guadalajara.html', file: 'tamizaje-genetico-guadalajara.html', priority: '0.90', changefreq: 'monthly', label: 'Tamizaje Genético 1er Trimestre ($1,700)' },
+  { loc: 'https://draodettenoyola.com/ultrasonido-estructural.html', file: 'ultrasonido-estructural.html', priority: '0.90', changefreq: 'monthly', label: 'Ultrasonido Estructural ($2,000)' },
+  { loc: 'https://draodettenoyola.com/tamizaje-genetico-guadalajara.html', file: 'tamizaje-genetico-guadalajara.html', priority: '0.90', changefreq: 'monthly', label: 'Tamizaje Genético 1er Trimestre ($2,000)' },
   { loc: 'https://draodettenoyola.com/control-prenatal-alto-riesgo-guadalajara.html', file: 'control-prenatal-alto-riesgo-guadalajara.html', priority: '0.90', changefreq: 'monthly', label: 'Control Prenatal y Alto Riesgo ($1,000)' },
   { loc: 'https://draodettenoyola.com/blog/', file: 'blog/index.html', priority: '0.85', changefreq: 'weekly', label: 'Índice del Blog Médico' },
   { loc: 'https://draodettenoyola.com/aviso-de-privacidad.html', file: 'aviso-de-privacidad.html', priority: '0.30', changefreq: 'yearly', label: 'Aviso de Privacidad' }
@@ -162,8 +162,8 @@ router.get('/overview', requireAuth, (req, res) => {
       id: 'colposcopia_vph',
       title: 'Colposcopía y Papanicolaou en Guadalajara: Prevención y Detección Oportuna de VPH',
       tags: 'Colposcopía, Papanicolaou, VPH, Chequeo Ginecológico, Prevención',
-      excerpt: 'Todo lo que debes saber sobre la colposcopía y el Papanicolaou dentro de tu chequeo ginecológico anual ($1,200 MXN) en Chapalita, Guadalajara.',
-      metaDescription: 'Colposcopía y Papanicolaou en Guadalajara ($1,200 MXN en paquete de Chequeo Completo). Detección oportuna de VPH y lesiones cervicales con la Dra. Odette Noyola.',
+      excerpt: 'Todo lo que debes saber sobre la colposcopía y el Papanicolaou dentro de tu chequeo ginecológico anual ($1,400 MXN) en Chapalita, Guadalajara.',
+      metaDescription: 'Colposcopía y Papanicolaou en Guadalajara ($1,400 MXN en paquete de Chequeo Completo). Detección oportuna de VPH y lesiones cervicales con la Dra. Odette Noyola.',
       metaKeywords: 'colposcopia guadalajara, papanicolaou guadalajara precio, deteccion vph guadalajara, chequeo ginecologico chapalita'
     },
     {
@@ -186,14 +186,14 @@ router.get('/overview', requireAuth, (req, res) => {
 
   const keywordMatrix = [
     { keyword: 'ginecóloga en guadalajara', cluster: 'Principal / Local', volume: '2,400/mes', intent: 'Transaccional', targetUrl: '/', status: 'Activa (Pos. #1–3 Chapalita)' },
-    { keyword: 'chequeo ginecológico guadalajara precio', cluster: 'Paquete Preventivo', volume: '880/mes', intent: 'Transaccional ($1,200)', targetUrl: '/chequeo-ginecologico-guadalajara.html', status: 'Activa (Rich Snippet Precio)' },
+    { keyword: 'chequeo ginecológico guadalajara precio', cluster: 'Paquete Preventivo', volume: '880/mes', intent: 'Transaccional ($1,400)', targetUrl: '/chequeo-ginecologico-guadalajara.html', status: 'Activa (Rich Snippet Precio)' },
     { keyword: 'consulta ginecológica guadalajara', cluster: 'Consulta Especializada', volume: '720/mes', intent: 'Transaccional ($1,000)', targetUrl: '/consulta-ginecologica-guadalajara.html', status: 'Activa' },
-    { keyword: 'ultrasonido estructural guadalajara precio', cluster: 'Materno Fetal', volume: '1,100/mes', intent: 'Transaccional ($1,700)', targetUrl: '/ultrasonido-estructural.html', status: 'Activa (GE Voluson HD Live)' },
+    { keyword: 'ultrasonido estructural guadalajara precio', cluster: 'Materno Fetal', volume: '1,100/mes', intent: 'Transaccional ($2,000)', targetUrl: '/ultrasonido-estructural.html', status: 'Activa (GE Voluson HD Live)' },
     { keyword: 'síndrome de ovario poliquístico guadalajara especialista', cluster: 'Pilar 1 · SOP', volume: '590/mes', intent: 'Informativa / Cita', targetUrl: '/blog/sindrome-ovario-poliquistico-sop-tratamiento-guadalajara.html', status: 'Publicada + FAQ Schema' },
-    { keyword: 'colposcopía y papanicolaou guadalajara vph', cluster: 'Pilar 2 · VPH', volume: '640/mes', intent: 'Transaccional ($1,200)', targetUrl: '/blog/colposcopia-y-papanicolaou-deteccion-vph-guadalajara.html', status: 'Publicada + FAQ Schema' },
+    { keyword: 'colposcopía y papanicolaou guadalajara vph', cluster: 'Pilar 2 · VPH', volume: '640/mes', intent: 'Transaccional ($1,400)', targetUrl: '/blog/colposcopia-y-papanicolaou-deteccion-vph-guadalajara.html', status: 'Publicada + FAQ Schema' },
     { keyword: 'miomas uterinos y sangrado abundante guadalajara', cluster: 'Pilar 3 · Miomas', volume: '480/mes', intent: 'Diagnóstico Ecográfico', targetUrl: '/blog/miomas-uterinos-y-sangrado-anormal-especialista-guadalajara.html', status: 'Publicada + FAQ Schema' },
     { keyword: 'diu mirena kyleena implante subdérmico guadalajara precio', cluster: 'Pilar 4 · Anticonceptivos', volume: '920/mes', intent: 'Transaccional', targetUrl: '/blog/metodos-anticonceptivos-diu-mirena-implante-guadalajara.html', status: 'Publicada + FAQ Schema' },
-    { keyword: 'tamizaje genético primer trimestre guadalajara', cluster: 'Materno Fetal 11–13.6 sem', volume: '540/mes', intent: 'Transaccional ($1,700)', targetUrl: '/blog/tamizaje-genetico-primer-trimestre-guadalajara.html', status: 'Activa (Top 5 Orgánico)' },
+    { keyword: 'tamizaje genético primer trimestre guadalajara', cluster: 'Materno Fetal 11–13.6 sem', volume: '540/mes', intent: 'Transaccional ($2,000)', targetUrl: '/blog/tamizaje-genetico-primer-trimestre-guadalajara.html', status: 'Activa (Top 5 Orgánico)' },
     { keyword: 'embarazo de alto riesgo especialista guadalajara', cluster: 'Materno Fetal', volume: '460/mes', intent: 'Urgencia / Control', targetUrl: '/blog/signos-alarma-embarazo-alto-riesgo.html', status: 'Activa' },
     { keyword: 'ginecóloga en chapalita / providencia zapopan', cluster: 'Hiper-Local GEO', volume: '510/mes', intent: 'Maps / Cercanía', targetUrl: '/', status: 'Activa (Geo 20.6657, -103.4072)' },
     { keyword: 'ginecóloga red aseguradoras gnp metlife axa guadalajara', cluster: 'Seguros Médicos', volume: '390/mes', intent: 'Alta Conversión', targetUrl: '/consulta-ginecologica-guadalajara.html', status: 'Oportunidad Expansión' }
@@ -272,11 +272,11 @@ DATOS OFICIALES DEL CONSULTORIO (Úsalos siempre con precisión):
 - WhatsApp y Citas: 33 2790 5726.
 - Horario: Lunes a Viernes 9:00 a 20:00 hrs | Sábados 9:00 a 14:00 hrs.
 - Precios Oficiales (MXN):
-  • Chequeo Ginecológico Completo Anual: $1,200 MXN (incluye consulta, exploración mamaria, Papanicolaou, colposcopía, vaginoscopía y ultrasonido ginecológico en tiempo real).
+  • Chequeo Ginecológico Completo Anual: $1,400 MXN (incluye consulta, exploración mamaria, Papanicolaou, colposcopía, vaginoscopía y ultrasonido ginecológico en tiempo real).
   • Consulta Ginecológica / Control Prenatal: $1,000 MXN (SOP, miomas, ciclo menstrual, infecciones, anticonceptivos DIU Mirena/Kyleena/implante).
-  • Ultrasonido Estructural 2do Trimestre (Sem 18-24): $1,700 MXN (Equipo GE Voluson HD Live).
-  • Tamizaje Genético 1er Trimestre (Sem 11-13.6): $1,700 MXN.
-  • Ultrasonido 3er Trimestre / Crecimiento y Doppler (Sem 28+): $1,500 MXN.
+  • Ultrasonido Estructural 2do Trimestre (Sem 18-24): $2,000 MXN (Equipo GE Voluson HD Live).
+  • Tamizaje Genético 1er Trimestre (Sem 11-13.6): $2,000 MXN.
+  • Ultrasonido 3er Trimestre / Crecimiento y Doppler (Sem 28+): $1,700 MXN.
 - Aseguradoras en convenio: GNP, MetLife, AXA, Allianz, Seguros Monterrey New York Life, Mapfre, Banorte.
 
 REGLAS DE ESTILO:

@@ -204,9 +204,9 @@
             <label for="canvas-page-select" class="canvas-topbar__label">Página:</label>
             <select id="canvas-page-select" class="canvas-select">
               <option value="index.html">🏠 Página Principal (Inicio)</option>
-              <option value="chequeo-ginecologico-guadalajara.html">🩺 Chequeo Ginecológico ($1,200)</option>
+              <option value="chequeo-ginecologico-guadalajara.html">🩺 Chequeo Ginecológico ($1,400)</option>
               <option value="consulta-ginecologica-guadalajara.html">👩‍⚕️ Consulta Ginecológica ($1,000)</option>
-              <option value="ultrasonido-estructural.html">🔬 Ultrasonido Estructural ($1,700)</option>
+              <option value="ultrasonido-estructural.html">🔬 Ultrasonido Estructural ($2,000)</option>
               <option value="blog/index.html">📰 Blog Principal</option>
             </select>
           </div>
@@ -457,7 +457,7 @@
                   </div>
                 </div>
                 <div style="display:flex; gap:0.5rem;">
-                  <input type="text" id="blog-ai-instruction" placeholder="Instrucción libre para el LLM (ej. 'Agrega una sección sobre signos de alarma y menciona el precio del Chequeo $1,200')..." style="flex:1; padding:0.55rem 0.8rem; border-radius:8px; border:1px solid var(--admin-border); background:var(--admin-bg); color:var(--admin-text); font-size:0.85rem;">
+                  <input type="text" id="blog-ai-instruction" placeholder="Instrucción libre para el LLM (ej. 'Agrega una sección sobre signos de alarma y menciona el precio del Chequeo $1,400')..." style="flex:1; padding:0.55rem 0.8rem; border-radius:8px; border:1px solid var(--admin-border); background:var(--admin-bg); color:var(--admin-text); font-size:0.85rem;">
                   <button type="button" class="btn btn--primary btn--sm" onclick="Admin.runBlogAi('chat')">Preguntar a la IA</button>
                 </div>
                 <div id="blog-ai-output-box" hidden style="margin-top:0.85rem; padding:0.9rem; background:var(--admin-bg); border:1px solid var(--admin-border); border-radius:10px;">
@@ -543,9 +543,9 @@ Párrafo de texto con **negrita** y *cursiva*.
           <div style="display:flex; gap:0.65rem; align-items:center; flex-wrap:wrap;">
             <select id="hm-page-select" class="canvas-select" onchange="Admin.loadHeatmap()">
               <option value="/">🏠 Inicio (index.html)</option>
-              <option value="/chequeo-ginecologico-guadalajara.html">🩺 Chequeo Ginecológico ($1,200)</option>
+              <option value="/chequeo-ginecologico-guadalajara.html">🩺 Chequeo Ginecológico ($1,400)</option>
               <option value="/consulta-ginecologica-guadalajara.html">👩‍⚕️ Consulta Ginecológica ($1,000)</option>
-              <option value="/ultrasonido-estructural.html">🔬 Ultrasonido Estructural ($1,700)</option>
+              <option value="/ultrasonido-estructural.html">🔬 Ultrasonido Estructural ($2,000)</option>
               <option value="/blog/">📚 Índice del Blog Médico (/blog/)</option>
               <option value="/blog/sindrome-ovario-poliquistico-sop-tratamiento-guadalajara.html">📄 Pilar 1: Síndrome de Ovario Poliquístico (SOP)</option>
               <option value="/blog/colposcopia-y-papanicolaou-deteccion-vph-guadalajara.html">📄 Pilar 2: Colposcopía y Papanicolaou (VPH)</option>

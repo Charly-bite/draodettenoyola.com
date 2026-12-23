@@ -45,13 +45,13 @@ function buildBaselineEvents() {
     { path: '/', device: 'mobile', x: 48.5, y: 14.8, zone: '0-20', tag: 'a', selector: 'a.btn.btn-whatsapp', text: 'Agendar por WhatsApp', weight: 14 },
     { path: '/', device: 'desktop', x: 84.1, y: 4.2, zone: '0-20', tag: 'a', selector: 'div.navbar__links > a.btn.btn-sm.btn-whatsapp', text: 'Agendar Cita', weight: 11 },
     { path: '/', device: 'mobile', x: 52.0, y: 38.5, zone: '20-40', tag: 'a', selector: 'div.service-card__cta > a.btn.btn-outline-teal', text: 'Detalles del Chequeo →', weight: 12 },
-    { path: '/', device: 'desktop', x: 34.6, y: 41.2, zone: '40-60', tag: 'a', selector: 'div.service-card__cta > a.btn.btn-whatsapp', text: 'Agendar Chequeo ($1,200)', weight: 10 },
+    { path: '/', device: 'desktop', x: 34.6, y: 41.2, zone: '40-60', tag: 'a', selector: 'div.service-card__cta > a.btn.btn-whatsapp', text: 'Agendar Chequeo ($1,400)', weight: 10 },
     { path: '/', device: 'mobile', x: 49.0, y: 46.8, zone: '40-60', tag: 'a', selector: 'div.service-card__cta > a.btn.btn-outline-teal', text: 'Detalles de Consulta →', weight: 9 },
     { path: '/', device: 'desktop', x: 65.2, y: 52.1, zone: '40-60', tag: 'a', selector: 'div.service-card__cta > a.btn.btn-outline-teal', text: 'Detalles del Estudio →', weight: 8 },
     { path: '/', device: 'mobile', x: 46.8, y: 74.2, zone: '60-80', tag: 'button', selector: 'button.faq__question', text: '¿Qué incluye el Chequeo Ginecológico Completo?', weight: 7 },
     { path: '/', device: 'desktop', x: 52.3, y: 83.5, zone: '80-100', tag: 'a', selector: 'a.location__map-btn', text: 'Cómo llegar en Google Maps', weight: 6 },
     // Chequeo Ginecológico page
-    { path: '/chequeo-ginecologico-guadalajara.html', device: 'mobile', x: 50.1, y: 18.4, zone: '0-20', tag: 'a', selector: 'a.btn.btn-whatsapp', text: 'Agendar Chequeo ($1,200 MXN)', weight: 11 },
+    { path: '/chequeo-ginecologico-guadalajara.html', device: 'mobile', x: 50.1, y: 18.4, zone: '0-20', tag: 'a', selector: 'a.btn.btn-whatsapp', text: 'Agendar Chequeo ($1,400 MXN)', weight: 11 },
     { path: '/chequeo-ginecologico-guadalajara.html', device: 'desktop', x: 44.0, y: 36.2, zone: '20-40', tag: 'a', selector: 'a.btn.btn-whatsapp', text: 'Reservar Cita por WhatsApp', weight: 7 },
     // Consulta Ginecológica page
     { path: '/consulta-ginecologica-guadalajara.html', device: 'mobile', x: 49.5, y: 19.1, zone: '0-20', tag: 'a', selector: 'a.btn.btn-whatsapp', text: 'Agendar Consulta ($1,000 MXN)', weight: 9 },
@@ -60,7 +60,7 @@ function buildBaselineEvents() {
     // Blog Index & 4 Pillar Articles
     { path: '/blog/', device: 'mobile', x: 48.0, y: 28.5, zone: '20-40', tag: 'a', selector: 'article.blog-card > a.blog-card__link', text: 'Síndrome de Ovario Poliquístico (SOP) en Guadalajara', weight: 7 },
     { path: '/blog/sindrome-ovario-poliquistico-sop-tratamiento-guadalajara.html', device: 'mobile', x: 50.4, y: 82.0, zone: '80-100', tag: 'a', selector: 'footer.blog-footer a', text: 'Agendar Cita por WhatsApp (SOP)', weight: 6 },
-    { path: '/blog/colposcopia-y-papanicolaou-deteccion-vph-guadalajara.html', device: 'mobile', x: 49.8, y: 81.5, zone: '80-100', tag: 'a', selector: 'footer.blog-footer a', text: 'Agendar Chequeo y Colposcopía ($1,200)', weight: 6 },
+    { path: '/blog/colposcopia-y-papanicolaou-deteccion-vph-guadalajara.html', device: 'mobile', x: 49.8, y: 81.5, zone: '80-100', tag: 'a', selector: 'footer.blog-footer a', text: 'Agendar Chequeo y Colposcopía ($1,400)', weight: 6 },
     { path: '/blog/miomas-uterinos-y-sangrado-anormal-especialista-guadalajara.html', device: 'mobile', x: 51.0, y: 83.0, zone: '80-100', tag: 'a', selector: 'footer.blog-footer a', text: 'Agendar Valoración de Miomas', weight: 5 },
     { path: '/blog/metodos-anticonceptivos-diu-mirena-implante-guadalajara.html', device: 'mobile', x: 50.1, y: 80.5, zone: '80-100', tag: 'a', selector: 'footer.blog-footer a', text: 'Cotizar DIU Mirena / Kyleena / Implante', weight: 6 }
   ];
