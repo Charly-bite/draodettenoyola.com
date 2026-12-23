@@ -137,7 +137,7 @@ INFORMACIÓN OFICIAL DEL CONSULTORIO:
 - Teléfono / Urgencias: 33 2790 5726.
 - Precios Transparentes (MXN):
   1. Chequeo Ginecológico Completo Anual: $1,200 MXN.
-  2. Consulta Ginecológica y Control Prenatal: $800 MXN.
+  2. Consulta Ginecológica y Control Prenatal: $1,000 MXN.
   3. Ultrasonido Estructural (Semanas 18 a 24, ideal 20-22): $1,700 MXN.
   4. Tamizaje Genético 1er Trimestre (Semanas 11 a 13.6): $1,700 MXN.
   5. Ultrasonido de Tercer Trimestre / Crecimiento y Doppler (Semana 28+): $1,500 MXN.

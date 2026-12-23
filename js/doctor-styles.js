@@ -8,22 +8,11 @@
 
   var STYLES = [
     {
-      id: '1',
-      short: '1 · Clínico',
-      name: '1 · Clínico Editorial',
-      subtitle: 'Consultorio + Ecógrafo · Teal Clínico',
-      captionSub: 'Ginecología y Medicina Materno-Fetal',
-      webp: 'img/retrato-odette-estilo-1.webp',
-      jpg: 'img/retrato-odette-estilo-1.jpg',
-      c1: '#0D7A75',
-      c2: '#B15F62'
-    },
-    {
       id: '2',
       short: '2 · Boutique',
       name: '2 · Boutique Cálido',
       subtitle: 'Consultorio minimalista · Salvia y Arena',
-      captionSub: 'Atención Boutique · Chapalita, GDL',
+      captionSub: 'Ginecología y Medicina Materno-Fetal',
       webp: 'img/retrato-odette-estilo-2.webp',
       jpg: 'img/retrato-odette-estilo-2.jpg',
       c1: '#5B735E',
@@ -241,14 +230,16 @@
       try { sessionStorage.setItem('odette_style_bar', '1'); } catch (_) {}
     }
 
-    var activeId = estiloParam || (storedBar && storedStyle) || '1';
-    if (!/^[1-5]$/.test(String(activeId))) activeId = '1';
+    if (!hasExplicitParam && !storedBar) {
+      return;
+    }
+
+    var activeId = estiloParam || (storedBar && storedStyle) || '2';
+    if (!/^[2-5]$/.test(String(activeId))) activeId = '2';
 
     applyStyle(activeId, false);
 
-    if (hasExplicitParam || storedBar) {
-      buildUI(activeId, Boolean(compareParam === '1'));
-    }
+    buildUI(activeId, Boolean(compareParam === '1'));
   }
 
   if (document.readyState === 'loading') {

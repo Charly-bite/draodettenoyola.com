@@ -54,7 +54,7 @@ function buildBaselineEvents() {
     { path: '/chequeo-ginecologico-guadalajara.html', device: 'mobile', x: 50.1, y: 18.4, zone: '0-20', tag: 'a', selector: 'a.btn.btn-whatsapp', text: 'Agendar Chequeo ($1,200 MXN)', weight: 11 },
     { path: '/chequeo-ginecologico-guadalajara.html', device: 'desktop', x: 44.0, y: 36.2, zone: '20-40', tag: 'a', selector: 'a.btn.btn-whatsapp', text: 'Reservar Cita por WhatsApp', weight: 7 },
     // Consulta Ginecológica page
-    { path: '/consulta-ginecologica-guadalajara.html', device: 'mobile', x: 49.5, y: 19.1, zone: '0-20', tag: 'a', selector: 'a.btn.btn-whatsapp', text: 'Agendar Consulta ($800 MXN)', weight: 9 },
+    { path: '/consulta-ginecologica-guadalajara.html', device: 'mobile', x: 49.5, y: 19.1, zone: '0-20', tag: 'a', selector: 'a.btn.btn-whatsapp', text: 'Agendar Consulta ($1,000 MXN)', weight: 9 },
     // Ultrasonido Estructural page
     { path: '/ultrasonido-estructural.html', device: 'mobile', x: 51.2, y: 21.0, zone: '20-40', tag: 'a', selector: 'a.btn.btn-whatsapp', text: 'Agendar Ultrasonido Estructural', weight: 8 },
     // Blog Index & 4 Pillar Articles

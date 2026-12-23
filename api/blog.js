@@ -153,7 +153,7 @@ function buildContextualServicesHtml(post) {
         },
         {
           href: '/control-prenatal-alto-riesgo-guadalajara.html',
-          title: 'Control Prenatal y Embarazo de Alto Riesgo ($800 MXN)',
+          title: 'Control Prenatal y Embarazo de Alto Riesgo ($1,000 MXN)',
           desc: 'Vigilancia de preeclampsia, diabetes gestacional y Doppler con subespecialista Materno Fetal en Chapalita.'
         }
       ]
@@ -165,7 +165,7 @@ function buildContextualServicesHtml(post) {
         },
         {
           href: '/consulta-ginecologica-guadalajara.html',
-          title: 'Consulta Ginecológica Integral ($800 MXN)',
+          title: 'Consulta Ginecológica Integral ($1,000 MXN)',
           desc: 'Diagnóstico y tratamiento personalizado de SOP, miomas, infecciones, anticoncepción y control hormonal.'
         },
         {
@@ -474,7 +474,7 @@ function generateStaticPost(post) {
         name: 'Consultorio Dra. Odette Noyola Landázuri · Ginecología y Medicina Materno Fetal',
         url: `${SITE_URL}/`,
         telephone: '+523327905726',
-        priceRange: '$800 - $1,700 MXN',
+        priceRange: '$1,000 - $1,700 MXN',
         areaServed: ['Guadalajara', 'Zapopan', 'Chapalita', 'Chapalita Oriente'],
         address: {
           '@type': 'PostalAddress',
@@ -910,7 +910,7 @@ ${indexSchema}
       <nav class="blog-header__nav" aria-label="Navegación principal">
         <a href="/" class="blog-header__back">← Inicio</a>
         <a href="/chequeo-ginecologico-guadalajara.html" class="blog-header__back">Chequeo $1,200</a>
-        <a href="/consulta-ginecologica-guadalajara.html" class="blog-header__back">Consulta $800</a>
+        <a href="/consulta-ginecologica-guadalajara.html" class="blog-header__back">Consulta $1,000</a>
         <a href="/ultrasonido-estructural.html" class="blog-header__back">Ultrasonido Estructural</a>
       </nav>
       <a href="https://wa.me/523327905726?text=Hola%20Dra.%20Odette%2C%20quisiera%20agendar%20una%20cita%20en%20Chapalita." class="blog-header__cta" target="_blank" rel="noopener noreferrer">Agendar Cita</a>

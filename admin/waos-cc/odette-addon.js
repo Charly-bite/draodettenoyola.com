@@ -158,7 +158,7 @@ const TOUR_STEPS = [
     selector: '#waAdminPane .adm-card',
     fallbackSelector: '#waAdminPane',
     title: '4. Personalidad Clínica, Precios y Reglas',
-    body: 'Aquí están tus horarios, precios transparentes ($800 / $1,200 / $1,500 / $1,700), aseguradoras y reglas clínicas estrictas (datos de alarma obstétrica, nunca recetar). Puedes editarlos cuando gustes.'
+    body: 'Aquí están tus horarios, precios transparentes ($1,000 / $1,200 / $1,500 / $1,700), aseguradoras y reglas clínicas estrictas (datos de alarma obstétrica, nunca recetar). Puedes editarlos cuando gustes.'
   },
   {
     nav: 'chats',
