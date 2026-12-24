@@ -34,9 +34,10 @@
   <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32x32.png?v=7.0">
   <link rel="shortcut icon" href="../favicon.ico?v=7.0">
   <link rel="apple-touch-icon" sizes="180x180" href="../img/apple-touch-icon.png?v=7.0">
+  <meta name="theme-color" content="#094D49">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -68,7 +69,36 @@
       "@id": "https://draodettenoyola.com/#clinic",
       "name": "Consultorio Dra. Odette Noyola Landázuri · Ginecología y Medicina Materno Fetal",
       "url": "https://draodettenoyola.com/",
-      "telephone": "+523327905726"
+      "telephone": "+523327905726",
+      "priceRange": "$1,000 - $2,000 MXN",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Av. Niño Obrero 1538, Chapalita Oriente",
+        "addressLocality": "Zapopan",
+        "addressRegion": "Jalisco",
+        "postalCode": "45040",
+        "addressCountry": "MX"
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "opens": "15:00",
+          "closes": "20:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Saturday",
+          "opens": "09:00",
+          "closes": "14:00"
+        }
+      ]
     },
     {
       "@type": "BreadcrumbList",
@@ -92,60 +122,103 @@
   </script>
   <style>
     :root {
-      --bg: #04080F; --surface: #0B1827; --border: #1a2d44;
-      --text: #e8edf3; --muted: #98abc4; --teal: #14A8A1; --rose: #E489A2;
-      --wa-green: #25D366;
-      --font-display: 'Plus Jakarta Sans', sans-serif; --font-body: 'Inter', sans-serif;
+      --bg: #FAF8F5;
+      --surface-low: #F4F1EC;
+      --surface: #FFFFFF;
+      --border: rgba(22, 38, 36, 0.11);
+      --border-fallback: #E5E1D8;
+      --ink: #162624;
+      --body-ink: #333F3C;
+      --muted: #46524F;
+      --teal-900: #094D49;
+      --teal-800: #0B5E59;
+      --teal-700: #0D6E69;
+      --teal-600: #0D7A75;
+      --teal-100: #E5F2F0;
+      --teal-50: #F2F8F7;
+      --rose-600: #A63C47;
+      --rose-50: #FDF6F6;
+      --wa-green: #12834A;
+      --wa-green-hover: #0D693A;
+      --font-editorial: 'EB Garamond', 'Cormorant Garamond', Georgia, serif;
+      --font-heading: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: var(--font-body); background: var(--bg); color: var(--text); line-height: 1.7; }
-    .blog-header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 1rem 0; position: sticky; top: 0; z-index: 100; }
-    .blog-header__inner { max-width: 1040px; margin: 0 auto; padding: 0 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-    .blog-header__nav { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
-    .blog-header__back { color: var(--teal); text-decoration: none; font-weight: 600; font-size: 0.92rem; }
-    .blog-header__back:hover { text-decoration: underline; }
-    .blog-header__cta { background: var(--wa-green); color: #04130a; text-decoration: none; font-weight: 700; font-size: 0.86rem; padding: 0.48rem 1rem; border-radius: 999px; }
-    .blog-index { max-width: 1040px; margin: 3rem auto; padding: 0 1.5rem; }
-    .blog-index__title { font-family: var(--font-display); font-size: clamp(1.75rem, 3.8vw, 2.35rem); font-weight: 800; line-height: 1.2; margin-bottom: 0.65rem; }
-    .blog-index__subtitle { color: var(--muted); margin-bottom: 2.25rem; max-width: 720px; }
-    .blog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
-    .blog-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; transition: transform 0.3s, box-shadow 0.3s; }
-    .blog-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.3); border-color: var(--teal); }
-    .blog-card__link { text-decoration: none; color: inherit; display: block; }
-    .blog-card__img { width: 100%; height: 200px; object-fit: cover; display: block; }
-    .blog-card__body { padding: 1.25rem; }
-    .blog-card__date { color: var(--teal); font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
-    .blog-card__title { font-family: var(--font-display); font-size: 1.18rem; font-weight: 700; margin: 0.5rem 0; line-height: 1.3; }
-    .blog-card__excerpt { color: var(--muted); font-size: 0.9rem; line-height: 1.5; margin-bottom: 0.75rem; }
-    .blog-card__tags { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 0.75rem; }
-    .blog-tag { background: rgba(20, 168, 161, 0.15); color: var(--teal); padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.75rem; font-weight: 500; }
-    .blog-card__read { color: var(--teal); font-weight: 600; font-size: 0.9rem; }
+    body { font-family: var(--font-body); background: var(--bg); color: var(--body-ink); line-height: 1.7; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+    .blog-topbar { background: var(--teal-900); color: var(--teal-100); border-bottom: 1px solid rgba(255, 255, 255, 0.08); font-family: var(--font-heading); font-size: 0.76rem; font-weight: 500; letter-spacing: 0.01em; }
+    .blog-topbar__inner { max-width: 1080px; margin: 0 auto; padding: 0.42rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 0.4rem 1rem; flex-wrap: wrap; }
+    .blog-topbar__phone { color: #FFFFFF; text-decoration: none; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; transition: opacity 0.15s ease; }
+    .blog-topbar__phone:hover { opacity: 0.88; text-decoration: underline; }
+    .blog-header { background: rgba(250, 248, 245, 0.96); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); padding: 0.85rem 0; position: sticky; top: 0; z-index: 100; }
+    .blog-header__inner { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem 1.25rem; flex-wrap: wrap; }
+    .blog-header__nav { display: flex; align-items: center; gap: 0.4rem 1.15rem; flex-wrap: wrap; }
+    .blog-header__back { color: var(--ink); text-decoration: none; font-family: var(--font-heading); font-weight: 600; font-size: 0.86rem; letter-spacing: -0.005em; transition: color 0.15s ease; }
+    .blog-header__back:hover { color: var(--teal-700); }
+    .blog-header__cta { background: var(--wa-green); color: #FFFFFF; text-decoration: none; font-family: var(--font-heading); font-weight: 700; font-size: 0.84rem; padding: 0.56rem 1.1rem; border-radius: 10px; white-space: nowrap; box-shadow: 0 4px 12px rgba(18, 131, 74, 0.22); transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease; }
+    .blog-header__cta:hover { background: var(--wa-green-hover); transform: translateY(-1px); box-shadow: 0 6px 16px rgba(18, 131, 74, 0.28); }
+    .blog-index { max-width: 1080px; margin: 3rem auto 4.25rem; padding: 0 1.5rem; }
+    .blog-index__kicker { display: inline-block; font-family: var(--font-heading); font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--teal-700); margin-bottom: 0.65rem; }
+    .blog-index__title { font-family: var(--font-editorial); font-size: clamp(2rem, 4.2vw, 2.85rem); font-weight: 500; line-height: 1.14; letter-spacing: -0.015em; color: var(--teal-900); margin-bottom: 0.75rem; max-width: 780px; }
+    .blog-index__subtitle { color: var(--muted); font-size: 1.02rem; line-height: 1.65; margin-bottom: 2.5rem; max-width: 720px; }
+    .blog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 1.5rem; }
+    .blog-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; box-shadow: 0 2px 12px rgba(9, 77, 73, 0.04); transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; display: flex; flex-direction: column; }
+    .blog-card:hover { transform: translateY(-4px); box-shadow: 0 16px 36px -14px rgba(9, 77, 73, 0.14); border-color: rgba(13, 122, 117, 0.35); }
+    .blog-card__link { text-decoration: none; color: inherit; display: flex; flex-direction: column; height: 100%; }
+    .blog-card__media { overflow: hidden; background: var(--surface-low); border-bottom: 1px solid var(--border); }
+    .blog-card__img { width: 100%; height: 220px; object-fit: cover; object-position: center 20%; display: block; transition: transform 0.4s ease; }
+    .blog-card__img--portrait { object-position: center 8%; }
+    .blog-card:hover .blog-card__img { transform: scale(1.03); }
+    .blog-card__body { padding: 1.35rem 1.4rem 1.45rem; display: flex; flex-direction: column; flex: 1; }
+    .blog-card__date { color: var(--teal-700); font-family: var(--font-heading); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; }
+    .blog-card__title { font-family: var(--font-editorial); font-size: 1.38rem; font-weight: 500; margin: 0.45rem 0 0.55rem; line-height: 1.24; color: var(--teal-900); }
+    .blog-card__excerpt { color: var(--muted); font-size: 0.9rem; line-height: 1.58; margin-bottom: 0.95rem; flex: 1; }
+    .blog-card__tags { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 0.95rem; }
+    .blog-tag { background: var(--teal-50); color: var(--teal-900); border: 1px solid var(--border); padding: 0.2rem 0.62rem; border-radius: 999px; font-family: var(--font-heading); font-size: 0.73rem; font-weight: 600; }
+    .blog-card__read { color: var(--teal-700); font-family: var(--font-heading); font-weight: 600; font-size: 0.88rem; }
+    .blog-card:hover .blog-card__read { color: var(--teal-900); }
+    .blog-footer { background: var(--teal-900); color: var(--teal-100); border-top: 1px solid rgba(255, 255, 255, 0.08); padding: 2.25rem 0; text-align: center; font-size: 0.88rem; line-height: 1.65; }
+    .blog-footer__inner { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
+    .blog-footer a { color: #FFFFFF; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255, 255, 255, 0.45); font-weight: 600; }
+    .blog-footer a:hover { text-decoration-color: #FFFFFF; }
+    .blog-footer__meta { margin-top: 0.55rem; font-size: 0.78rem; color: rgba(229, 242, 240, 0.82); }
     .mobile-sticky-cta { display: none; }
     @media (max-width: 768px) {
-      body { padding-bottom: 72px; }
-      .blog-hero { margin-top: 1.5rem; }
-      .blog-hero--portrait { grid-template-columns: 1fr; gap: 1.25rem; }
-      .blog-hero--portrait .blog-hero__cover--portrait { order: 1; max-width: 290px; aspect-ratio: 4 / 5; object-position: center 8%; margin: 0 auto; }
-      .blog-hero--portrait .blog-hero__meta { order: 2; }
-      .blog-content table { font-size: 0.84rem; min-width: 460px; }
-      .blog-content th, .blog-content td { padding: 0.65rem 0.75rem; }
+      body { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px)); }
+      .blog-topbar__inner { padding: 0.4rem 1rem; font-size: 0.72rem; line-height: 1.4; }
+      .blog-header { padding: 0.65rem 0; }
+      .blog-header__inner { padding: 0 1rem; gap: 0.5rem 0.75rem; }
+      .blog-header__nav { gap: 0.35rem 0.8rem; }
+      .blog-header__back { font-size: 0.82rem; }
+      .blog-header__cta { font-size: 0.8rem; padding: 0.48rem 0.88rem; }
+      .blog-index { margin: 1.75rem auto 3rem; padding: 0 1rem; }
+      .blog-grid { grid-template-columns: 1fr; gap: 1.25rem; }
       .mobile-sticky-cta {
-        display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 0.5rem;
+        display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 6px;
         position: fixed; left: 0; right: 0; bottom: 0; z-index: 1001;
-        background: rgba(9, 25, 44, 0.97); backdrop-filter: blur(10px);
-        border-top: 1px solid rgba(255, 255, 255, 0.14);
-        padding: 0.55rem 0.75rem calc(0.55rem + env(safe-area-inset-bottom));
+        background: rgba(250, 248, 245, 0.98); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+        border-top: 1px solid var(--border); box-shadow: 0 -6px 20px rgba(9, 77, 73, 0.08);
+        padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px));
       }
       .mobile-sticky-cta a {
         display: inline-flex; align-items: center; justify-content: center; gap: 0.3rem;
-        min-height: 44px; border-radius: 999px; font-size: 0.82rem; font-weight: 700;
-        text-decoration: none; color: #fff; background: rgba(255, 255, 255, 0.12);
+        min-height: 44px; min-width: 0; padding: 8px 6px; border-radius: 10px;
+        font-family: var(--font-heading); font-size: 0.78rem; font-weight: 700;
+        text-decoration: none; white-space: nowrap;
       }
-      .mobile-sticky-cta a.cta-wa { background: var(--wa-green); color: #04130a; }
+      .mobile-sticky-cta a.cta-wa { background: var(--wa-green); color: #FFFFFF; }
+      .mobile-sticky-cta a.cta-call { background: var(--teal-900); color: #FFFFFF; }
+      .mobile-sticky-cta a.cta-map { background: var(--surface); color: var(--teal-900); border: 1px solid var(--border); }
     }
   </style>
 </head>
 <body>
+  <div class="blog-topbar">
+    <div class="blog-topbar__inner">
+      <span class="blog-topbar__hours">L–V 3:00–8:00 p.m. · Sáb 9:00–2:00 p.m. · Chapalita Oriente, Guadalajara</span>
+      <a href="tel:+523327905726" class="blog-topbar__phone" aria-label="Llamar al consultorio 33 2790 5726">Tel. 33 2790 5726</a>
+    </div>
+  </div>
   <header class="blog-header">
     <div class="blog-header__inner">
       <nav class="blog-header__nav" aria-label="Navegación principal">
@@ -158,13 +231,16 @@
     </div>
   </header>
   <main class="blog-index">
+    <span class="blog-index__kicker">Guías Clínicas · Medicina Basada en Evidencia</span>
     <h1 class="blog-index__title">Blog de Ginecología y Medicina Materno Fetal en Guadalajara y Zapopan</h1>
     <p class="blog-index__subtitle">Guías clínicas elaboradas por la Dra. Giselle Odette Noyola Landázuri (CMGO · FMF) sobre salud femenina, chequeo preventivo, control prenatal y diagnóstico fetal en Chapalita Oriente.</p>
     <div class="blog-grid">
       
       <article class="blog-card">
         <a href="/blog/cuando-acudir-especialista-medicina-materno-fetal-guadalajara.html" class="blog-card__link">
-          <img src="../img/retrato-odette-galeria-consultorio.jpg" alt="¿Cuándo Acudir con una Especialista en Medicina Materno-Fetal en Guadalajara? Diferencia vs. Ginecólogo" class="blog-card__img" style="object-position: center 8%;" width="600" height="400" loading="lazy">
+          <div class="blog-card__media">
+            <img src="../img/retrato-odette-galeria-consultorio.jpg" alt="¿Cuándo Acudir con una Especialista en Medicina Materno-Fetal en Guadalajara? Diferencia vs. Ginecólogo" class="blog-card__img blog-card__img--portrait" width="600" height="400" loading="lazy">
+          </div>
           <div class="blog-card__body">
             <time class="blog-card__date">23 de diciembre de 2026</time>
             <h2 class="blog-card__title">¿Cuándo Acudir con una Especialista en Medicina Materno-Fetal en Guadalajara? Diferencia vs. Ginecólogo</h2>
@@ -177,7 +253,9 @@
 
       <article class="blog-card">
         <a href="/blog/metodos-anticonceptivos-diu-mirena-implante-guadalajara.html" class="blog-card__link">
-          <img src="../img/consultorio-ginecologico-chapalita-guadalajara.jpg" alt="Métodos Anticonceptivos en Guadalajara: DIU Mirena, Kyleena, Cobre e Implante Subdérmico" class="blog-card__img" width="600" height="400" loading="lazy">
+          <div class="blog-card__media">
+            <img src="../img/consultorio-ginecologico-chapalita-guadalajara.jpg" alt="Métodos Anticonceptivos en Guadalajara: DIU Mirena, Kyleena, Cobre e Implante Subdérmico" class="blog-card__img" width="600" height="400" loading="lazy">
+          </div>
           <div class="blog-card__body">
             <time class="blog-card__date">4 de noviembre de 2026</time>
             <h2 class="blog-card__title">Métodos Anticonceptivos en Guadalajara: DIU Mirena, Kyleena, Cobre e Implante Subdérmico</h2>
@@ -190,7 +268,9 @@
 
       <article class="blog-card">
         <a href="/blog/miomas-uterinos-y-sangrado-anormal-especialista-guadalajara.html" class="blog-card__link">
-          <img src="../img/ecografo-ge-voluson-ultrasonido-guadalajara.jpg" alt="Miomas Uterinos y Sangrado Menstrual Abundante: Diagnóstico en Guadalajara" class="blog-card__img" width="600" height="400" loading="lazy">
+          <div class="blog-card__media">
+            <img src="../img/ecografo-ge-voluson-ultrasonido-guadalajara.jpg" alt="Miomas Uterinos y Sangrado Menstrual Abundante: Diagnóstico en Guadalajara" class="blog-card__img" width="600" height="400" loading="lazy">
+          </div>
           <div class="blog-card__body">
             <time class="blog-card__date">4 de noviembre de 2026</time>
             <h2 class="blog-card__title">Miomas Uterinos y Sangrado Menstrual Abundante: Diagnóstico en Guadalajara</h2>
@@ -203,7 +283,9 @@
 
       <article class="blog-card">
         <a href="/blog/colposcopia-y-papanicolaou-deteccion-vph-guadalajara.html" class="blog-card__link">
-          <img src="../img/service-gynecology-checkup-v3.jpg" alt="Colposcopía y Papanicolaou en Guadalajara: Prevención y Detección Oportuna de VPH" class="blog-card__img" width="600" height="400" loading="lazy">
+          <div class="blog-card__media">
+            <img src="../img/service-gynecology-checkup-v3.jpg" alt="Colposcopía y Papanicolaou en Guadalajara: Prevención y Detección Oportuna de VPH" class="blog-card__img" width="600" height="400" loading="lazy">
+          </div>
           <div class="blog-card__body">
             <time class="blog-card__date">4 de noviembre de 2026</time>
             <h2 class="blog-card__title">Colposcopía y Papanicolaou en Guadalajara: Prevención y Detección Oportuna de VPH</h2>
@@ -216,7 +298,9 @@
 
       <article class="blog-card">
         <a href="/blog/sindrome-ovario-poliquistico-sop-tratamiento-guadalajara.html" class="blog-card__link">
-          <img src="../img/service-consultation-v3.jpg" alt="Síndrome de Ovario Poliquístico (SOP) en Guadalajara: Diagnóstico y Tratamiento Integral" class="blog-card__img" width="600" height="400" loading="lazy">
+          <div class="blog-card__media">
+            <img src="../img/service-consultation-v3.jpg" alt="Síndrome de Ovario Poliquístico (SOP) en Guadalajara: Diagnóstico y Tratamiento Integral" class="blog-card__img" width="600" height="400" loading="lazy">
+          </div>
           <div class="blog-card__body">
             <time class="blog-card__date">4 de noviembre de 2026</time>
             <h2 class="blog-card__title">Síndrome de Ovario Poliquístico (SOP) en Guadalajara: Diagnóstico y Tratamiento Integral</h2>
@@ -229,7 +313,9 @@
 
       <article class="blog-card">
         <a href="/blog/tamizaje-genetico-primer-trimestre-guadalajara.html" class="blog-card__link">
-          <img src="../img/service-genetic-screening-v3.jpg" alt="Tamizaje Genético del Primer Trimestre en Guadalajara: Qué Incluye y Cuándo Hacerlo" class="blog-card__img" width="600" height="400" loading="lazy">
+          <div class="blog-card__media">
+            <img src="../img/service-genetic-screening-v3.jpg" alt="Tamizaje Genético del Primer Trimestre en Guadalajara: Qué Incluye y Cuándo Hacerlo" class="blog-card__img" width="600" height="400" loading="lazy">
+          </div>
           <div class="blog-card__body">
             <time class="blog-card__date">9 de agosto de 2026</time>
             <h2 class="blog-card__title">Tamizaje Genético del Primer Trimestre en Guadalajara: Qué Incluye y Cuándo Hacerlo</h2>
@@ -242,7 +328,9 @@
 
       <article class="blog-card">
         <a href="/blog/signos-alarma-embarazo-alto-riesgo.html" class="blog-card__link">
-          <img src="../img/pantalla-ultrasonido-paciente-guadalajara.jpg" alt="Signos de Alarma en el Embarazo de Alto Riesgo: Cuándo Acudir a Urgencias" class="blog-card__img" width="600" height="400" loading="lazy">
+          <div class="blog-card__media">
+            <img src="../img/pantalla-ultrasonido-paciente-guadalajara.jpg" alt="Signos de Alarma en el Embarazo de Alto Riesgo: Cuándo Acudir a Urgencias" class="blog-card__img" width="600" height="400" loading="lazy">
+          </div>
           <div class="blog-card__body">
             <time class="blog-card__date">4 de agosto de 2026</time>
             <h2 class="blog-card__title">Signos de Alarma en el Embarazo de Alto Riesgo: Cuándo Acudir a Urgencias</h2>
@@ -255,7 +343,9 @@
 
       <article class="blog-card">
         <a href="/blog/cuando-hacer-ultrasonido-estructural.html" class="blog-card__link">
-          <img src="../img/service-ultrasound-structural-v5.jpg" alt="¿Cuándo y Por Qué Hacer el Ultrasonido Estructural Fetal en Guadalajara?" class="blog-card__img" width="600" height="400" loading="lazy">
+          <div class="blog-card__media">
+            <img src="../img/service-ultrasound-structural-v5.jpg" alt="¿Cuándo y Por Qué Hacer el Ultrasonido Estructural Fetal en Guadalajara?" class="blog-card__img" width="600" height="400" loading="lazy">
+          </div>
           <div class="blog-card__body">
             <time class="blog-card__date">31 de julio de 2026</time>
             <h2 class="blog-card__title">¿Cuándo y Por Qué Hacer el Ultrasonido Estructural Fetal en Guadalajara?</h2>
@@ -267,11 +357,17 @@
       </article>
     </div>
   </main>
+  <footer class="blog-footer">
+    <div class="blog-footer__inner">
+      <p>Dra. Giselle Odette Noyola Landázuri · Av. Niño Obrero 1538, Chapalita Oriente, Zapopan / Guadalajara · <a href="https://wa.me/523327905726?text=Hola%20Dra.%20Odette%2C%20quisiera%20agendar%20una%20cita%20en%20Chapalita." target="_blank" rel="noopener noreferrer">Agendar Cita</a> · <a href="/aviso-de-privacidad.html">Aviso de Privacidad</a></p>
+      <p class="blog-footer__meta">L–V 15:00–20:00 · Sáb 09:00–14:00 · Tel. <a href="tel:+523327905726">33 2790 5726</a> · Céd. Prof. 13408368 · Esp. 14815515 · Subesp. MMF 15692501</p>
+    </div>
+  </footer>
   <nav class="mobile-sticky-cta" aria-label="Acciones rápidas de cita">
     <a href="https://wa.me/523327905726?text=Hola%20Dra.%20Odette%2C%20quisiera%20agendar%20una%20cita%20en%20Chapalita." class="cta-wa" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
-    <a href="tel:+523327905726">📞 Llamar</a>
-    <a href="https://maps.app.goo.gl/hC2AvsH8k1GJ1PmG7" target="_blank" rel="noopener noreferrer">📍 Cómo llegar</a>
+    <a href="tel:+523327905726" class="cta-call">📞 Llamar</a>
+    <a href="https://maps.app.goo.gl/hC2AvsH8k1GJ1PmG7" class="cta-map" target="_blank" rel="noopener noreferrer">📍 Cómo llegar</a>
   </nav>
-  <script src="../js/main.js?v=6.0" defer></script>
+  <script src="../js/main.js?v=7.0" defer></script>
 </body>
 </html>
