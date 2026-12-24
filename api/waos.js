@@ -360,6 +360,57 @@ router.post('/send-review', requireAuth, async (req, res) => {
   });
 });
 
+router.post('/schedule-survey', requireAuth, async (req, res) => {
+  const { contactId, phone, patientName, delayMinutes = 120 } = req.body || {};
+  const cleanContactId = String(contactId || '').trim();
+  const cleanPhone = String(phone || '').trim();
+  const cleanName = String(patientName || '').trim();
+  if (!cleanContactId && !cleanPhone) {
+    return res.status(400).json({ ok: false, error: 'contactId o phone requerido' });
+  }
+  const parsedDelay = Number(delayMinutes);
+  const clampedDelay = Number.isFinite(parsedDelay)
+    ? Math.max(0, Math.min(10080, Math.round(parsedDelay)))
+    : 120;
+
+  const payload = {
+    contactId: cleanContactId || undefined,
+    phone: cleanPhone || undefined,
+    patientName: cleanName || undefined,
+    delayMinutes: clampedDelay
+  };
+
+  const remote = await fetchFromWaosNode('/api/odette/schedule-survey', {
+    method: 'POST',
+    body: JSON.stringify(payload)
+  });
+  if (remote && remote.ok) return res.json(remote);
+
+  enqueueCommand({
+    type: 'schedule_survey',
+    contactId: cleanContactId || null,
+    phone: cleanPhone || null,
+    patientName: cleanName || null,
+    delayMinutes: clampedDelay
+  });
+  const scheduledFor = new Date(Date.now() + clampedDelay * 60000).toISOString();
+  res.json({
+    ok: true,
+    queued: true,
+    contactId: cleanContactId || null,
+    phone: cleanPhone || null,
+    surveyStatus: 'scheduled',
+    delayMinutes: clampedDelay,
+    scheduledFor,
+    sentImmediately: false,
+    waConnected: Boolean(bridgeState.waState?.connected),
+    message:
+      clampedDelay === 0
+        ? 'Encuesta encolada para envío inmediato al sincronizar WAOS'
+        : `Encuesta post-consulta programada en cola (${clampedDelay} min)`
+  });
+});
+
 router.post('/logout', requireAuth, async (req, res) => {
   const remote = await fetchFromWaosNode('/api/odette/logout', { method: 'POST' });
   if (!remote) enqueueCommand({ type: 'logout' });

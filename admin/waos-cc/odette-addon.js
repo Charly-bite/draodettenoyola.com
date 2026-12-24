@@ -31,6 +31,19 @@ function ensureChatEmergencyButton() {
   const chat = store.state.chats.get(chatId);
   const isPaused = Boolean(chat?.breaker);
 
+  let surveyBtn = document.getElementById('odetteSurveyChatBtn');
+  if (!surveyBtn || !header.contains(surveyBtn)) {
+    surveyBtn = document.createElement('button');
+    surveyBtn.id = 'odetteSurveyChatBtn';
+    surveyBtn.type = 'button';
+    surveyBtn.className = 'odette-survey-btn';
+    surveyBtn.textContent = '⭐ Encuesta 2h';
+    surveyBtn.title = 'Programar encuesta de satisfacción post-consulta (default 120 min o 0 para enviar ahora)';
+    surveyBtn.addEventListener('click', onSurveyChatClick);
+    header.insertBefore(surveyBtn, actions);
+  }
+  if (surveyBtn.dataset.chatId !== chatId) surveyBtn.dataset.chatId = chatId;
+
   let btn = document.getElementById('factEmergencyChatBtn');
   if (!btn || !header.contains(btn)) {
     btn = document.createElement('button');
@@ -83,6 +96,56 @@ async function onEmergencyChatClick(ev) {
     ensureChatEmergencyButton();
   } catch (err) {
     toastMsg('Error al actualizar estado: ' + err.message, true);
+  }
+}
+
+async function onSurveyChatClick(ev) {
+  const btn = ev.currentTarget;
+  const chatId = btn.dataset.chatId || store.state.activeChatId;
+  if (!chatId) return;
+  const chat = store.state.chats.get(chatId);
+  const patientName = (chat?.name || '').trim();
+  const phone = (chat?.phone || chatId.replace(/@.*$/, '')).trim();
+  const label = patientName || phone || chatId;
+
+  const rawDelay = window.prompt(
+    `Programar encuesta post-consulta para ${label}.\nIngresa minutos de espera (120 = 2 horas por defecto, o 0 para envío inmediato):`,
+    '120'
+  );
+  if (rawDelay === null) return;
+  const trimmed = rawDelay.trim();
+  const delayMinutes = trimmed === '' ? 120 : Number(trimmed);
+  if (!Number.isFinite(delayMinutes) || delayMinutes < 0 || delayMinutes > 10080) {
+    toastMsg('Ingresa un número válido entre 0 y 10080 minutos', true);
+    return;
+  }
+
+  btn.disabled = true;
+  try {
+    const res = await fetch('/api/waos/schedule-survey', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contactId: chatId,
+        phone,
+        patientName,
+        delayMinutes: Math.round(delayMinutes)
+      })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.ok) {
+      throw new Error(data.error || `HTTP ${res.status}`);
+    }
+    toastMsg(
+      data.message ||
+        (Math.round(delayMinutes) === 0
+          ? `⭐ Encuesta enviada/en curso para ${label}`
+          : `⭐ Encuesta programada en ${Math.round(delayMinutes)} min para ${label}`)
+    );
+  } catch (err) {
+    toastMsg('Error al programar encuesta: ' + err.message, true);
+  } finally {
+    btn.disabled = false;
   }
 }
 
@@ -437,7 +500,10 @@ function boot() {
   });
 
   setInterval(() => {
-    if (!document.getElementById('factGlobalStopBtn') || (store.state.activeChatId && !document.getElementById('factEmergencyChatBtn'))) {
+    if (
+      !document.getElementById('factGlobalStopBtn') ||
+      (store.state.activeChatId && (!document.getElementById('factEmergencyChatBtn') || !document.getElementById('odetteSurveyChatBtn')))
+    ) {
       scheduleUiSync();
     }
   }, 1500);

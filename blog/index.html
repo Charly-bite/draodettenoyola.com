@@ -123,6 +123,12 @@
     .mobile-sticky-cta { display: none; }
     @media (max-width: 768px) {
       body { padding-bottom: 72px; }
+      .blog-hero { margin-top: 1.5rem; }
+      .blog-hero--portrait { grid-template-columns: 1fr; gap: 1.25rem; }
+      .blog-hero--portrait .blog-hero__cover--portrait { order: 1; max-width: 290px; aspect-ratio: 4 / 5; object-position: center 8%; margin: 0 auto; }
+      .blog-hero--portrait .blog-hero__meta { order: 2; }
+      .blog-content table { font-size: 0.84rem; min-width: 460px; }
+      .blog-content th, .blog-content td { padding: 0.65rem 0.75rem; }
       .mobile-sticky-cta {
         display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 0.5rem;
         position: fixed; left: 0; right: 0; bottom: 0; z-index: 1001;
@@ -157,8 +163,21 @@
     <div class="blog-grid">
       
       <article class="blog-card">
+        <a href="/blog/cuando-acudir-especialista-medicina-materno-fetal-guadalajara.html" class="blog-card__link">
+          <img src="../img/retrato-odette-galeria-consultorio.jpg" alt="¿Cuándo Acudir con una Especialista en Medicina Materno-Fetal en Guadalajara? Diferencia vs. Ginecólogo" class="blog-card__img" style="object-position: center 8%;" width="600" height="400" loading="lazy">
+          <div class="blog-card__body">
+            <time class="blog-card__date">23 de diciembre de 2026</time>
+            <h2 class="blog-card__title">¿Cuándo Acudir con una Especialista en Medicina Materno-Fetal en Guadalajara? Diferencia vs. Ginecólogo</h2>
+            <p class="blog-card__excerpt">Conoce la diferencia entre ginecólogo general y subespecialista en Medicina Materno-Fetal, cuándo acudir en Guadalajara, estudios clave y precios 2027 en Chapalita.</p>
+            <div class="blog-card__tags"><span class="blog-tag">medicina materno fetal</span> <span class="blog-tag">embarazo alto riesgo</span> <span class="blog-tag">ultrasonido estructural</span> <span class="blog-tag">guadalajara</span> <span class="blog-tag">chapalita</span></div>
+            <span class="blog-card__read">Leer guía médica →</span>
+          </div>
+        </a>
+      </article>
+
+      <article class="blog-card">
         <a href="/blog/metodos-anticonceptivos-diu-mirena-implante-guadalajara.html" class="blog-card__link">
-          <img src="../img/consultorio-ginecologico-chapalita-guadalajara.jpg" alt="Métodos Anticonceptivos en Guadalajara: DIU Mirena, Kyleena, Cobre e Implante Subdérmico" class="blog-card__img" width="600" height="400" loading="eager" fetchpriority="high" decoding="async">
+          <img src="../img/consultorio-ginecologico-chapalita-guadalajara.jpg" alt="Métodos Anticonceptivos en Guadalajara: DIU Mirena, Kyleena, Cobre e Implante Subdérmico" class="blog-card__img" width="600" height="400" loading="lazy">
           <div class="blog-card__body">
             <time class="blog-card__date">4 de noviembre de 2026</time>
             <h2 class="blog-card__title">Métodos Anticonceptivos en Guadalajara: DIU Mirena, Kyleena, Cobre e Implante Subdérmico</h2>

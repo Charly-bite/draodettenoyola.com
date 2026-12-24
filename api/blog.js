@@ -102,6 +102,14 @@ function resolveCoverPaths(coverImage) {
 
 function stripMarkdownToText(md) {
   return String(md || '')
+    .replace(/^\s*\|?(?:\s*:?-+:?\s*\|)+\s*:?-+:?\s*\|?\s*$/gm, '')
+    .replace(/^\s*\|(.+)\|\s*$/gm, (_, row) =>
+      row
+        .split('|')
+        .map(cell => cell.trim())
+        .filter(Boolean)
+        .join(' — ') + '.'
+    )
     .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
     .replace(/`([^`]+)`/g, '$1')
     .replace(/\*\*|__/g, '')
@@ -394,7 +402,14 @@ function generateStaticPost(post) {
       template = getDefaultTemplate();
     }
 
-    const htmlContent = marked.parse(post.content || '');
+    const htmlContent = marked
+      .parse(post.content || '')
+      .replace(/<table>([\s\S]*?)<\/table>/g, '<div class="blog-table-wrap"><table>$1</table></div>');
+    const isPortraitCover = /retrato-/i.test(post.coverImage || '');
+    const heroClass = isPortraitCover ? 'blog-hero blog-hero--portrait' : 'blog-hero';
+    const coverImgClass = isPortraitCover ? 'blog-hero__cover blog-hero__cover--portrait' : 'blog-hero__cover';
+    const coverWidth = isPortraitCover ? '864' : '1200';
+    const coverHeight = isPortraitCover ? '1152' : '675';
     const publishDate = post.publishedAt
       ? new Date(post.publishedAt).toLocaleDateString('es-MX', {
           year: 'numeric',
@@ -424,6 +439,10 @@ function generateStaticPost(post) {
       .replace(/\{\{content\}\}/g, htmlContent)
       .replace(/\{\{coverImage\}\}/g, relSrc)
       .replace(/\{\{coverImageAbs\}\}/g, absUrl)
+      .replace(/\{\{heroClass\}\}/g, heroClass)
+      .replace(/\{\{coverImgClass\}\}/g, coverImgClass)
+      .replace(/\{\{coverWidth\}\}/g, coverWidth)
+      .replace(/\{\{coverHeight\}\}/g, coverHeight)
       .replace(/\{\{publishDate\}\}/g, publishDate)
       .replace(/\{\{waUrl\}\}/g, waUrl)
       .replace(/\{\{ctaTopic\}\}/g, ctaTopic)
@@ -497,6 +516,20 @@ function generateStaticPost(post) {
           latitude: 20.665716,
           longitude: -103.407222
         },
+        openingHoursSpecification: [
+          {
+            '@type': 'OpeningHoursSpecification',
+            dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+            opens: '15:00',
+            closes: '20:00'
+          },
+          {
+            '@type': 'OpeningHoursSpecification',
+            dayOfWeek: 'Saturday',
+            opens: '09:00',
+            closes: '14:00'
+          }
+        ],
         sameAs: [
           'https://instagram.com/draodettenoyola',
           'https://maps.app.goo.gl/hC2AvsH8k1GJ1PmG7',
@@ -572,10 +605,11 @@ function generateBlogIndex(posts, options = {}) {
           day: 'numeric'
         });
         const { relSrc } = resolveCoverPaths(post.coverImage);
+        const imgStyle = /retrato-/i.test(post.coverImage || '') ? ' style="object-position: center 8%;"' : '';
         return `
       <article class="blog-card">
         <a href="/blog/${post.slug}.html" class="blog-card__link">
-          <img src="${relSrc}" alt="${escapeAttr(post.title)}" class="blog-card__img" width="600" height="400" loading="lazy">
+          <img src="${relSrc}" alt="${escapeAttr(post.title)}" class="blog-card__img"${imgStyle} width="600" height="400" loading="lazy">
           <div class="blog-card__body">
             <time class="blog-card__date">${date}</time>
             <h2 class="blog-card__title">${post.title}</h2>
@@ -657,6 +691,9 @@ ${buildStrictGtagSnippet()}
     .blog-header__cta { background: var(--wa-green); color: #04130a; text-decoration: none; font-weight: 700; font-size: 0.86rem; padding: 0.48rem 1rem; border-radius: 999px; }
     .blog-hero { max-width: 860px; margin: 2.5rem auto 0; padding: 0 1.5rem; }
     .blog-hero__cover { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 16px; margin-bottom: 1.75rem; display: block; }
+    .blog-hero--portrait { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 2rem; align-items: center; }
+    .blog-hero--portrait .blog-hero__meta { order: 1; min-width: 0; }
+    .blog-hero--portrait .blog-hero__cover--portrait { order: 2; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center 10%; margin-bottom: 0; border: 1px solid var(--border); box-shadow: 0 18px 38px rgba(0, 0, 0, 0.42); }
     .blog-hero__date { color: var(--teal); font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
     .blog-hero__title { font-family: var(--font-display); font-size: clamp(1.7rem, 4vw, 2.5rem); font-weight: 800; line-height: 1.2; margin: 0.65rem 0 1rem; }
     .blog-hero__excerpt { color: var(--muted); font-size: 1.08rem; line-height: 1.62; }
@@ -672,6 +709,14 @@ ${buildStrictGtagSnippet()}
     .blog-content img { max-width: 100%; height: auto; border-radius: 12px; margin: 1.5rem 0; }
     .blog-content strong { color: #7cece5; }
     .blog-content a { color: var(--teal); text-decoration: underline; }
+    .blog-table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 1.35rem 0 1.75rem; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); }
+    .blog-content table { width: 100%; border-collapse: collapse; font-size: 0.92rem; line-height: 1.5; min-width: 520px; }
+    .blog-content th { background: rgba(20, 168, 161, 0.16); color: #bff6f1; font-family: var(--font-display); font-weight: 700; text-align: left; padding: 0.8rem 0.95rem; border-bottom: 1px solid var(--border); }
+    .blog-content td { padding: 0.75rem 0.95rem; border-bottom: 1px solid rgba(26, 45, 68, 0.8); color: var(--text); vertical-align: top; }
+    .blog-content tbody tr:last-child td { border-bottom: none; }
+    .blog-content tbody tr:nth-child(even) { background: rgba(255, 255, 255, 0.025); }
+    .blog-content td strong { color: #8ef2ec; }
+    .blog-content td a { font-weight: 600; }
     .article-wa-cta {
       margin: 2.4rem 0; padding: 1.6rem; border-radius: 16px;
       background: linear-gradient(135deg, rgba(20, 168, 161, 0.16), rgba(37, 211, 102, 0.12));
@@ -714,6 +759,12 @@ ${buildStrictGtagSnippet()}
     .mobile-sticky-cta { display: none; }
     @media (max-width: 768px) {
       body { padding-bottom: 72px; }
+      .blog-hero { margin-top: 1.5rem; }
+      .blog-hero--portrait { grid-template-columns: 1fr; gap: 1.25rem; }
+      .blog-hero--portrait .blog-hero__cover--portrait { order: 1; max-width: 290px; aspect-ratio: 4 / 5; object-position: center 8%; margin: 0 auto; }
+      .blog-hero--portrait .blog-hero__meta { order: 2; }
+      .blog-content table { font-size: 0.84rem; min-width: 460px; }
+      .blog-content th, .blog-content td { padding: 0.65rem 0.75rem; }
       .mobile-sticky-cta {
         display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 0.5rem;
         position: fixed; left: 0; right: 0; bottom: 0; z-index: 1001;
@@ -743,12 +794,14 @@ ${buildStrictGtagSnippet()}
     </div>
   </header>
   <main>
-    <div class="blog-hero">
-      <img src="{{coverImage}}" alt="{{titleAttr}}" class="blog-hero__cover" width="1200" height="675">
-      <time class="blog-hero__date">{{publishDate}}</time>
-      <h1 class="blog-hero__title">{{title}}</h1>
-      <p class="blog-hero__excerpt">{{excerpt}}</p>
-      <div class="blog-tags">{{tags}}</div>
+    <div class="{{heroClass}}">
+      <img src="{{coverImage}}" alt="{{titleAttr}}" class="{{coverImgClass}}" width="{{coverWidth}}" height="{{coverHeight}}">
+      <div class="blog-hero__meta">
+        <time class="blog-hero__date">{{publishDate}}</time>
+        <h1 class="blog-hero__title">{{title}}</h1>
+        <p class="blog-hero__excerpt">{{excerpt}}</p>
+        <div class="blog-tags">{{tags}}</div>
+      </div>
     </div>
     <article class="blog-content">
       {{content}}
@@ -902,6 +955,12 @@ ${indexSchema}
     .mobile-sticky-cta { display: none; }
     @media (max-width: 768px) {
       body { padding-bottom: 72px; }
+      .blog-hero { margin-top: 1.5rem; }
+      .blog-hero--portrait { grid-template-columns: 1fr; gap: 1.25rem; }
+      .blog-hero--portrait .blog-hero__cover--portrait { order: 1; max-width: 290px; aspect-ratio: 4 / 5; object-position: center 8%; margin: 0 auto; }
+      .blog-hero--portrait .blog-hero__meta { order: 2; }
+      .blog-content table { font-size: 0.84rem; min-width: 460px; }
+      .blog-content th, .blog-content td { padding: 0.65rem 0.75rem; }
       .mobile-sticky-cta {
         display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 0.5rem;
         position: fixed; left: 0; right: 0; bottom: 0; z-index: 1001;

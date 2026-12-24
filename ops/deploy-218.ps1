@@ -66,6 +66,15 @@ try {
     Write-Log "actualizado $($before.Substring(0,7)) -> $after"
     if (Restart-Site ($oldLock -ne $newLock)) {
       Write-Log "OK servidor responde en :$port"
+      try {
+        $pingScript = Join-Path $repo 'ops\ping-indexnow.js'
+        if (Test-Path $pingScript) {
+          $pingOut = & node $pingScript 2>&1 | ForEach-Object { "$_" }
+          Write-Log ("IndexNow (exit={0}): {1}" -f $LASTEXITCODE, (($pingOut -join ' | ').Trim()))
+        }
+      } catch {
+        Write-Log "IndexNow aviso (no critico): $($_.Exception.Message)"
+      }
     } else {
       Write-Log "ERROR servidor no responde tras desplegar $after; regresando a $($before.Substring(0,7))"
       Invoke-Git reset -q --hard $before | Out-Null
